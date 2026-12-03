@@ -56,7 +56,7 @@ Status: **v0.2: Bausteine aus 7 Referenzen gebaut, wartet auf Freigabe des Nutze
 - Nicht Kunden-Projekte zeigen, wenn es um solleva.ch geht (nachfragen, was gezeigt werden soll).
 
 ## Dynamik-Vorgaben (Gianluca, 03.12.2026)
-Text fliegt (pro Szene andere Einflug-Art), Hintergründe leben immer, Info-Animationen (Kreis, Zähler, Diagramm) statt Text, Physik-Momente (Ball fällt und rollt), Vorbild Reel 04 Hook + Szene 2 (Liste aus echten Gegenständen), einfallsreiche Story, nur natürliche basic Sounds. Details im Skill, Abschnitt «Dynamik-Vorgaben».
+Referenzen des Nutzers sind die Vorlage, so nah wie möglich daran bauen. Text mit Balance (mal steht er einfach da oder wird geschrieben, auffällige Einflüge nur auf Schlüsselmomenten), Hintergründe leben immer, Info-Animationen (Kreis, Zähler, Diagramm) statt Text, Physik-Momente (Ball fällt und rollt), Vorbild Reel 04 Hook + Szene 2 (Liste aus echten Gegenständen), einfallsreiche Story, nur natürliche basic Sounds. Details im Skill, Abschnitt «Dynamik-Vorgaben».
 
 ## Offen
 - Ratsche erledigt: Favoriten ratsche-18 (rollt aus) und ratsche-19 (gleichmässig).

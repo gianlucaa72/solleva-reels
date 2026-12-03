@@ -55,8 +55,9 @@ Erst Bausteine und Assets aus dem Baukasten nehmen; Neues nur ergänzen und mit 
 9. **Stil-Rezepte sind Optionen, kein Standard** (Entscheid Nutzer): pro Reel eines wählen (R01 Halbton-Collage, R02 Papiertheater, Solleva hell «Ref. 05» …) oder ein neues aus Referenzen ableiten. Fest für alle Reels gelten nur Kamera, Tempo/Länge, Sounds, Lesezeit, Safe Zone, CTA.
 
 ## Dynamik-Vorgaben (Gianluca, 03.12.2026: «neues Level», gilt für jedes Reel)
+**Oberste Regel: Die Referenzen des Nutzers sind die Vorlage.** So nah wie möglich an dem bauen, was in der Referenz zu sehen ist (Timing, Bewegung, Look), nicht eigene Interpretation. Abweichungen nur begründet und im Freigabe-Paket genannt.
 Ziel: so flüssig und lebendig, dass man kaum erkennt, ob es KI ist. Die Story wird **in animierten Bildern verkauft**, nicht auf Folien.
-- **Text fliegt, statt zu erscheinen**: pro Szene eine andere Einflug-Art (aus der Tiefe mit Unschärfe, Buchstaben-Kaskade, Masken-Wisch, Wort fällt und federt, Schreibmaschine, Wort wird von einem Objekt hereingetragen). Nie zweimal dieselbe hintereinander.
+- **Text mit Balance**: Variation heisst nicht «jedes Mal fancy». Ruhige Arten (steht schon da, wird geschrieben, blendet weich ein) und auffällige Arten (fliegt aus der Tiefe, Buchstaben-Kaskade, Masken-Wisch, fällt und federt, wird von einem Objekt hereingetragen) mischen; auffällige nur auf Schlüsselmomente. Nie dieselbe Art zweimal hintereinander, aber auch nie nur noch die neue Art.
 - **Hintergründe leben** (auch wenn das Bild statisch ist): Licht driftet, Staub/Partikel schweben, Textur schwenkt mit Parallax, Glanz wandert, Nebel atmet. Kein Hintergrund steht still.
 - **Info-Animationen statt Text**: Kreis schliesst sich, Zähler zählt hoch, Diagramm zeichnet sich, Balken füllen sich, Häkchen setzt sich, Liste stapelt sich.
 - **Physik und Objekt-Momente**: Ball fällt, prallt, rollt ins Bild und wird zum Übergang; Gegenstände landen mit Gewicht; Karten werden angepinnt. Pro Reel mindestens 2 solche Momente.
