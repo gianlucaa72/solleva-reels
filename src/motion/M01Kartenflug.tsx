@@ -1,93 +1,110 @@
-// M01 Kartenflug: Fahrt in eine Glaskarte, die nächste Szene liegt darin (Zoom-Through).
-// Nachgebaut nach Ref. 10 A (blauer Clip, 1,4–2,6 s), gemessen mit reanimate:
-// docs/referenzen/ref10-messung-karte.md. Phasen (ab Frame VOR):
-//   0–14  Anlauf: Karte wächst, beschleunigend (Kurve ~ t^1.7)
-//  14–22  Durchflug: Kamera fährt in den Karteninhalt (×2), Rahmen löst sich, senkrechte Unschärfe, Lichtschliere
-//  22–31  Landung: Inhalt setzt sich, ease-out, kein Nachschwingen (eine Ebene, kein Szenenschnitt)
+// M01 Kartenflug v2: Fahrt in eine fast durchsichtige Glaskarte (Zoom-Through), nach Ref. 10 A.
+// Feedback Gianluca 03.12.2026 zu v1: Kamera hackte am Anfang und zoomte dann «bam» → jetzt EINE Bewegung
+// über den ganzen Clip (Minimum-Jerk auf verzogener Zeit, im Log-Massstab), kein Halt, kein Knick.
+// Planet zurückhaltend, Glas fast unsichtbar, Inhalt = Diagramm (Klicks: Konkurrenz vs. Du), neutral statt violett.
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { Schriften } from "../components/Basis";
 import { Filmlook } from "../kamera/welt";
+import { ARCHIVO } from "../reels/r05/Look";
 import { SchriftenR04 } from "../reels/r04/Look";
-import { farbe, GlasKarte, label, schluessel, titel } from "../reels/r01neu/Look";
 
-export const VOR = 24; // ruhiger Vorlauf vor dem gemessenen Ausschnitt
-export const M01_DAUER = VOR + 60;
+export const M01_DAUER = 84;
 
 const W = 1080;
 const H = 1920;
-// Karte wie im Original: ~70 % Bildbreite, leicht quer, Mitte etwas rechts
-const KARTE = { x: 192, y: 670, w: 705, h: 600 };
+const farbe = { ink: "#04060a", nacht: "#0a0f18", text: "#eef2f8", grau: "#9aa3b2", licht: "225,234,255" };
+const KARTE = { x: 192, y: 690, w: 705, h: 560 };
 const KX = KARTE.x + KARTE.w / 2;
 const KY = KARTE.y + KARTE.h / 2;
-// Endbild nach dem Durchflug: Inhalt ×2, linker Rand angeschnitten (wie «Statistics» im Original)
-const S_END = 2.2;
-const FOKUS_END = { x: 465, y: 1079 };
+const S_END = 1.75;
+const FOKUS_END = { x: 521, y: 985 }; // alle vier Balken bleiben im Bild, «Du» ist die Pointe
 
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const easeIn = (p: number) => Math.pow(p, 1.8); // gemessen: Kante 44→20 px, nach der Hälfte erst 29 % des Wegs
-const easeOut = (p: number) => 1 - Math.pow(1 - p, 3);
-const easeInOut = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-
-// Suchergebnisse im Karteninneren (eine Ebene, wird von der Kamera gross gefahren, kein Szenenschnitt)
-const Ergebnisse: React.FC = () => {
-  const k = 1.2;
-  return (
-    <div style={{ position: "absolute", inset: 0 }}>
-      <div style={{ position: "absolute", left: 38 * k, top: 30 * k, fontFamily: "Barlow", fontWeight: 700, fontSize: 32 * k, color: farbe.text, whiteSpace: "nowrap" }}>
-        <span style={{ color: farbe.lila }}>⌕</span>&nbsp; Schreiner in der Nähe
-      </div>
-      {[0, 1, 2].map((i) => (
-        <div key={i} style={{ position: "absolute", left: 38 * k, top: (232 + i * 105) * k, width: (480 - (i % 2) * 70) * k }}>
-          <div style={{ height: 14 * k, width: 190 * k, borderRadius: 7 * k, background: i < 2 ? farbe.lila : "rgba(220,210,255,.35)", opacity: 0.9 }} />
-          <div style={{ marginTop: 14 * k, height: 10 * k, borderRadius: 5 * k, background: "rgba(220,210,255,.22)" }} />
-          <div style={{ marginTop: 10 * k, height: 10 * k, width: "70%", borderRadius: 5 * k, background: "rgba(220,210,255,.16)" }} />
-        </div>
-      ))}
-    </div>
-  );
+const minJerk = (u: number) => u * u * u * (10 - 15 * u + 6 * u * u);
+const glatt = (a: number, b: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
 };
 
-/** Grosser Planet unten rechts, Rand leuchtet nach oben links (Ref. 10 A) */
-const Planet: React.FC<{ drift: number }> = ({ drift }) => {
-  const r = 1050;
-  const cx = 1380 + drift;
-  const cy = 2050;
+// Eine Fahrt von Frame 0 bis FAHRT_ENDE. Zeit wird verzogen (t^A), damit die Fahrt lange sanft anläuft
+// und die höchste Geschwindigkeit spät liegt (bei ~72 % = Durchflug), danach weich ausläuft.
+export const FAHRT_ENDE = 66;
+const A = 2.1;
+// Grundbewegung (15 %): von Frame 0 an schon in Fahrt (kein Stillstand), läuft mit sin-Auslauf weich aus
+const GRUND = 0.15;
+export const fahrt = (f: number) => {
+  const t = Math.min(1, Math.max(0, f / FAHRT_ENDE));
+  return GRUND * Math.sin((t * Math.PI) / 2) + (1 - GRUND) * minJerk(Math.pow(t, A));
+};
+// Zeitpunkt der grössten Geschwindigkeit (für Unschärfe, Label, Glas)
+const SPITZE = FAHRT_ENDE * Math.pow(0.5, 1 / A);
+
+const BALKEN = [
+  { name: "Konkurrenz", wert: 0.92, hell: true },
+  { name: "Konkurrenz", wert: 0.71, hell: true },
+  { name: "Konkurrenz", wert: 0.55, hell: true },
+  { name: "Du", wert: 0.04, hell: false },
+];
+
+// Diagramm in der Karte. wachsen 0..1: Balken wachsen beim Hineinfahren
+const Diagramm: React.FC<{ wachsen: number; f: number }> = ({ wachsen, f }) => (
+  <div style={{ position: "absolute", inset: 0, fontFamily: ARCHIVO }}>
+    <div style={{ position: "absolute", left: 40, top: 34, fontWeight: 700, fontSize: 34, color: farbe.text, letterSpacing: "0.01em" }}>Klicks auf Google</div>
+    <div style={{ position: "absolute", right: 40, top: 40, display: "flex", gap: 8 }}>
+      <div style={{ width: 70, height: 20, borderRadius: 10, background: `rgba(${farbe.licht},.55)` }} />
+      <div style={{ width: 26, height: 20, borderRadius: 10, background: `rgba(${farbe.licht},.25)` }} />
+    </div>
+    {[0, 1, 2, 3].map((i) => (
+      <div key={i} style={{ position: "absolute", left: 40, right: 40, top: 130 + i * 85, height: 1, background: `rgba(${farbe.licht},.10)` }} />
+    ))}
+    {BALKEN.map((b, i) => {
+      const verz = i * 0.08;
+      const p = glatt(verz, verz + 0.7, wachsen);
+      const hoehe = b.wert * 330 * (0.35 + 0.65 * p); // Diagramm von Anfang an lesbar, wächst beim Hineinfahren
+      const x = 70 + i * 150;
+      return (
+        <div key={i}>
+          <div style={{ position: "absolute", left: x, top: 430 - hoehe, width: 64, height: hoehe, borderRadius: "10px 10px 2px 2px", background: b.hell ? `linear-gradient(180deg, rgba(${farbe.licht},.85), rgba(${farbe.licht},.25))` : "rgba(255,190,120,.95)", boxShadow: b.hell ? `0 0 24px rgba(${farbe.licht},.25)` : "0 0 18px rgba(255,170,90,.6)" }} />
+          <div style={{ position: "absolute", left: x - 30, width: 124, top: 448, textAlign: "center", fontSize: 19, fontWeight: 600, color: b.hell ? farbe.grau : "rgba(255,200,140,1)" }}>{b.name}</div>
+        </div>
+      );
+    })}
+    <div style={{ position: "absolute", left: 40, top: 500, fontSize: 18, color: farbe.grau, fontFamily: "JetBrains Mono", opacity: 0.8 }}>Seite 1 · {Math.round(91 + 3 * Math.sin(f / 25))} % aller Klicks</div>
+  </div>
+);
+
+/** Zurückhaltender Horizont: dunkle Kugel, nur ein weicher, schwacher Lichtrand */
+const Horizont: React.FC<{ drift: number }> = ({ drift }) => {
+  const r = 1150;
+  const cx = 1250 + drift;
+  const cy = 2150;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <AbsoluteFill style={{ background: `radial-gradient(55% 40% at 78% 82%, rgba(169,139,255,.55), rgba(108,63,212,.28) 45%, transparent 75%)` }} />
-      <div style={{ position: "absolute", left: cx - r, top: cy - r, width: 2 * r, height: 2 * r, borderRadius: "50%", background: `radial-gradient(circle at 22% 18%, #fbefff 0%, #c9a6ff 4%, #8a62ee 10%, #4d27b0 20%, #20105a 34%, #0b0622 52%, ${farbe.ink} 70%)`, boxShadow: `-4px -8px 18px rgba(255,245,255,.95), -20px -30px 90px rgba(232,137,255,.6), -60px -80px 240px rgba(169,139,255,.55), -120px -160px 420px rgba(108,63,212,.5)` }} />
+      <AbsoluteFill style={{ background: `radial-gradient(60% 30% at 70% 88%, rgba(${farbe.licht},.10), transparent 70%)` }} />
+      <div style={{ position: "absolute", left: cx - r, top: cy - r, width: 2 * r, height: 2 * r, borderRadius: "50%", background: `radial-gradient(circle at 25% 20%, #1b2433, ${farbe.ink} 45%)`, boxShadow: `-2px -4px 10px rgba(${farbe.licht},.35), -20px -30px 90px rgba(${farbe.licht},.12), -60px -90px 260px rgba(120,150,200,.10)` }} />
     </AbsoluteFill>
   );
 };
 
 export const M01Kartenflug: React.FC = () => {
   const f = useCurrentFrame();
-  const g = f - VOR; // Zeit im gemessenen Ausschnitt
+  const p = fahrt(f);
 
-  // Kamera: eine durchgehende Fahrt (keine zweite Szene)
-  const vor = interpolate(f, [0, VOR], [0, 1], clamp);
-  const sVor = 1 + 0.04 * easeOut(vor); // Vorlauf 1.00 → 1.04
-  const pA = easeIn(interpolate(g, [0, 14], [0, 1], clamp)); // Anlauf, gemessen 1 → 1.24
-  const pD = easeInOut(interpolate(g, [14, 20], [0, 1], clamp)); // Durchflug (Ref.: ab Frame 20 scharf)
-  const pL = easeOut(interpolate(g, [20, 29], [0, 1], clamp)); // Landung, kein Nachschwingen
-  const sAnlauf = sVor * (1 + 0.24 * pA);
-  const s = mix(sAnlauf, S_END, pD) * (1 + 0.04 * pL);
-  const fx = mix(KX, FOKUS_END.x, pD);
-  const fy = mix(KY, FOKUS_END.y, pD);
-  const setzen = -75 * pA - 30 * pL; // Anlauf steigt leicht (Kartenoberkante 0,36 → 0,27 H) // Landung: Inhalt setzt sich leicht nach oben (Messung 75 → 67)
-  const welt = (sc: number, fxx: number, fyy: number) => `translate(${W / 2}px, ${H / 2 + setzen}px) scale(${sc}) translate(${-fxx}px, ${-fyy}px)`;
-  // Hintergrund mit weniger Tiefe (Parallax): wächst nur zu 30 % mit
-  const sHg = 1 + (s - 1) * 0.3;
+  // Kamera im Log-Massstab: gleiche Wahrnehmung der Zoom-Geschwindigkeit über die ganze Fahrt
+  const s = Math.exp(Math.log(S_END) * p);
+  const fx = mix(KX, FOKUS_END.x, p);
+  const fy = mix(KY, FOKUS_END.y, p);
+  const welt = (sc: number, x: number, y: number) => `translate(${W / 2}px, ${H / 2}px) scale(${sc}) translate(${-x}px, ${-y}px)`;
+  const sHg = Math.exp(Math.log(S_END) * p * 0.25); // Hintergrund: Parallax
 
-  const unschaerfe = g >= 14 && g <= 21 ? Math.sin(((g - 14) / 7) * Math.PI) * 20 : 0;
-  const schliere = g >= 15 && g <= 21 ? Math.sin(((g - 15) / 6) * Math.PI) : 0;
-  const glas = 1 - interpolate(g, [15, 19], [0, 1], clamp); // Kartenrahmen löst sich auf
-
-  const labelWechsel = g >= 15;
-  const labelBlur = g >= 13 && g <= 17 ? Math.sin(((g - 13) / 4) * Math.PI) * 10 : 0;
-  const drift = Math.sin(f / 40) * 18;
+  // Geschwindigkeit (für Bewegungsunschärfe) direkt aus der Kurve
+  const v = (fahrt(f + 0.5) - fahrt(f - 0.5)) / (fahrt(SPITZE + 0.5) - fahrt(SPITZE - 0.5)); // 0..1
+  const unschaerfe = (Math.max(0, v - 0.55) / 0.45) * 7; // nur ein Hauch an der Spitze
+  const glas = 1 - 0.85 * glatt(SPITZE - 4, SPITZE + 5, f);
+  const wachsen = glatt(SPITZE - 6, FAHRT_ENDE + 6, f);
+  const labelP = glatt(SPITZE - 2, SPITZE + 6, f);
+  const drift = Math.sin(f / 45) * 14;
 
   return (
     <AbsoluteFill style={{ background: farbe.ink, overflow: "hidden" }}>
@@ -95,40 +112,30 @@ export const M01Kartenflug: React.FC = () => {
       <SchriftenR04 />
       <svg width="0" height="0" style={{ position: "absolute" }}>
         <filter id="m01-vblur" x="-10%" y="-30%" width="120%" height="160%">
-          <feGaussianBlur stdDeviation={`${unschaerfe * 0.12} ${unschaerfe}`} />
+          <feGaussianBlur stdDeviation={`${unschaerfe * 0.15} ${unschaerfe}`} />
         </filter>
       </svg>
 
-      <AbsoluteFill style={{ filter: unschaerfe > 0.5 ? "url(#m01-vblur)" : undefined }}>
-        {/* Hintergrund-Ebene */}
-        <AbsoluteFill style={{ transform: welt(sHg, mix(KX, FOKUS_END.x, pD * 0.3), mix(KY, FOKUS_END.y, pD * 0.3)), transformOrigin: "0 0" }}>
-          <AbsoluteFill style={{ background: `linear-gradient(180deg, #120a35, ${farbe.ink} 55%)` }} />
-          <AbsoluteFill style={{ background: `radial-gradient(40% 22% at ${30 + drift / 20}% 12%, rgba(108,63,212,.45), transparent 70%)` }} />
-          <Planet drift={drift} />
+      <AbsoluteFill style={{ filter: unschaerfe > 0.3 ? "url(#m01-vblur)" : undefined }}>
+        <AbsoluteFill style={{ transform: welt(sHg, mix(KX, FOKUS_END.x, p * 0.25), mix(KY, FOKUS_END.y, p * 0.25)), transformOrigin: "0 0" }}>
+          <AbsoluteFill style={{ background: `linear-gradient(180deg, ${farbe.nacht}, ${farbe.ink} 60%)` }} />
+          <AbsoluteFill style={{ background: `radial-gradient(45% 25% at ${35 + drift / 10}% 15%, rgba(${farbe.licht},.07), transparent 70%)` }} />
+          <Horizont drift={drift} />
         </AbsoluteFill>
-        {/* Karten-Ebene */}
         <AbsoluteFill style={{ transform: welt(s, fx, fy), transformOrigin: "0 0" }}>
           <div style={{ position: "absolute", left: KARTE.x, top: KARTE.y, width: KARTE.w, height: KARTE.h }}>
-            <GlasKarte x={0} y={0} w={KARTE.w} h={KARTE.h} style={{ opacity: glas, background: "linear-gradient(160deg, rgba(120,90,230,.38), rgba(40,22,110,.55) 55%, rgba(108,63,212,.42))", border: "2px solid rgba(215,195,255,.85)", boxShadow: "0 0 40px rgba(169,139,255,.55), inset 0 0 30px rgba(169,139,255,.35), 0 30px 90px rgba(0,0,0,.6)" }} />
-            <Ergebnisse />
+            {/* Glas: praktisch durchsichtig, feine helle Kante, oben links etwas Glanz */}
+            <div style={{ position: "absolute", inset: 0, borderRadius: 30, opacity: glas, background: `linear-gradient(155deg, rgba(${farbe.licht},.07), rgba(${farbe.licht},.015) 40%, rgba(${farbe.licht},.03))`, border: `1px solid rgba(${farbe.licht},.28)`, boxShadow: `inset 1px 1px 0 rgba(255,255,255,.35), inset -1px -1px 0 rgba(${farbe.licht},.08)`, backdropFilter: "blur(3px)" }} />
+            <Diagramm wachsen={wachsen} f={f} />
           </div>
         </AbsoluteFill>
       </AbsoluteFill>
 
-      {/* Lichtschliere am Durchflug (oben, wie im Original) */}
-      {schliere > 0 && (
-        <div style={{ position: "absolute", left: -100, top: interpolate(g, [15, 21], [640, 150], clamp), width: W + 200, height: 14 + 50 * schliere, background: `linear-gradient(90deg, transparent, rgba(220,200,255,${0.9 * schliere}) 30%, rgba(255,255,255,${schliere}) 55%, rgba(169,139,255,${0.7 * schliere}) 80%, transparent)`, filter: "blur(10px)", mixBlendMode: "screen" }} />
-      )}
-
-      {/* Kontext-Label oben (Bildschirm-Ebene) */}
-      <div style={{ position: "absolute", top: 330, left: 95, width: 890, textAlign: "center", filter: `blur(${labelBlur}px)` }}>
-        <span style={label(40)}>{labelWechsel ? "Und findet:" : "Gerade sucht jemand"}</span>
+      {/* Ruhiges Kontext-Label (Bildschirm-Ebene): Wechsel mit kurzem Blur an der Fahrt-Spitze */}
+      <div style={{ position: "absolute", top: 330, left: 60, width: 960, textAlign: "center", fontFamily: ARCHIVO, fontWeight: 600, fontStretch: "118%", fontSize: 40, letterSpacing: "0.2em", textTransform: "uppercase", color: farbe.text }}>
+        <div style={{ position: "absolute", width: "100%", opacity: 1 - labelP, filter: `blur(${labelP * 12}px)` }}>Gerade sucht jemand</div>
+        <div style={{ position: "absolute", width: "100%", opacity: labelP, filter: `blur(${(1 - labelP) * 12}px)` }}>Und findet: Konkurrenz</div>
       </div>
-      {g >= 20 && (
-        <div style={{ position: "absolute", top: 395, left: 95, width: 890, textAlign: "center", opacity: interpolate(g, [20, 26], [0, 1], clamp), transform: `translateY(${interpolate(g, [20, 28], [24, 0], clamp)}px)` }}>
-          <div style={{ ...titel(104), ...schluessel() }}>Konkurrenz.</div>
-        </div>
-      )}
       <Filmlook />
     </AbsoluteFill>
   );

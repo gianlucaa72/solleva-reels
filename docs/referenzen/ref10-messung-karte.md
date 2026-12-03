@@ -22,3 +22,8 @@ Linke Kartenkante (px von 285), Frame 0–11:
 | Original | 44 | 42 | 40 | 39 | 36 | 31 | 29 |
 | M01 | 44 | 44 | 42 | 39 | 36 | 32 | 29 |
 Vergleichsbild: `out/motion/m01-vergleich.png` (oben Original, unten M01).
+
+## M01 v2 nach Feedback Gianluca (03.12.2026)
+v1 abgelehnt: «am Anfang hackt es fast, dann bam zoomt es rein», Planet künstlich/zu hell, Glas-UI zu deckend, «Schreiner in der Nähe» gefällt nicht, Violett gefällt nicht.
+**Lehre:** Gemessene Phasen nicht als getrennte Kurvenstücke aneinanderhängen (jedes Stück startet bei Tempo 0 → Ruckeln). Eine Kurve über den ganzen Clip: 15 % Grundfahrt (sin-Auslauf, nie Stillstand) + 85 % Minimum-Jerk auf t^2.1 (Spitze bei ~72 %), Zoom im Log-Massstab. Tempo pro Frame: 0,36 → Spitze 3,7 (Frame 48–51) → 0, ohne Knick.
+Glas fast durchsichtig (Füllung 2–7 %, 1-px-Kante), Inhalt = Diagramm «Klicks auf Google» (Konkurrenz hoch, Du winzig), neutral Schwarz/Kühlweiss.
