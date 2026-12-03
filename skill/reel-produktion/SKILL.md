@@ -5,7 +5,7 @@ description: "Fester Ablauf für hochwertige Kurzvideos (Instagram-Reels, YouTub
 
 # Reel-Produktion: so machen wir unsere Videos
 
-Ziel: Jedes Video erzeugt beim Nutzer und bei den Zuschauern einen WOW-Effekt, und zwar mit **höchstens einer Korrekturrunde**. Der Nutzer gibt sich nicht mit 60 % zufrieden. Grundlage sind Referenzen, die wirklich funktionieren (Zane Hoyer «ChatGPT vs Claude Motion Graphics», City Chicken, Amazon, EarnEdits «Buffett»/«Batman») und die Referenzen, die der Nutzer pro Reel mitbringt. Das Rezept:
+Ziel: Jedes Video erzeugt beim Nutzer und bei den Zuschauern einen WOW-Effekt, und zwar über **mehrere kurze Korrekturrunden mit konkreten Notizen** (Entscheid Nutzer 03.12.2026: auch Profis brauchen ~6 Versionen; lieber schnell iterieren als beim ersten Wurf auf Nummer sicher gehen). Der Nutzer gibt sich nicht mit 60 % zufrieden. Grundlage sind Referenzen, die wirklich funktionieren (Zane Hoyer «ChatGPT vs Claude Motion Graphics», City Chicken, Amazon, EarnEdits «Buffett»/«Batman») und die Referenzen, die der Nutzer pro Reel mitbringt. Das Rezept:
 
 > **Erst verstehen, dann bauen. Die Referenzen werden zerlegt und als Steckbrief bestätigt, bevor etwas animiert wird. Die Stimme gibt den Takt vor. Jeder Satz ist ein klarer Moment mit einem echten Bild. Eine Kamera, ein Look. Credits fliessen erst, wenn ein 5-Sekunden-Stiltest überzeugt.**
 
@@ -237,7 +237,7 @@ Regeln:
 
 ### 11. Feedback-Runden
 - Feedback als nummerierte Liste übernehmen, nur das Genannte ändern, Stimm-Timing bleibt fix (Ausnahme: Kürzen auf Wunsch).
-- Ziel: **höchstens 1 Runde**. Bei Geschmacksfragen 2 Varianten zeigen statt raten.
+- **Mehrere kurze Runden** (3–4 sind normal): pro Runde wenige konkrete Notizen («Whoosh leiser», «Ende einen Beat länger», «Übergang 3 fixen»), schnell umsetzen, Ausschnitt statt ganzes Reel zeigen. Bei Geschmacksfragen 2 Varianten zeigen statt raten.
 - Was der Nutzer korrigiert, als dauerhafte Regel in `CLAUDE.md` und in die Skill-Kopie `skill/reel-produktion/SKILL.md` zurückschreiben; im Logbuch vermerken.
 
 ---
