@@ -1,0 +1,29 @@
+# Reel 01 neu «Wer steht im Licht?» (Entwurf, noch nicht freigegeben)
+
+Neubau von Reel 01 «Unsichtbar» (v10, Branch `reel-01-unsichtbar`) nach aktuellem Skill: Fluss-Kamera K06, Zoom-Throughs, Textur-Welten, Archivo 900, dunkel.
+
+## Entscheide (Gianluca, 03.12.2026)
+- Look **dunkel** (Schiefer, Glas, Marmor in Violett-/Pinklicht), Referenzen: `docs/referenzen/ref09-r01neu.md`
+- Text schärfen, weniger Werbung
+- Stimme **René Deutschmann** (ElevenLabs `muSxG4dqYjBCkbpXqbEl`, `eleven_v4`, ein Take + Scribe-Wortzeiten)
+- Statuen **neu generieren** im Pink-Violett-Licht
+- Musik: Claude wählt, Gianluca prüft
+- Offen: Kamera-Referenzen (Clips) vom Nutzer
+
+## Übernehmen aus Reel 01 (keine Credits)
+`assets/r01/`: Glas-Kiesel A/B (900 px, freigestellt), Kieselfeld (nur falls passend), alte Statuen nur als Platzhalter.
+
+## Skript-Entwurf v0
+| # | Satz | Schlüsselwort | Bild / Welt | Typo-Idee | Übergang |
+|---|---|---|---|---|---|
+| 1 | Gerade sucht jemand genau das, was du machst. | SUCHT | Riesenwort füllt das Bild, Suchfeld im Dunkeln | Riesenwort angeschnitten → Stapel | Fahrt ins Suchfeld |
+| 2 | Und findet: deine Konkurrenz. | KONKURRENZ | Glas-Schach auf Schiefer, Spot auf die fremde Figur | Prägeschrift | Fahrt durch die Glasfigur |
+| 3 | Du? Irgendwo auf Seite zwei. | SEITE 2 | violette Dünen, Kugel weit weg | riesige «2» liegt in der Wüste | Gleiten über die Dünen |
+| 4 | Da klickt fast niemand. | NIEMAND | leuchtender Button im Leeren; «…und tschüss» | wellende Buchstaben | Split-Screen (harter Bruch) |
+| 5 | Dabei machst du richtig gute Arbeit. | ARBEIT | Bildhauer-Statue in Pink-Violett | Gravur im Marmor | Schwenk am Meissel vorbei |
+| 6 | Nur: Im Dunkeln sieht sie keiner. | KEINER | Licht geht aus | Wort nur als Kontur | Schwarz |
+| 7 | Sichtbar wird man nicht zufällig. | ZUFALL | Spot von oben findet den Glasstein | Wiederholungs-Stapel | – |
+| 8 | Solleva heisst: anheben. | ANHEBEN | **Signature**: Stein hebt ab aufs Podest, einmal Lichtfasern | Wortmarke Solleva | Zoom-Through in den Stein |
+| 9 | Folge für mehr. | – | Endkarte, Loop zurück zu Satz 1 | wie Hook (Klammer) | Rausfahrt = erstes Bild |
+
+Fakt zu Satz 4 (zu prüfen, Quelle nennen): Backlinko-Analyse von 4 Mio. Google-Suchen, nur ca. 0,6 % klicken auf Seite 2. Im Satz keine Zahl, nur «fast niemand».
