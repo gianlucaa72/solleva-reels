@@ -54,3 +54,7 @@ Freistellen lokal (rembg), keine Credits. Stimme ElevenLabs (René Deutschmann),
 3. Kling: Orbit Glasstein + Bildhauer (je 2 Varianten)
 4. 5-Sekunden-Stiltest: Hook + Flug ins Suchfeld + Stimme + 3 Swoosh-Kandidaten → Freigabe
 5. Ganzes Reel (K06 Fluss-Kamera), Mix, Abgabe, Logbuch
+
+## Stand 03.12.2026 abends
+- Motion-Modul M01 Kartenflug v2 (`src/motion/M01Kartenflug.tsx`): Kamera als **eine** durchgehende Kurve, von Gianluca als «definitiv besser» bestätigt. v1 (Phasen aneinandergehängt) ruckelte.
+- Offen für morgen: Farbrichtung (Gianluca mag Violett nicht mehr: a neutral Schwarz/Kühlweiss, b Tiefblau, c warm Bernstein; für alle Reels oder nur dieses?), Planet/Hintergrund als Higgsfield-Bild (Freigabe), dann Typo-Modul, Kalenderblätter, Filmcrew-Liste nach gleichem Ablauf.
