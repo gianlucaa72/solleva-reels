@@ -27,3 +27,18 @@ Neubau von Reel 01 «Unsichtbar» (v10, Branch `reel-01-unsichtbar`) nach aktuel
 | 9 | Folge für mehr. | – | Endkarte, Loop zurück zu Satz 1 | wie Hook (Klammer) | Rausfahrt = erstes Bild |
 
 Fakt zu Satz 4 (zu prüfen, Quelle nennen): Backlinko-Analyse von 4 Mio. Google-Suchen, nur ca. 0,6 % klicken auf Seite 2. Im Satz keine Zahl, nur «fast niemand».
+
+## Storyboard v0 (03.12.2026)
+`docs/r01neu/storyboard-v0.png` (Composition `R01NeuStoryboard`, 10 Bilder, Safe-Zone-Rahmen). Platzhalter gelb markiert, alte Statue nur Stand-in.
+
+## Kosten-Schätzung Higgsfield (Quote 03.12.2026)
+| Auftrag | Modell | Stück | Credits |
+|---|---|---|---|
+| Schiefer-Textur 9:16 | gpt_image_2_6 | 2 Varianten | 1,5 |
+| Glas-Schach (König + Bauer) | gpt_image_2_6 | 2 | 1,5 |
+| Violette Dünen + Glaskugel | gpt_image_2_6 | 2 | 1,5 |
+| Bildhauer-Statue Pink-Violett-Licht | gpt_image_2_6 | 2 | 1,5 |
+| **Bilder total** | | | **6,0** |
+| Option Kling: Orbit Glasstein (5 s) | kling3_0 | 2 | 20 |
+| Option Kling: Orbit Bildhauer (5 s) | kling3_0 | 2 | 20 |
+Freistellen lokal (rembg), keine Credits. Stimme ElevenLabs (René Deutschmann), ein Take, wenige Cent.
