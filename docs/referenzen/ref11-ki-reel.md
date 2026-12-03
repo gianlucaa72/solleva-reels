@@ -15,3 +15,16 @@ This video went VIRAL → Everyone's asking the same thing: What's the prompt? �
 | Neues Bild alle ~1–2 s, Bilder selbst eher ruhig (leichter Push) | Wow kommt aus Rhythmus, Figur, Story, nicht aus komplexer 3D-Kamera |
 | Story: Beweis-Hook, Neugier-Schleife («What's the prompt? Wrong question»), Twist, Selbstbezug («this video you're watching»), Einwand vorweg («not selling a course») | Hook als Behauptung + Frage + Twist; Selbstbezug |
 | Gemacht mit Claude + Skill-Datei + KI-Bildern | genau unser Aufbau |
+
+## 2. Hälfte (z6–z10)
+His videos already sit near THE TOP of the market → He's giving you something BETTER: a skill FILE → not just a skill, a full plugin → Because the prompt IS the skill → 50 kilobytes that teach CLAUDE to think like a real MOTION designer and editor (Figur sammelt Icons: Script, Storyboard, Animation, Captions, Voiceover, Sound design) → Not a prompt, a whole CREW in one file → Here's the part NOBODY tells you: he did EVERYTHING himself. Every SYSTEM, every RULE, every FIX. That ad alone? 6 versions. Fix this TRANSITION, lower that WHOOSH, hold the ending one beat LONGER → Now all of that lives INSIDE the skill → The skill is the framework. It does 75 % of the video. The other 25 %? That's YOU: your idea, your taste, your notes → He did the hard part, so you don't have to → CTA: «Comment SKILL».
+
+| Gesehen | Für uns |
+|---|---|
+| Ein Heim-Set (Voxel-Zimmer, roter Teppich), zu dem das Reel immer zurückkehrt; Ausflüge in andere Welten | Eine Haupt-Bühne + 2–3 Ausflüge statt 9 Welten |
+| Figuren spielen die Worte: halten das Dokument, Icons poppen um sie herum, zeigen auf «YOU» | Figur handelt pro Satz, Objekt in der Hand statt Symbol im Raum |
+| Zahlen als LCD-Pixel (50 kilobytes, 6 versions, 75 %) mit Balken | Fakten als lebendige Zahl |
+| Rückblicke: frühere Szenen als Thumbnails (Selbstbezug) | Callback im Reel |
+| Länge ca. 2 min (10 Aufnahmen à ~12 s) | Langform geht, wenn alle 1–2 s etwas passiert; unser Ziel bleibt 30–45 s |
+| CTA «Comment SKILL» (Kommentar-Stichwort, Lead-Magnet) | Option: «Kommentiere SICHTBAR» + Checkliste per DM |
+| Inhalt: Qualität = 6 Versionen, Notizen wie «Whoosh leiser, Ende einen Beat länger»; Skill macht 75 %, Geschmack 25 % | Unser Ablauf: mehr kurze Iterationen statt «max. 1 Runde» |
