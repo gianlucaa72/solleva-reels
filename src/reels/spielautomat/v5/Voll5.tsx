@@ -1030,7 +1030,8 @@ const Toene: React.FC = () => {
 };
 
 // ============================== Komposition ==============================
-export const ReelV5: React.FC = () => {
+/** stimme=false: Fassung ohne Stimme (Bild, Sounds, Joker-Lachen bleiben gleich). */
+export const ReelV5: React.FC<{ stimme?: boolean }> = ({ stimme = true }) => {
   const f = useCurrentFrame();
   const a = kamera3(f - 0.5);
   const b = kamera3(f + 0.5);
@@ -1041,7 +1042,7 @@ export const ReelV5: React.FC = () => {
       <Bewegungsunschaerfe f={f} tempo={tempo} render={(x) => <Welt f={x} />} />
       <LoopStrahlen f={f} />
       <Filmlook />
-      {SAETZE3.map((s) => (
+      {stimme && SAETZE3.map((s) => (
         <Sequence key={s.nr} from={s.start} layout="none">
           <Audio src={staticFile(`reels/spielautomat/stimme/${s.datei}`)} />
         </Sequence>
