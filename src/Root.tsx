@@ -13,6 +13,7 @@ import { R05Reel, REEL05_DAUER } from "./reels/r05/Reel05";
 import { R05Showcase, SHOWCASE_DAUER } from "./reels/r05/Showcase";
 import { R05Showcase2, SHOW2_DAUER } from "./reels/r05/Showcase2";
 import { R05Cover } from "./reels/r05/Cover";
+import { M01Kartenflug, M01_DAUER } from "./motion/M01Kartenflug";
 import { R01NeuStoryboard, R01NEU_STORYBOARD_BILDER } from "./reels/r01neu/Storyboard";
 
 export const Root: React.FC = () => (
@@ -23,6 +24,7 @@ export const Root: React.FC = () => (
     <Composition id="R04ReelV7" component={R04ReelV7} durationInFrames={REEL04_V7_DAUER} fps={FPS} width={BREITE} height={HOEHE} />
     <Composition id="R04Stiltest" component={R04Stiltest} durationInFrames={STILTEST_DAUER} fps={FPS} width={BREITE} height={HOEHE} />
     <Composition id="R04Storyboard" component={R04Storyboard} durationInFrames={9} fps={FPS} width={BREITE} height={HOEHE} />
+    <Composition id="M01Kartenflug" component={M01Kartenflug} durationInFrames={M01_DAUER} fps={FPS} width={BREITE} height={HOEHE} />
     <Composition id="R01NeuStoryboard" component={R01NeuStoryboard} durationInFrames={R01NEU_STORYBOARD_BILDER} fps={FPS} width={BREITE} height={HOEHE} />
     <Composition id="R05Storyboard" component={R05Storyboard} durationInFrames={8} fps={FPS} width={BREITE} height={HOEHE} />
     <Composition id="R05Stiltest" component={R05Stiltest} durationInFrames={STILTEST_R05_DAUER} fps={FPS} width={BREITE} height={HOEHE} />
