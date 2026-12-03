@@ -54,6 +54,17 @@ Erst Bausteine und Assets aus dem Baukasten nehmen; Neues nur ergänzen und mit 
 8. **Filmlook als feste Ebene über allem** (nicht von der Kamera bewegt): Korn, Vignette, 1–2 % Flackern.
 9. **Stil-Rezepte sind Optionen, kein Standard** (Entscheid Nutzer): pro Reel eines wählen (R01 Halbton-Collage, R02 Papiertheater, Solleva hell «Ref. 05» …) oder ein neues aus Referenzen ableiten. Fest für alle Reels gelten nur Kamera, Tempo/Länge, Sounds, Lesezeit, Safe Zone, CTA.
 
+## Dynamik-Vorgaben (Gianluca, 03.12.2026: «neues Level», gilt für jedes Reel)
+Ziel: so flüssig und lebendig, dass man kaum erkennt, ob es KI ist. Die Story wird **in animierten Bildern verkauft**, nicht auf Folien.
+- **Text fliegt, statt zu erscheinen**: pro Szene eine andere Einflug-Art (aus der Tiefe mit Unschärfe, Buchstaben-Kaskade, Masken-Wisch, Wort fällt und federt, Schreibmaschine, Wort wird von einem Objekt hereingetragen). Nie zweimal dieselbe hintereinander.
+- **Hintergründe leben** (auch wenn das Bild statisch ist): Licht driftet, Staub/Partikel schweben, Textur schwenkt mit Parallax, Glanz wandert, Nebel atmet. Kein Hintergrund steht still.
+- **Info-Animationen statt Text**: Kreis schliesst sich, Zähler zählt hoch, Diagramm zeichnet sich, Balken füllen sich, Häkchen setzt sich, Liste stapelt sich.
+- **Physik und Objekt-Momente**: Ball fällt, prallt, rollt ins Bild und wird zum Übergang; Gegenstände landen mit Gewicht; Karten werden angepinnt. Pro Reel mindestens 2 solche Momente.
+- **Vorbild Reel 04 «Filmcrew»** (vom Nutzer gelobt): Hook, der sofort steht, und Szene 2, in der echte Gegenstände nacheinander aufgelistet werden (Schreibmaschine, Karten angepinnt), jeder mit eigenem natürlichem Geräusch.
+- **Storytelling einfallsreich**: eine Figur oder ein Objekt, das durch die Geschichte führt; Twist; Bild trägt die Pointe.
+- **Sounds basic und hochwertig**: nur natürliche Geräusche (Papier, Holz, Mechanik, Luft, Stoff, Glas), nie futuristisch/synthetisch. Sanfter Luft-Swoosh bei Weltwechseln.
+- **Referenzen messen statt schätzen**: Timing und Kurven der Referenz vermessen, eigene Kopie gleich filmen und vergleichen, nachbessern bis es passt (Werkzeug-Idee: Skill «reanimate», noch nicht installiert).
+
 ## Lesbarkeit, Safe Zone, Loop (gilt immer, Feedback «Spielautomat» v4)
 - **Instagram-Safe-Zone**: alles Wichtige in **x 60–940, y 250–1550** (rechts Buttons, unten Caption). Weil die Kamera zoomt, Text mit Reserve setzen: **x 95–900, y ≥ 300**. Kein wichtiges Element unter die rechten Buttons.
 - **Hook**: das Schlüsselwort steht **bis spätestens 0,8 s gross im Bild** (nicht erst, wenn es gesprochen wird; dann nur noch ein Puls). Hook-Etiketten ≥ 58 px.
