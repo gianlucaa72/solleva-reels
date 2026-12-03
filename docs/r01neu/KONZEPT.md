@@ -42,3 +42,15 @@ Fakt zu Satz 4 (zu prüfen, Quelle nennen): Backlinko-Analyse von 4 Mio. Google-
 | Option Kling: Orbit Glasstein (5 s) | kling3_0 | 2 | 20 |
 | Option Kling: Orbit Bildhauer (5 s) | kling3_0 | 2 | 20 |
 Freistellen lokal (rembg), keine Credits. Stimme ElevenLabs (René Deutschmann), ein Take, wenige Cent.
+
+## Freigabe (Gianluca, 03.12.2026)
+- Skript v0 freigegeben, Storyboard-Richtung ok.
+- Kling: **beide Orbits** (Glasstein + Bildhauer, je 2 Varianten, ~40 Credits) + 4 Bilder (~6 Credits).
+- Start 04.12.2026 (Higgsfield-Credits erst dann verfügbar).
+
+## Nächste Schritte
+1. Stimme René Deutschmann (ElevenLabs, ein Take) + Scribe-Wortzeiten → Zeitleiste
+2. Higgsfield: 4 Bilder (je 2 Varianten) → Nutzer wählt → lokal freistellen
+3. Kling: Orbit Glasstein + Bildhauer (je 2 Varianten)
+4. 5-Sekunden-Stiltest: Hook + Flug ins Suchfeld + Stimme + 3 Swoosh-Kandidaten → Freigabe
+5. Ganzes Reel (K06 Fluss-Kamera), Mix, Abgabe, Logbuch
