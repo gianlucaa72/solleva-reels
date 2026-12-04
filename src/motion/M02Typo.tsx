@@ -142,19 +142,23 @@ const Split: React.FC<{ f: number }> = ({ f }) => {
           </div>
         </div>
       )}
-      {/* VS auf der Kante, invertiert (Differenz) */}
-      {vsDa > 0 && (
-        <AbsoluteFill style={{ mixBlendMode: "difference", pointerEvents: "none" }}>
-          {[
-            { z: "V", x: xV },
-            { z: "S", x: xS },
-          ].map(({ z, x }) => (
-            <div key={z} style={{ position: "absolute", left: W / 2 + x - 80, top: H / 2 - 82, width: 160, textAlign: "center", ...schrift(165), color: "#ffffff" }}>
-              {z}
-            </div>
-          ))}
-        </AbsoluteFill>
-      )}
+      {/* VS auf der Kante: oben hell auf Dunkel, unten dunkel auf Hell (zweimal gezeichnet, an der Kante beschnitten) */}
+      {vsDa > 0 &&
+        [
+          { farbeZ: HELL, clip: `inset(0 0 ${H - kante}px 0)` },
+          { farbeZ: DUNKEL, clip: `inset(${kante}px 0 0 0)` },
+        ].map(({ farbeZ, clip }, k) => (
+          <AbsoluteFill key={k} style={{ clipPath: clip, pointerEvents: "none" }}>
+            {[
+              { z: "V", x: xV },
+              { z: "S", x: xS },
+            ].map(({ z, x }) => (
+              <div key={z} style={{ position: "absolute", left: W / 2 + x - 80, top: H / 2 - 82, width: 160, textAlign: "center", ...schrift(165), color: farbeZ }}>
+                {z}
+              </div>
+            ))}
+          </AbsoluteFill>
+        ))}
     </AbsoluteFill>
   );
 };
