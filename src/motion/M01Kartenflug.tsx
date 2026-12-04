@@ -102,6 +102,12 @@ const DU = { x: 395, y: 520 };
 const GOLD = "#F2C46D"; // Marke: Gold nur für Bewertungssterne
 const FALL = 9; // Frames vom Loslassen bis zur Landung inkl. kleinem Nachfedern
 
+/** Bildschirm-Position der Spitze des «Du»-Pins und Kamera-Skala bei Frame «bild» (für Ebenen, die das Reel darüberlegt) */
+export const m01Du = (bild: number) => {
+  const k = kamera(bild);
+  return { x: k.x + k.s * (K0.x + DU.x - KARTE.cx), y: k.y + k.s * (K0.y + DU.y - KARTE.cy), s: k.s };
+};
+
 /** Pin fällt mit Schwerkraft, landet, federt einmal leicht nach; Schatten + Ring am Boden (Physik-Moment) */
 const Pin: React.FC<{ t: number; f: number; grau?: boolean; stern?: string; nr?: number }> = ({ t, f, grau, stern, nr = 0 }) => {
   if (t < 0) return null;
@@ -147,7 +153,7 @@ const Pin: React.FC<{ t: number; f: number; grau?: boolean; stern?: string; nr?:
 };
 
 // Plan reicht über die Karte hinaus (3-fache Fläche): nach dem Durchflug gibt es keine harte Kante
-const Stadtplan: React.FC<{ f: number; duLicht?: boolean }> = ({ f, duLicht }) => (
+const Stadtplan: React.FC<{ f: number; duLicht?: boolean; pinsAb?: number; ohneDu?: boolean }> = ({ f, duLicht, pinsAb = 0, ohneDu }) => (
   <div style={{ position: "absolute", left: 0, top: 0, width: KARTE.w, height: KARTE.h }}>
     <svg width={KARTE.w * 3} height={KARTE.h * 3} viewBox={`${-KARTE.w} ${-KARTE.h} ${KARTE.w * 3} ${KARTE.h * 3}`} style={{ position: "absolute", left: -KARTE.w, top: -KARTE.h }}>
       <defs>
@@ -167,19 +173,22 @@ const Stadtplan: React.FC<{ f: number; duLicht?: boolean }> = ({ f, duLicht }) =
       <path d={FLUSS} stroke="rgba(150,150,162,.35)" strokeWidth={62} fill="none" strokeLinecap="round" />
       <path d={FLUSS} stroke="#0c0c10" strokeWidth={58} fill="none" strokeLinecap="round" />
     </svg>
-    <div style={{ position: "absolute", left: DU.x, top: DU.y }}>
-      <Pin t={99} f={f} grau={!duLicht} />
-    </div>
+    {!ohneDu && (
+      <div style={{ position: "absolute", left: DU.x, top: DU.y }}>
+        <Pin t={99} f={f} grau={!duLicht} />
+      </div>
+    )}
     {PINS.map((p, i) => (
       <div key={i} style={{ position: "absolute", left: p.x, top: p.y }}>
-        <Pin t={f - p.bei} f={f} stern={p.stern} nr={i} />
+        <Pin t={f - p.bei - pinsAb} f={f} stern={p.stern} nr={i} />
       </div>
     ))}
   </div>
 );
 
-/** bild: feste Frame-Nummer (Storyboard/Wiederverwendung), ohneLabel: Kontext-Label aus, duLicht: «Du»-Pin leuchtet (Ende der Story) */
-export const M01Kartenflug: React.FC<{ bild?: number; ohneLabel?: boolean; duLicht?: boolean }> = ({ bild, ohneLabel, duLicht }) => {
+/** pinsAb: Pins fallen so viele Frames später (negativ = schon gelandet); labelAb: Frame des Label-Wechsels; ohneDu: «Du»-Pin weglassen (Reel legt eigenen darüber)
+ *  bild: feste Frame-Nummer (Storyboard/Wiederverwendung), ohneLabel: Kontext-Label aus, duLicht: «Du»-Pin leuchtet (Ende der Story) */
+export const M01Kartenflug: React.FC<{ bild?: number; ohneLabel?: boolean; duLicht?: boolean; pinsAb?: number; labelAb?: number; ohneDu?: boolean }> = ({ bild, ohneLabel, duLicht, pinsAb = 0, labelAb, ohneDu }) => {
   const aktuell = useCurrentFrame();
   const f = bild ?? aktuell;
   const k = kamera(f);
@@ -194,7 +203,7 @@ export const M01Kartenflug: React.FC<{ bild?: number; ohneLabel?: boolean; duLic
   const unschaerfe = Math.max(0, v - 1.1) * 4.5;
   const glas = 1 - glatt(SPITZE - 3, SPITZE + 4, f);
   const schliere = glatt(SPITZE - 3, SPITZE, f) * (1 - glatt(SPITZE, SPITZE + 4, f));
-  const labelP = glatt(SPITZE - 3, SPITZE + 5, f);
+  const labelP = labelAb === undefined ? glatt(SPITZE - 3, SPITZE + 5, f) : glatt(labelAb - 3, labelAb + 5, f);
 
   return (
     <AbsoluteFill style={{ background: farbe.ink, overflow: "hidden" }}>
@@ -225,14 +234,14 @@ export const M01Kartenflug: React.FC<{ bild?: number; ohneLabel?: boolean; duLic
             <div style={{ position: "absolute", inset: 0, borderRadius: 30, opacity: glas, background: `linear-gradient(155deg, rgba(${farbe.licht},.08), rgba(${farbe.licht},.02) 40%, rgba(${farbe.tief},.12))`, border: `1px solid rgba(${farbe.licht},.32)`, boxShadow: `inset 1px 1px 0 rgba(255,255,255,.4), 0 30px 80px rgba(0,0,0,.45)`, backdropFilter: glas > 0.5 ? "blur(4px)" : undefined }} />
             {/* im Glas: Plan an der Karte beschnitten */}
             <div style={{ position: "absolute", inset: 0, borderRadius: 30, overflow: "hidden", opacity: glas }}>
-              <Stadtplan f={f} duLicht={duLicht} />
+              <Stadtplan f={f} duLicht={duLicht} pinsAb={pinsAb} ohneDu={ohneDu} />
               <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(255,255,255,.06), transparent 35%, rgba(8,8,12,.45) 100%)" }} />
             </div>
             {/* nach dem Durchflug: derselbe Plan ohne Rand, weich ausgeblendet */}
             {glas < 0.999 && (
               <div style={{ position: "absolute", left: -KARTE.w, top: -KARTE.h, width: KARTE.w * 3, height: KARTE.h * 3, opacity: 1 - glas, WebkitMaskImage: "radial-gradient(ellipse 34% 40% at 46% 50%, black 55%, transparent 100%)" }}>
                 <div style={{ position: "absolute", left: KARTE.w, top: KARTE.h }}>
-                  <Stadtplan f={f} duLicht={duLicht} />
+                  <Stadtplan f={f} duLicht={duLicht} pinsAb={pinsAb} ohneDu={ohneDu} />
                 </div>
               </div>
             )}

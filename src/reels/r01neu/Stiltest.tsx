@@ -7,7 +7,7 @@ import { Schriften } from "../../components/Basis";
 import { cursorPosition, CursorPunkt } from "../../components/Cursor";
 import { Filmlook } from "../../kamera/welt";
 import { Ton } from "../../lib/kamera";
-import { flussKamera, kameraCss } from "../../lib/flussKamera";
+import { FlussKamera, flussKamera, kameraCss, Wegpunkt } from "../../lib/flussKamera";
 import { M01Kartenflug } from "../../motion/M01Kartenflug";
 import { M02Typo } from "../../motion/M02Typo";
 import { SchriftenR04 } from "../r04/Look";
@@ -21,7 +21,7 @@ const H = 1920;
 const KANTE = H / 2;
 
 // Takt (Frames im Stiltest) aus den Wortzeiten Take B: Frame = (t − 4,20) · 30
-const T = {
+export const T = {
   stapel: 9, // M02 startet, «Konkurrenz» 4,56 s
   du: 42, // «Du?» 5,61 s (= Ende M02-Stapel, harter Schnitt)
   seite1: 64, // «Irgendwo» 6,32 s: Seite 1 fällt herab
@@ -42,7 +42,7 @@ const easeOutExpo = (p: number) => (p >= 1 ? 1 : 1 - Math.pow(2, -10 * p));
 const kanteBei = (f: number) => KANTE * easeInOut(Math.min(1, Math.max(0, (f - T.seite1) / 7)));
 
 // ---------- Pin-Physik ----------
-const PIN_H = 250;
+export const PIN_H = 250;
 const PIN_W = (PIN_H * 40) / 54;
 const L = PIN_H * 0.55; // Schwerpunkt ab Spitze
 const START = { x: 720, y: 1060 }; // Spitze, solange der Pin schwebt
@@ -51,9 +51,9 @@ const RUHE_Y = BODEN - PIN_W / 2; // Schwerpunkt, wenn er liegt
 const schwanken = (f: number) => 3 * Math.sin((f - T.du) / 5.5) * glatt(T.du + 4, T.du + 10, f);
 
 type Pose = { x: number; y: number; rot: number; hoehe: number };
-type Physik = { posen: Pose[]; treffer: number; landung: number; aufprall2: number };
+export type Physik = { posen: Pose[]; treffer: number; landung: number; aufprall2: number };
 
-const simuliere = (): Physik => {
+export const simuliere = (): Physik => {
   // Treffer: Unterkante von Seite 1 erreicht den Kopf des Pins
   let treffer = T.seite1;
   while (kanteBei(treffer) < START.y - PIN_H + 10) treffer += 0.05;
@@ -72,7 +72,7 @@ const simuliere = (): Physik => {
   let aufprall2 = -1;
   let t = treffer / FPS;
   const ziel = -Math.PI / 2 + 0.035;
-  for (let f = 0; f < R01NEU_STILTEST_DAUER + 2; f++) {
+  for (let f = 0; f < R01NEU_STILTEST_DAUER + 90; f++) {
     if (f < treffer) {
       const r = schwanken(f);
       posen.push({ x: START.x, y: START.y, rot: r, hoehe: 0 });
@@ -171,19 +171,16 @@ const Zeiger: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-const KAMERA = flussKamera(
-  [
+export const SEITEN_WEGE: Wegpunkt[] = [
     { f: T.du, s: 1, cx: 540, cy: 960 },
     { f: 66, s: 1.03, cx: 565, cy: 990 },
     { f: 96, s: 1.07, cx: 560, cy: 1110 },
     { f: 124, s: 1.06, cx: 560, cy: 930 },
     { f: R01NEU_STILTEST_DAUER, s: 1.08, cx: 550, cy: 900 },
-  ],
-  R01NEU_STILTEST_DAUER,
-  { glaettung: 8, drift: 0.01 },
-);
+];
+const KAMERA = flussKamera(SEITEN_WEGE, R01NEU_STILTEST_DAUER, { glaettung: 8, drift: 0.01 });
 
-const Seiten: React.FC<{ f: number; physik: Physik }> = ({ f, physik }) => {
+export const Seiten: React.FC<{ f: number; physik: Physik; kamera?: FlussKamera; textAus?: number }> = ({ f, physik, kamera = KAMERA, textAus = 9999 }) => {
   const kante = kanteBei(f);
   const pose = physik.posen[Math.min(physik.posen.length - 1, Math.max(0, f))];
   const auf = spring({ frame: f - T.du, fps: FPS, config: { damping: 9, stiffness: 190, mass: 0.7 } });
@@ -194,7 +191,7 @@ const Seiten: React.FC<{ f: number; physik: Physik }> = ({ f, physik }) => {
   const aktiv = (k: number) => (f >= k ? Math.exp(-(f - k) / 18) : 0);
   const fallDu = glatt(physik.treffer, physik.treffer + 4, f);
   return (
-    <AbsoluteFill style={{ transform: kameraCss(KAMERA.bei(f)), transformOrigin: "0 0" }}>
+    <AbsoluteFill style={{ transform: kameraCss(kamera.bei(f)), transformOrigin: "0 0" }}>
       {/* Seite 2: heller Grund, lebt leicht (wandernder Lichtfleck + Korn), grösser als das Bild */}
       <div style={{ position: "absolute", left: -300, top: -300, width: W + 600, height: H + 600, background: pin.hell }} />
       <div style={{ position: "absolute", left: -300, top: -300, width: W + 600, height: H + 600, background: `radial-gradient(40% 30% at ${45 + 6 * Math.sin(f / 40)}% ${62 + 4 * Math.cos(f / 55)}%, rgba(255,255,255,.7), transparent 70%), radial-gradient(90% 60% at 50% 100%, rgba(59,30,140,.06), transparent 70%)` }} />
@@ -205,7 +202,7 @@ const Seiten: React.FC<{ f: number; physik: Physik }> = ({ f, physik }) => {
 
       {/* «Seite 2» wird geschrieben (ruhig, kein Effekt) */}
       {s2Zeichen > 0 && (
-        <div style={{ position: "absolute", left: 0, width: W, top: 1160, textAlign: "center", ...kopf(120, 0, "hell") }}>
+        <div style={{ position: "absolute", left: 0, width: W, top: 1160, textAlign: "center", ...kopf(120, 0, "hell"), opacity: 1 - glatt(textAus, textAus + 8, f) }}>
           {s2.slice(0, s2Zeichen)}
           <span style={{ opacity: s2Zeichen < s2.length || Math.floor(f / 8) % 2 === 0 ? 0.6 : 0 }}>|</span>
         </div>

@@ -94,3 +94,17 @@ Zu beachten im Bau: M01 dauert heute 3 s, das Label wechselt schon bei ~1 s; im 
   «Seite» wird geschrieben → «Da klickt»: Seite 1 wird zur Trefferliste, Cursor klickt zweimal, unten liegt der Pin still.
 - Ton: swish-06 (Stapel), klick-04 (Pin taucht auf), papier-05 (Seite 1 landet), swish-03 (Fall), schlag-07 (Aufprall + leiser zweiter), papier-01 (rutscht aus), klick-03 (2 Mausklicks).
 - Abweichung zum Storyboard: Pin kippt nicht selbst über die Kante, **Seite 1 stösst ihn hinunter** (liest sich physikalisch sauberer; Bild: die Konkurrenz drückt dich auf Seite 2).
+
+## Ganzes Reel v1 (04.12., Freigabe Stiltest «passt, bau das ganze Reel»)
+Composition `R01Neu` (`src/reels/r01neu/Reel01Neu.tsx`, Props `stimme`/`effekte`), 650 Frames = 21,7 s, Render `out/r01neu/reel01neu-v1.mp4`.
+| Frames | Stimme | Bild |
+|---|---|---|
+| 0–135 | Gerade sucht jemand … Und findet | M01 (Pins fallen ab «Und findet» 3,31 s, Label wechselt dort) |
+| 135–168 | deine Konkurrenz | M02 Stapel |
+| 168–262 | Du? … Seite zwei … klickt fast niemand | Stiltest v1 unverändert |
+| 262–306 | Dabei | Flug durch den Pin-Punkt (Bullauge), Bildhauer innen |
+| 306–428 | machst du richtig gute Arbeit. Nur: Im Dunkeln sieht sie keiner. | Bildhauer, 2 Meisselschläge mit Splittern, «GUTE ARBEIT.» steigt auf; bei «Dunkeln» Glühbirne aus, «KEINER.» als Kontur |
+| 428–464 | Sichtbar wird man | Rausflug aus dem Pin-Punkt auf den dunklen Stadtplan |
+| 464–557 | nicht zufällig. Solleva heisst: anheben. | Lichtkegel findet den Pin, «nicht zufällig.» getippt; Kamera fährt an den Pin, er hebt ab und füllt sich mit Licht |
+| 557–650 | Folge für mehr. | Rausfahrt (M01-Kamera rückwärts mit Minimum-Jerk) bis zur Glaskarte = erstes Bild; Pin leuchtet; Endkarte, Tipp → «Folge ich ✓» |
+Neu in M01: Props `pinsAb`, `labelAb`, `ohneDu`, Helfer `m01Du(bild)`. `Filmlook` hat jetzt `vignette` (Standard 0,42).
