@@ -163,8 +163,10 @@ const Split: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-export const M02Typo: React.FC = () => {
-  const f = useCurrentFrame();
+/** bild: feste Frame-Nummer (Wiederverwendung im Reel) */
+export const M02Typo: React.FC<{ bild?: number }> = ({ bild }) => {
+  const aktuell = useCurrentFrame();
+  const f = bild ?? aktuell;
   return (
     <AbsoluteFill style={{ background: DUNKEL }}>
       <SchriftenR04 />

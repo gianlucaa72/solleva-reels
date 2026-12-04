@@ -17,8 +17,9 @@ export const pin = {
  * Der Pin als Figur. zustand: 0 = grau/gestrichelt («Du», unsichtbar), 1 = voll leuchtend.
  * h = Höhe in px; Spitze liegt bei (0,0) des Elternelements, gedreht um die Spitze.
  */
-export const GrosserPin: React.FC<{ h: number; licht?: number; drehung?: number; liegend?: boolean; label?: string; style?: React.CSSProperties }> = ({
+export const GrosserPin: React.FC<{ h: number; licht?: number; drehung?: number; liegend?: boolean; label?: string; aufHell?: boolean; style?: React.CSSProperties }> = ({
   h,
+  aufHell,
   licht = 0,
   drehung = 0,
   label,
@@ -35,14 +36,14 @@ export const GrosserPin: React.FC<{ h: number; licht?: number; drehung?: number;
       <svg width={w} height={h} viewBox="0 0 40 54" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="0.6" y2="1">
-            <stop offset="0" stopColor={`rgba(255,255,255,${0.15 + 0.85 * licht})`} />
+            <stop offset="0" stopColor={aufHell && licht < 0.5 ? "rgba(214,212,228,.95)" : `rgba(255,255,255,${0.15 + 0.85 * licht})`} />
             <stop offset="1" stopColor={`rgba(${Math.round(120 + 81 * licht)},${Math.round(118 + 77 * licht)},${Math.round(150 + 89 * licht)},${0.45 + 0.55 * licht})`} />
           </linearGradient>
         </defs>
         <path
           d="M20 53 C20 53 3 32 3 20 A17 17 0 1 1 37 20 C37 32 20 53 20 53 Z"
           fill={`url(#${id})`}
-          stroke={`rgba(${licht > 0.5 ? "255,255,255" : "200,198,225"},${0.55 + 0.4 * licht})`}
+          stroke={aufHell && licht < 0.5 ? "rgba(7,10,36,.42)" : `rgba(${licht > 0.5 ? "255,255,255" : "200,198,225"},${0.55 + 0.4 * licht})`}
           strokeWidth={0.9}
           strokeDasharray={grauA > 0.5 ? "3 2.4" : undefined}
         />

@@ -89,7 +89,8 @@ export const Bewegungsunschaerfe: React.FC<{ f: number; tempo: number; render: (
 };
 
 /** Feste Ebene über allem (nicht von der Kamera bewegt): Filmkorn, Vignette, 1–2 % Flackern. */
-export const Filmlook: React.FC = () => {
+/** vignette: Stärke des Randabfalls (Standard 0,42; auf hellen Flächen kleiner) */
+export const Filmlook: React.FC<{ vignette?: number }> = ({ vignette = 0.42 }) => {
   const f = useCurrentFrame();
   const zufall = (n: number) => {
     const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
@@ -108,7 +109,7 @@ export const Filmlook: React.FC = () => {
           <rect width="100%" height="100%" filter={`url(#korn${seed})`} />
         </svg>
       </AbsoluteFill>
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse 78% 62% at 50% 48%, transparent 58%, rgba(20,10,5,.42) 100%)" }} />
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse 78% 62% at 50% 48%, transparent 58%, rgba(20,10,5,${vignette}) 100%)` }} />
       <AbsoluteFill style={{ background: "#000", opacity: flackern }} />
     </AbsoluteFill>
   );

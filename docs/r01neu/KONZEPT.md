@@ -85,3 +85,12 @@ Referenz-Clips sind abgeschlossen (Bausteine M01 Kartenflug, M02 Typo); ab jetzt
 Stimme: **Take B** (Wahl Gianluca). `docs/r01neu/storyboard-v1.png`, Composition `R01NeuStoryboardPin` (`src/reels/r01neu/StoryboardPin.tsx`), grosser Pin in `src/reels/r01neu/Pin.tsx`.
 Anker Take B: «Und findet» 3,31 · «Konkurrenz» 4,56 · «Du?» 5,61 · «Seite zwei» 6,92 · «niemand» 8,64 · «Dabei» 9,44 · «Arbeit» 10,96 · «Dunkeln» 12,60 · «Sichtbar» 14,40 · «zufällig» 15,48 · «Solleva» 16,48 · «anheben» 17,72 · «Folge» 18,56 · Ende 19,76.
 Zu beachten im Bau: M01 dauert heute 3 s, das Label wechselt schon bei ~1 s; im Reel wird M01 auf die Stimme gestreckt (Label-Wechsel auf «Und findet» 3,31 s, Pins fallen ab dort).
+
+## Storyboard-Freigabe + Stiltest v1 (04.12.)
+- Freigabe Gianluca: Abfolge passt; Szene 6 **ohne Zahlen**; Szene 7 Flug durch den Pin-Punkt (Bullauge) **ja**.
+- Stiltest v1 (`R01NeuStiltest`, `src/reels/r01neu/Stiltest.tsx`, `docs/r01neu/stiltest-v1.mp4`, 5,3 s = Take B 4,20–9,55 s):
+  Ende M01 → M02-Stapel auf «Konkurrenz» → harter Schnitt auf «Du?» (Pin taucht mit Feder auf, schwankt) → «Irgendwo»: Seite 1 fällt von oben,
+  ihre Kante trifft den Kopf des Pins und stösst ihn hinunter (Physik-Simulation: Schwerkraft, 2 Aufpraller, schaukelt in die Liegelage) →
+  «Seite» wird geschrieben → «Da klickt»: Seite 1 wird zur Trefferliste, Cursor klickt zweimal, unten liegt der Pin still.
+- Ton: swish-06 (Stapel), klick-04 (Pin taucht auf), papier-05 (Seite 1 landet), swish-03 (Fall), schlag-07 (Aufprall + leiser zweiter), papier-01 (rutscht aus), klick-03 (2 Mausklicks).
+- Abweichung zum Storyboard: Pin kippt nicht selbst über die Kante, **Seite 1 stösst ihn hinunter** (liest sich physikalisch sauberer; Bild: die Konkurrenz drückt dich auf Seite 2).
