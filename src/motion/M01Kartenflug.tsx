@@ -4,7 +4,7 @@
 // danach sehr langes, sanftes Ausrollen; nie Stillstand. Fokus Mitte, Rand blass (Vignette + Unschärfe).
 // Palette Visitenkarte: Nachtblau #070A24 + tiefes Violett #3B1E8C.
 import React from "react";
-import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { Schriften } from "../components/Basis";
 import { Filmlook } from "../kamera/welt";
 import { ARCHIVO } from "../reels/r05/Look";
@@ -67,28 +67,58 @@ const STRASSEN = (() => {
 })();
 // Konkurrenz-Pins (leuchten nacheinander auf), Lage in Karten-Koordinaten; der letzte liegt im Ziel der Fahrt
 const PINS = [
-  { x: 80, y: 290, bei: 4, stern: "4,7" },
+  { x: 125, y: 300, bei: 4, stern: "4,7" },
   { x: 610, y: 150, bei: 8, stern: "4,9" },
   { x: 420, y: 250, bei: 11, stern: "4,8" },
   { x: 180, y: 330, bei: 14, stern: "4,6" },
   { x: 600, y: 330, bei: 17, stern: "4,9" },
   { x: 300, y: 405, bei: 20, stern: "5,0" },
 ];
-const DU = { x: 470, y: 500 };
+const DU = { x: 395, y: 520 };
 
-const Pin: React.FC<{ an: number; grau?: boolean; stern?: string }> = ({ an, grau, stern }) => {
-  const sk = 0.6 + 0.4 * an;
-  const kern = grau ? "rgba(165,163,191,.55)" : `rgba(${farbe.licht},1)`;
+const GOLD = "#F2C46D"; // Marke: Gold nur für Bewertungssterne
+const FALL = 9; // Frames vom Loslassen bis zur Landung inkl. kleinem Nachfedern
+
+/** Pin fällt mit Schwerkraft, landet, federt einmal leicht nach; Schatten + Ring am Boden (Physik-Moment) */
+const Pin: React.FC<{ t: number; f: number; grau?: boolean; stern?: string; nr?: number }> = ({ t, f, grau, stern, nr = 0 }) => {
+  if (t < 0) return null;
+  const p = Math.min(1, t / FALL);
+  // Fall (Parabel) bis 60 %, danach ein kleiner Hüpfer (8 px)
+  const hoehe = p < 0.6 ? 70 * (1 - Math.pow(p / 0.6, 2)) : 8 * Math.sin((Math.PI * (p - 0.6)) / 0.4);
+  const gelandet = Math.max(0, t - FALL * 0.6);
+  const ring = gelandet > 0 && gelandet < 14 ? gelandet / 14 : 0;
+  const atmen = 0.85 + 0.15 * Math.sin(f / 18 + nr); // Glow lebt nach dem Landen weiter
+  const da = glatt(0, 3, t);
+  const kopf = grau ? "rgba(165,163,191,.5)" : "url(#pin-verlauf)";
   return (
-    <div style={{ position: "absolute", left: -22, top: -56, width: 44, height: 56, transform: `scale(${sk})`, transformOrigin: "50% 100%", opacity: grau ? 0.75 : an }}>
-      {!grau && <div style={{ position: "absolute", left: -40, top: -30, width: 124, height: 124, borderRadius: "50%", background: `radial-gradient(closest-side, rgba(${farbe.hell},${0.55 * an}), transparent)` }} />}
-      <svg width="44" height="56" viewBox="0 0 44 56" style={{ position: "absolute", inset: 0 }}>
-        <path d="M22 55 C22 55 4 33 4 21 A18 18 0 1 1 40 21 C40 33 22 55 22 55 Z" fill={kern} />
-        <circle cx="22" cy="21" r="7" fill={grau ? "rgba(5,7,26,.6)" : `rgb(${farbe.tief})`} />
-      </svg>
-      {stern && (
-        <div style={{ position: "absolute", left: 50, top: 4, padding: "3px 9px", borderRadius: 10, background: "rgba(5,7,26,.55)", border: `1px solid rgba(${farbe.licht},.25)`, fontFamily: ARCHIVO, fontWeight: 600, fontSize: 17, color: farbe.text, whiteSpace: "nowrap", opacity: glatt(0.4, 1, an) }}>★ {stern}</div>
+    <div style={{ position: "absolute", left: 0, top: 0, opacity: da }}>
+      {/* Bodenschatten: klein und hell in der Luft, satt bei Landung */}
+      <div style={{ position: "absolute", left: -14 + hoehe * 0.06, top: -5, width: 28 - hoehe * 0.12, height: 10, borderRadius: "50%", background: `rgba(0,0,0,${0.55 - hoehe * 0.005})`, filter: "blur(3px)" }} />
+      {ring > 0 && !grau && (
+        <div style={{ position: "absolute", left: -10 - 40 * ring, top: -4 - 14 * ring, width: 20 + 80 * ring, height: 8 + 28 * ring, borderRadius: "50%", border: `1.5px solid rgba(${farbe.licht},${0.55 * (1 - ring)})` }} />
       )}
+      <div style={{ position: "absolute", left: -20, top: -54 - hoehe, width: 40, height: 54 }}>
+        {!grau && <div style={{ position: "absolute", left: -36, top: -30, width: 112, height: 112, borderRadius: "50%", background: `radial-gradient(closest-side, rgba(${farbe.hell},${0.42 * atmen}), transparent)` }} />}
+        <svg width="40" height="54" viewBox="0 0 40 54" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+          <defs>
+            <linearGradient id="pin-verlauf" x1="0" y1="0" x2="0.6" y2="1">
+              <stop offset="0" stopColor="#ffffff" />
+              <stop offset="1" stopColor="#c9c3ef" />
+            </linearGradient>
+          </defs>
+          <path d="M20 53 C20 53 3 32 3 20 A17 17 0 1 1 37 20 C37 32 20 53 20 53 Z" fill={kopf} stroke={grau ? "rgba(200,198,225,.55)" : "rgba(255,255,255,.9)"} strokeWidth={grau ? 1.5 : 1} strokeDasharray={grau ? "4 3" : undefined} />
+          <circle cx="20" cy="20" r="6.5" fill={grau ? "rgba(5,7,26,.55)" : `rgb(${farbe.tief})`} />
+          {!grau && <path d="M10 12 A12 12 0 0 1 22 7" stroke="rgba(255,255,255,.9)" strokeWidth="2" fill="none" strokeLinecap="round" />}
+        </svg>
+        {stern && (
+          <div style={{ position: "absolute", left: 46, top: 6, padding: "4px 10px 4px 8px", borderRadius: 12, background: "rgba(10,12,34,.62)", border: `1px solid rgba(${farbe.licht},.22)`, boxShadow: "0 6px 18px rgba(0,0,0,.35)", fontFamily: ARCHIVO, fontWeight: 600, fontSize: 16, color: farbe.text, whiteSpace: "nowrap", opacity: glatt(FALL * 0.6, FALL + 3, t), transform: `translateX(${(1 - glatt(FALL * 0.6, FALL + 3, t)) * -8}px)` }}>
+            <span style={{ color: GOLD }}>★</span> {stern}
+          </div>
+        )}
+        {grau && (
+          <div style={{ position: "absolute", left: 46, top: 6, padding: "4px 10px", borderRadius: 12, border: "1px dashed rgba(200,198,225,.45)", fontFamily: ARCHIVO, fontWeight: 600, fontSize: 16, color: farbe.grau, whiteSpace: "nowrap" }}>Du</div>
+        )}
+      </div>
     </div>
   );
 };
@@ -103,15 +133,14 @@ const Stadtplan: React.FC<{ f: number }> = ({ f }) => (
         <path key={i} d={l.d} stroke={`rgba(${farbe.licht},${l.o})`} strokeWidth={l.w} fill="none" strokeLinecap="round" />
       ))}
     </svg>
+    <div style={{ position: "absolute", left: DU.x, top: DU.y }}>
+      <Pin t={99} f={f} grau />
+    </div>
     {PINS.map((p, i) => (
       <div key={i} style={{ position: "absolute", left: p.x, top: p.y }}>
-        <Pin an={glatt(p.bei, p.bei + 7, f)} stern={p.stern} />
+        <Pin t={f - p.bei} f={f} stern={p.stern} nr={i} />
       </div>
     ))}
-    <div style={{ position: "absolute", left: DU.x, top: DU.y }}>
-      <Pin an={1} grau />
-      <div style={{ position: "absolute", left: 22, top: -44, fontFamily: ARCHIVO, fontWeight: 600, fontSize: 17, color: farbe.grau, opacity: 0.8 }}>Du</div>
-    </div>
   </div>
 );
 
@@ -141,9 +170,16 @@ export const M01Kartenflug: React.FC = () => {
         </filter>
       </svg>
 
-      {/* Hintergrund: Horizont (Higgsfield), leicht unscharf = Fokus liegt auf der Karte */}
+      {/* Hintergrund neutral (Wunsch Gianluca 04.12.), leicht unscharf = Fokus liegt auf der Karte */}
       <AbsoluteFill style={{ transform: welt(xHg, yHg, sHg), transformOrigin: "0 0", filter: "blur(3px)" }}>
-        <Img src={staticFile("assets/r01neu/roh/horizont-a.png")} style={{ position: "absolute", left: -60, top: -110, width: W + 120, height: H + 220, objectFit: "cover" }} />
+        {/* Neutral: Nachtblau-Verlauf + weiches, wanderndes Licht hinter der Karte + feines Korn */}
+        <AbsoluteFill style={{ background: "linear-gradient(180deg, #0b0d28 0%, #070923 45%, #04051a 100%)" }} />
+        <AbsoluteFill style={{ background: `radial-gradient(38% 22% at ${50 + Math.sin(f / 50) * 6}% ${52 + Math.cos(f / 60) * 3}%, rgba(${farbe.tief},.42), transparent 72%)` }} />
+        <AbsoluteFill style={{ background: `radial-gradient(30% 18% at ${30 + Math.cos(f / 70) * 5}% 20%, rgba(${farbe.licht},.05), transparent 70%)` }} />
+        <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: 0.08, mixBlendMode: "screen" }}>
+          <filter id="m01-korn"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={3} /></filter>
+          <rect width={W} height={H} filter="url(#m01-korn)" />
+        </svg>
       </AbsoluteFill>
 
       {/* Karte (Glas + Stadtplan) */}
