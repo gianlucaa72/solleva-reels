@@ -75,3 +75,8 @@ Referenz-Clips sind abgeschlossen (Bausteine M01 Kartenflug, M02 Typo); ab jetzt
 | 7 | Sichtbar wird man nicht zufällig. | Lichtkegel sucht und findet den Pin |
 | 8 | Solleva heisst: anheben. | Pin wird angehoben, füllt sich mit Licht |
 | 9 | Folge für mehr. | Rausfahrt: Pin leuchtet im Stadtplan, Loop zum Anfang |
+
+## Stimme (04.12.)
+- ElevenLabs eleven_v4, René Deutschmann, 2 Takes: `assets/r01neu/stimme/take-a.mp3` (19,2 s) und `take-b.mp3` (19,7 s, etwas langsamer).
+- Wortzeiten: `take-a-woerter.json`, `take-b-woerter.json`. Regie-Tags wurden **nicht** gesprochen (Pegel und Tonhöhe geprüft; «Du?» steigt von ~100 auf ~270 Hz, danach 0,45 s Pause).
+- Szenen-Anker Take A: «Konkurrenz» 4,48 · «Du?» 5,53 · «Seite zwei» 6,76 · «niemand» 8,52 · «Arbeit» 10,72 · «Dunkeln» 12,40 · «Sichtbar» 14,14 · «Solleva» 16,30 · «anheben» 17,40 · «mehr» 19,28.
