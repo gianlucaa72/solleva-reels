@@ -25,6 +25,10 @@ const H = 1920;
 export const R01NEU_DAUER = 650;
 
 const sek = (s: number) => Math.round(s * FPS);
+// Pins fallen direkt nach dem Durchflug in die Karte, etwa alle 0,4 s einer (Feedback: kein Loch bis «Und findet»)
+const PINS_AB = 15;
+const PINS_TAKT = 3.75;
+const PINS_BEI = [4, 8, 11, 14, 17, 20].map((b) => PINS_AB + b * PINS_TAKT);
 const OFF = 126; // Stiltest-Frame + 126 = Reel-Frame (Stiltest begann bei 4,20 s)
 
 // ---------- Takt (Reel-Frames) aus den Wortzeiten Take B ----------
@@ -281,7 +285,7 @@ export const R01Neu: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ stim
   let szene: React.ReactNode;
   let hellerGrund = false;
   if (f < Z.stapel) {
-    szene = <M01Kartenflug bild={f} pinsAb={Z.undFindet - 4} labelAb={Z.undFindet} />;
+    szene = <M01Kartenflug bild={f} pinsAb={PINS_AB} pinsTakt={PINS_TAKT} labelAb={Z.undFindet} />;
   } else if (f < Z.du) {
     szene = <M02Typo bild={f - Z.stapel} />;
   } else if (f < Z.zoomEin) {
@@ -337,7 +341,7 @@ export const R01Neu: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ stim
       {effekte && (
         <>
           <Ton nr="swish-03" bei={4} vol={0.18} />
-          <Ton nr="klick-04" bei={Z.undFindet + 6} vol={0.25} />
+          {PINS_BEI.map((b) => <Ton key={b} nr="klick-04" bei={Math.round(b + 6)} vol={0.12} />)}
           {/* Stiltest v1 (freigegeben) */}
           <Ton nr="swish-06" bei={Z.stapel} vor={2} vol={0.3} />
           <Ton nr="klick-04" bei={Z.du + 2} vol={0.35} />
