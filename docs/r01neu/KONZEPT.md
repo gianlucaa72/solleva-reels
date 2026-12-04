@@ -58,3 +58,20 @@ Freistellen lokal (rembg), keine Credits. Stimme ElevenLabs (René Deutschmann),
 ## Stand 03.12.2026 abends
 - Motion-Modul M01 Kartenflug v2 (`src/motion/M01Kartenflug.tsx`): Kamera als **eine** durchgehende Kurve, von Gianluca als «definitiv besser» bestätigt. v1 (Phasen aneinandergehängt) ruckelte.
 - Offen für morgen: Farbrichtung (Gianluca mag Violett nicht mehr: a neutral Schwarz/Kühlweiss, b Tiefblau, c warm Bernstein; für alle Reels oder nur dieses?), Planet/Hintergrund als Higgsfield-Bild (Freigabe), dann Typo-Modul, Kalenderblätter, Filmcrew-Liste nach gleichem Ablauf.
+
+## Story v1 «Der graue Pin» (04.12.2026, Entscheide Gianluca)
+Referenz-Clips sind abgeschlossen (Bausteine M01 Kartenflug, M02 Typo); ab jetzt eigene Story, Referenzen nur noch für Technik/Gefühl.
+- **Hauptfigur:** der graue, gestrichelte «Du»-Pin aus M01 (roter Faden durchs ganze Reel). Glas-Schach und Dünen fallen weg: eine Welt (Stadtplan) + das Innere des Pins.
+- **Satz 3/4 (Variante c):** Physik-Moment: der Pin kippt über die Kante von Seite 1, fällt auf Seite 2, rollt aus und bleibt liegen. Oben auf Seite 1 wird geklickt, unten passiert nichts.
+- **Ende:** Pin wird angehoben und **leuchtet sichtbar**, kein «Platz 1»-Versprechen.
+| # | Satz | Bild |
+|---|---|---|
+| 1 | Gerade sucht jemand genau das, was du machst. | M01: Fahrt in die Glaskarte, Stadtplan |
+| 2 | Und findet: deine Konkurrenz. | Pins fallen mit Sternen, grauer «Du»-Pin daneben |
+| 3 | Du? Irgendwo auf Seite zwei. | M02: KONKURRENZ-Stapel → SEITE 1 vs SEITE 2; Pin kippt über die Kante, fällt, rollt aus |
+| 4 | Da klickt fast niemand. | Seite 1: Cursor klickt; Seite 2: Pin liegt still |
+| 5 | Dabei machst du richtig gute Arbeit. | Fahrt in den Pin: drin wird gearbeitet (offen: Bildhauer oder echtes Handwerk) |
+| 6 | Nur: Im Dunkeln sieht sie keiner. | Licht geht aus |
+| 7 | Sichtbar wird man nicht zufällig. | Lichtkegel sucht und findet den Pin |
+| 8 | Solleva heisst: anheben. | Pin wird angehoben, füllt sich mit Licht |
+| 9 | Folge für mehr. | Rausfahrt: Pin leuchtet im Stadtplan, Loop zum Anfang |
