@@ -13,7 +13,8 @@ export const M01_DAUER = 84;
 
 const W = 1080;
 const H = 1920;
-const farbe = { ink: "#04060a", nacht: "#0a0f18", text: "#eef2f8", grau: "#9aa3b2", licht: "225,234,255" };
+// Palette «Visitenkarte»: Nachtblau #070A24 + tiefes Violett #3B1E8C (aus dem Logo), kein Lavendel
+const farbe = { ink: "#05071a", nacht: "#0b0d2e", text: "#f2f1f8", grau: "#a5a3bf", licht: "232,230,250", tief: "59,30,140" };
 const KARTE = { x: 192, y: 690, w: 705, h: 560 };
 const KX = KARTE.x + KARTE.w / 2;
 const KY = KARTE.y + KARTE.h / 2;
@@ -81,8 +82,8 @@ const Horizont: React.FC<{ drift: number }> = ({ drift }) => {
   const cy = 2150;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <AbsoluteFill style={{ background: `radial-gradient(60% 30% at 70% 88%, rgba(${farbe.licht},.10), transparent 70%)` }} />
-      <div style={{ position: "absolute", left: cx - r, top: cy - r, width: 2 * r, height: 2 * r, borderRadius: "50%", background: `radial-gradient(circle at 25% 20%, #1b2433, ${farbe.ink} 45%)`, boxShadow: `-2px -4px 10px rgba(${farbe.licht},.35), -20px -30px 90px rgba(${farbe.licht},.12), -60px -90px 260px rgba(120,150,200,.10)` }} />
+      <AbsoluteFill style={{ background: `radial-gradient(60% 34% at 70% 88%, rgba(${farbe.tief},.55), transparent 72%)` }} />
+      <div style={{ position: "absolute", left: cx - r, top: cy - r, width: 2 * r, height: 2 * r, borderRadius: "50%", background: `radial-gradient(circle at 25% 20%, #2a1a6a, #100b36 30%, ${farbe.ink} 55%)`, boxShadow: `-2px -4px 10px rgba(${farbe.licht},.35), -20px -30px 90px rgba(${farbe.tief},.7), -60px -90px 260px rgba(${farbe.tief},.5)` }} />
     </AbsoluteFill>
   );
 };
@@ -119,7 +120,7 @@ export const M01Kartenflug: React.FC = () => {
       <AbsoluteFill style={{ filter: unschaerfe > 0.3 ? "url(#m01-vblur)" : undefined }}>
         <AbsoluteFill style={{ transform: welt(sHg, mix(KX, FOKUS_END.x, p * 0.25), mix(KY, FOKUS_END.y, p * 0.25)), transformOrigin: "0 0" }}>
           <AbsoluteFill style={{ background: `linear-gradient(180deg, ${farbe.nacht}, ${farbe.ink} 60%)` }} />
-          <AbsoluteFill style={{ background: `radial-gradient(45% 25% at ${35 + drift / 10}% 15%, rgba(${farbe.licht},.07), transparent 70%)` }} />
+          <AbsoluteFill style={{ background: `radial-gradient(50% 28% at ${35 + drift / 10}% 15%, rgba(${farbe.tief},.45), transparent 70%)` }} />
           <Horizont drift={drift} />
         </AbsoluteFill>
         <AbsoluteFill style={{ transform: welt(s, fx, fy), transformOrigin: "0 0" }}>
