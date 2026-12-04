@@ -27,3 +27,13 @@ Vergleichsbild: `out/motion/m01-vergleich.png` (oben Original, unten M01).
 v1 abgelehnt: «am Anfang hackt es fast, dann bam zoomt es rein», Planet künstlich/zu hell, Glas-UI zu deckend, «Schreiner in der Nähe» gefällt nicht, Violett gefällt nicht.
 **Lehre:** Gemessene Phasen nicht als getrennte Kurvenstücke aneinanderhängen (jedes Stück startet bei Tempo 0 → Ruckeln). Eine Kurve über den ganzen Clip: 15 % Grundfahrt (sin-Auslauf, nie Stillstand) + 85 % Minimum-Jerk auf t^2.1 (Spitze bei ~72 %), Zoom im Log-Massstab. Tempo pro Frame: 0,36 → Spitze 3,7 (Frame 48–51) → 0, ohne Knick.
 Glas fast durchsichtig (Füllung 2–7 %, 1-px-Kante), Inhalt = Diagramm «Klicks auf Google» (Konkurrenz hoch, Du winzig), neutral Schwarz/Kühlweiss.
+
+## M01 v3: Kamera = gemessene Bahn (04.12.2026)
+Gianluca: «Karte kommt zuerst ein bisschen schneller ins Bild (ich bin da!), bremst und zoomt direkt rein, bremst aber sehr sanft; Fokus Mitte, Rand blass.»
+Wichtig: 0–1,1 s der Aufnahme ist der pausierte Pinterest-Player (Play-Knopf, Mauszeiger), das Video startet bei ~1,1 s **schon in Fahrt**. v1 hatte diesen Stillstand fälschlich als «ruhigen Vorlauf» übernommen.
+Messung: SIFT-Merkmale nur in der Karte (OpenCV, `estimateAffinePartial2D`), doppelte Frames der Bildschirmaufnahme verworfen, 1,10–3,47 s. Ergebnis (1080er-Bild):
+- Karte steigt anfangs mit ~520 px/s und bremst in 0,4 s auf ~200 px/s («ich bin da»), Zoom läuft gleichzeitig ganz langsam an.
+- Zoom-Tempo (ln/s) steigt stetig: 0,05 → 0,5 (1,6 s) → 1,0 (1,8 s) → Spitze 3,7 bei 2,06 s (Karte grösser als das Bild), dann rasch auf 0,5 und **sehr lange Ausroll-Phase** 0,16 → 0,06 → 0,02 (bis 3,4 s), nie 0.
+- Gesamt: Karte ×2,4, Mitte wandert nach oben rechts.
+Umsetzung: Tabelle `src/motion/m01Messung.ts` (30 fps, Tempo mit Gauss σ 1,6 Frames geglättet) treibt die Kamera direkt; nach Messende Resttempo 0,02/s. Unschärfe proportional zum Tempo über 1,1 ln/s. Hintergrund Parallax (Skala^0,18, 25 % der Verschiebung) und 3 px unscharf, Vignette = Fokus Mitte.
+**Lehre:** Kamerabahnen aus Referenzen messen und als Tabelle übernehmen, statt Kurven zu raten.
