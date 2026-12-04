@@ -108,3 +108,12 @@ Composition `R01Neu` (`src/reels/r01neu/Reel01Neu.tsx`, Props `stimme`/`effekte`
 | 464–557 | nicht zufällig. Solleva heisst: anheben. | Lichtkegel findet den Pin, «nicht zufällig.» getippt; Kamera fährt an den Pin, er hebt ab und füllt sich mit Licht |
 | 557–650 | Folge für mehr. | Rausfahrt (M01-Kamera rückwärts mit Minimum-Jerk) bis zur Glaskarte = erstes Bild; Pin leuchtet; Endkarte, Tipp → «Folge ich ✓» |
 Neu in M01: Props `pinsAb`, `labelAb`, `ohneDu`, Helfer `m01Du(bild)`. `Filmlook` hat jetzt `vignette` (Standard 0,42).
+
+## Feedback v1 + neuer Schluss «Museum» (04.12. abends, offen)
+- Feedback Gianluca: v1 «sehr stark», besonders die ruhige Kamera. Pins kamen zu spät (Loch bis 4 s) → **erledigt**: Pins fallen ab ~1 s, alle 0,4 s (`PINS_AB`/`PINS_TAKT`, Vorschau `docs/r01neu/anfang-v2.mp4`).
+- Schluss mit dem leuchtenden Pin zu schwach. Variante «Seite 1 + Klick» (`storyboard-schluss.png`) **abgelehnt**: nicht wieder an einen früheren Ort zurück.
+- **Gewählt: Museum** (Farben dürfen von Solleva abweichen: Museumsgrün, Gold, Holz, roter Samt):
+  dunkle Werkstatt → «Sichtbar wird man»: Klack, ein Scheinwerfer auf die Statue, Kamera fährt zurück, wir stehen in einer dunklen Museumshalle →
+  «nicht zufällig»: klack-klack-klack, weitere Scheinwerfer, Halle mit Besuchern sichtbar → «Solleva heisst: anheben»: Marmorsockel fährt aus dem Boden,
+  hebt die Statue, Kamera weiter zurück → «Folge für mehr» als Museumsschild, Tipp → «Folge ich ✓».
+- **Wartet auf Freigabe** (Higgsfield gpt_image_2_6, 0,75 Credits/Bild, Guthaben 1200): Museumshalle 9:16 (2 Varianten) + gleiche Statue ganze Figur nach Vorlage bildhauer-b (2 Varianten), dann freistellen. ≈ 3–5 Credits.
