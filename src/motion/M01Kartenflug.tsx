@@ -47,27 +47,50 @@ const zufall = (seed: number) => {
     return (s - 1) / 2147483646;
   };
 };
-const STRASSEN = (() => {
-  const r = zufall(11);
-  const linien: { d: string; w: number; o: number }[] = [];
-  // Hauptstrassen (geschwungen)
-  linien.push({ d: "M -760 180 C -400 90, -150 170, 180 120 C 330 230, 520 190, 520 190 S 760 120, 1100 200 S 1400 150, 1520 120", w: 7, o: 0.32 });
-  linien.push({ d: "M 160 -570 C 260 -200, 230 160, 180 330 S 300 800, 240 1140", w: 6, o: 0.28 });
-  linien.push({ d: "M -760 470 C -300 380, 200 400, 420 470 S 900 330, 1520 420", w: 5, o: 0.25 });
-  linien.push({ d: "M 900 -570 C 850 -100, 980 300, 860 1140", w: 5, o: 0.22 });
-  // Nebenstrassen (leicht gedrehtes Raster)
-  for (let i = 0; i < 150; i++) {
-    const x = r() * 2280 - 760;
-    const y = r() * 1710 - 570;
-    const len = 80 + r() * 220;
-    const a = (r() < 0.5 ? 0.18 : 1.75) + (r() - 0.5) * 0.2;
-    linien.push({ d: `M ${x} ${y} L ${x + Math.cos(a) * len} ${y + Math.sin(a) * len}`, w: 2 + r() * 1.5, o: 0.1 + r() * 0.12 });
+// Stadtplan nach Ref. «Navigation» (Pinterest, 04.12.): dichtes graues Raster, zwei Stadtteile mit
+// verschieden gedrehtem Raster, dunkles Flussband, Blöcke dunkel. Fläche = 3-fache Karte (-w..2w, -h..2h).
+const FLUSS = "M 1520 200 C 1100 330, 900 260, 790 260 C 600 300, 520 250, 380 300 S 120 330, -20 290 S -500 240, -760 330";
+type Strasse = { d: string; w: number; o: number };
+const raster = (seed: number, winkel: number, cx: number, cy: number): Strasse[] => {
+  const r = zufall(seed);
+  const out: Strasse[] = [];
+  const L = 1700;
+  for (const dir of [0, 1]) {
+    const a = winkel + (dir ? Math.PI / 2 : 0);
+    const ux = Math.cos(a), uy = Math.sin(a); // Richtung der Strasse
+    const nx = -uy, ny = ux; // Versatz quer dazu
+    let off = -L;
+    let k = 0;
+    while (off < L) {
+      const haupt = k % 4 === 0;
+      const ox = cx + nx * off, oy = cy + ny * off;
+      if (haupt) {
+        out.push({ d: `M ${ox - ux * L} ${oy - uy * L} L ${ox + ux * L} ${oy + uy * L}`, w: 6, o: 0.34 });
+      } else {
+        // Nebenstrassen mit Lücken → unregelmässige Blöcke
+        let t = -L + r() * 200;
+        while (t < L) {
+          const len = 90 + r() * 320;
+          if (r() > 0.22) out.push({ d: `M ${ox + ux * t} ${oy + uy * t} L ${ox + ux * (t + len)} ${oy + uy * (t + len)}`, w: 2.2 + r() * 1.2, o: 0.15 + r() * 0.1 });
+          t += len + 40 + r() * 120;
+        }
+      }
+      off += 28 + r() * 20;
+      k++;
+    }
   }
-  return linien;
-})();
+  return out;
+};
+const NORD = raster(11, -0.1, 380, 0);
+const SUED = raster(23, 0.22, 380, 600);
+const ALLEEN: Strasse[] = [
+  { d: "M -760 -300 C -200 -150, 300 -60, 640 90 S 1200 140, 1520 60", w: 9, o: 0.42 },
+  { d: "M 60 1140 C 120 800, 260 600, 330 300 S 420 -200, 300 -570", w: 8, o: 0.4 },
+];
+
 // Konkurrenz-Pins (leuchten nacheinander auf), Lage in Karten-Koordinaten; der letzte liegt im Ziel der Fahrt
 const PINS = [
-  { x: 95, y: 228, bei: 4, stern: "4,7" },
+  { x: 140, y: 222, bei: 4, stern: "4,7" },
   { x: 610, y: 150, bei: 8, stern: "4,9" },
   { x: 420, y: 250, bei: 11, stern: "4,8" },
   { x: 180, y: 330, bei: 14, stern: "4,6" },
@@ -127,11 +150,22 @@ const Pin: React.FC<{ t: number; f: number; grau?: boolean; stern?: string; nr?:
 const Stadtplan: React.FC<{ f: number }> = ({ f }) => (
   <div style={{ position: "absolute", left: 0, top: 0, width: KARTE.w, height: KARTE.h }}>
     <svg width={KARTE.w * 3} height={KARTE.h * 3} viewBox={`${-KARTE.w} ${-KARTE.h} ${KARTE.w * 3} ${KARTE.h * 3}`} style={{ position: "absolute", left: -KARTE.w, top: -KARTE.h }}>
-      {/* Fluss */}
-      <path d="M 1520 200 C 1100 330, 900 260, 790 260 C 600 300, 520 250, 380 300 S 120 330, -20 290 S -500 240, -760 330" stroke={`rgba(${farbe.tief},.55)`} strokeWidth={34} fill="none" strokeLinecap="round" />
-      {STRASSEN.map((l, i) => (
-        <path key={i} d={l.d} stroke={`rgba(${farbe.licht},${l.o})`} strokeWidth={l.w} fill="none" strokeLinecap="round" />
-      ))}
+      <defs>
+        <clipPath id="m01-nord"><path d={`${FLUSS} L -760 -570 L 1520 -570 Z`} /></clipPath>
+        <clipPath id="m01-sued"><path d={`${FLUSS} L -760 1140 L 1520 1140 Z`} /></clipPath>
+      </defs>
+      {/* Blöcke (Grundfläche) */}
+      <rect x={-KARTE.w} y={-KARTE.h} width={KARTE.w * 3} height={KARTE.h * 3} fill="#16161b" />
+      <g clipPath="url(#m01-nord)">
+        {NORD.map((l, i) => <path key={i} d={l.d} stroke={`rgba(150,150,162,${l.o})`} strokeWidth={l.w} fill="none" />)}
+      </g>
+      <g clipPath="url(#m01-sued)">
+        {SUED.map((l, i) => <path key={i} d={l.d} stroke={`rgba(150,150,162,${l.o})`} strokeWidth={l.w} fill="none" />)}
+      </g>
+      {ALLEEN.map((l, i) => <path key={i} d={l.d} stroke={`rgba(165,165,178,${l.o})`} strokeWidth={l.w} fill="none" strokeLinecap="round" />)}
+      {/* Fluss: dunkles Band mit feinen Ufern */}
+      <path d={FLUSS} stroke="rgba(150,150,162,.35)" strokeWidth={62} fill="none" strokeLinecap="round" />
+      <path d={FLUSS} stroke="#0c0c10" strokeWidth={58} fill="none" strokeLinecap="round" />
     </svg>
     <div style={{ position: "absolute", left: DU.x, top: DU.y }}>
       <Pin t={99} f={f} grau />
@@ -190,6 +224,7 @@ export const M01Kartenflug: React.FC = () => {
             {/* im Glas: Plan an der Karte beschnitten */}
             <div style={{ position: "absolute", inset: 0, borderRadius: 30, overflow: "hidden", opacity: glas }}>
               <Stadtplan f={f} />
+              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(255,255,255,.06), transparent 35%, rgba(8,8,12,.45) 100%)" }} />
             </div>
             {/* nach dem Durchflug: derselbe Plan ohne Rand, weich ausgeblendet */}
             {glas < 0.999 && (
