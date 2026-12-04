@@ -147,7 +147,7 @@ const Pin: React.FC<{ t: number; f: number; grau?: boolean; stern?: string; nr?:
 };
 
 // Plan reicht über die Karte hinaus (3-fache Fläche): nach dem Durchflug gibt es keine harte Kante
-const Stadtplan: React.FC<{ f: number }> = ({ f }) => (
+const Stadtplan: React.FC<{ f: number; duLicht?: boolean }> = ({ f, duLicht }) => (
   <div style={{ position: "absolute", left: 0, top: 0, width: KARTE.w, height: KARTE.h }}>
     <svg width={KARTE.w * 3} height={KARTE.h * 3} viewBox={`${-KARTE.w} ${-KARTE.h} ${KARTE.w * 3} ${KARTE.h * 3}`} style={{ position: "absolute", left: -KARTE.w, top: -KARTE.h }}>
       <defs>
@@ -168,7 +168,7 @@ const Stadtplan: React.FC<{ f: number }> = ({ f }) => (
       <path d={FLUSS} stroke="#0c0c10" strokeWidth={58} fill="none" strokeLinecap="round" />
     </svg>
     <div style={{ position: "absolute", left: DU.x, top: DU.y }}>
-      <Pin t={99} f={f} grau />
+      <Pin t={99} f={f} grau={!duLicht} />
     </div>
     {PINS.map((p, i) => (
       <div key={i} style={{ position: "absolute", left: p.x, top: p.y }}>
@@ -178,8 +178,10 @@ const Stadtplan: React.FC<{ f: number }> = ({ f }) => (
   </div>
 );
 
-export const M01Kartenflug: React.FC = () => {
-  const f = useCurrentFrame();
+/** bild: feste Frame-Nummer (Storyboard/Wiederverwendung), ohneLabel: Kontext-Label aus, duLicht: «Du»-Pin leuchtet (Ende der Story) */
+export const M01Kartenflug: React.FC<{ bild?: number; ohneLabel?: boolean; duLicht?: boolean }> = ({ bild, ohneLabel, duLicht }) => {
+  const aktuell = useCurrentFrame();
+  const f = bild ?? aktuell;
   const k = kamera(f);
   const welt = (x: number, y: number, s: number) => `translate(${x}px, ${y}px) scale(${s}) translate(${-KARTE.cx}px, ${-KARTE.cy}px)`;
   // Hintergrund: Parallax (bewegt sich nur zu einem Teil mit)
@@ -223,14 +225,14 @@ export const M01Kartenflug: React.FC = () => {
             <div style={{ position: "absolute", inset: 0, borderRadius: 30, opacity: glas, background: `linear-gradient(155deg, rgba(${farbe.licht},.08), rgba(${farbe.licht},.02) 40%, rgba(${farbe.tief},.12))`, border: `1px solid rgba(${farbe.licht},.32)`, boxShadow: `inset 1px 1px 0 rgba(255,255,255,.4), 0 30px 80px rgba(0,0,0,.45)`, backdropFilter: glas > 0.5 ? "blur(4px)" : undefined }} />
             {/* im Glas: Plan an der Karte beschnitten */}
             <div style={{ position: "absolute", inset: 0, borderRadius: 30, overflow: "hidden", opacity: glas }}>
-              <Stadtplan f={f} />
+              <Stadtplan f={f} duLicht={duLicht} />
               <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(255,255,255,.06), transparent 35%, rgba(8,8,12,.45) 100%)" }} />
             </div>
             {/* nach dem Durchflug: derselbe Plan ohne Rand, weich ausgeblendet */}
             {glas < 0.999 && (
               <div style={{ position: "absolute", left: -KARTE.w, top: -KARTE.h, width: KARTE.w * 3, height: KARTE.h * 3, opacity: 1 - glas, WebkitMaskImage: "radial-gradient(ellipse 34% 40% at 46% 50%, black 55%, transparent 100%)" }}>
                 <div style={{ position: "absolute", left: KARTE.w, top: KARTE.h }}>
-                  <Stadtplan f={f} />
+                  <Stadtplan f={f} duLicht={duLicht} />
                 </div>
               </div>
             )}
@@ -247,10 +249,10 @@ export const M01Kartenflug: React.FC = () => {
       <AbsoluteFill style={{ background: "radial-gradient(75% 60% at 50% 50%, transparent 45%, rgba(5,7,26,.55) 85%, rgba(5,7,26,.8))", pointerEvents: "none" }} />
 
       {/* Ruhiges Kontext-Label */}
-      <div style={{ position: "absolute", top: 330, left: 60, width: 960, textAlign: "center", fontFamily: ARCHIVO, fontWeight: 600, fontStretch: "118%", fontSize: 40, letterSpacing: "0.2em", textTransform: "uppercase", color: farbe.text, textShadow: "0 3px 16px rgba(4,5,12,.9)" }}>
+      {!ohneLabel && <div style={{ position: "absolute", top: 330, left: 60, width: 960, textAlign: "center", fontFamily: ARCHIVO, fontWeight: 600, fontStretch: "118%", fontSize: 40, letterSpacing: "0.2em", textTransform: "uppercase", color: farbe.text, textShadow: "0 3px 16px rgba(4,5,12,.9)" }}>
         <div style={{ position: "absolute", width: "100%", opacity: 1 - labelP, filter: `blur(${labelP * 12}px)` }}>Gerade sucht jemand</div>
         <div style={{ position: "absolute", width: "100%", opacity: labelP, filter: `blur(${(1 - labelP) * 12}px)` }}>Und findet: Konkurrenz</div>
-      </div>
+      </div>}
       <Filmlook />
     </AbsoluteFill>
   );

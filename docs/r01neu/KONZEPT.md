@@ -80,3 +80,8 @@ Referenz-Clips sind abgeschlossen (Bausteine M01 Kartenflug, M02 Typo); ab jetzt
 - ElevenLabs eleven_v4, René Deutschmann, 2 Takes: `assets/r01neu/stimme/take-a.mp3` (19,2 s) und `take-b.mp3` (19,7 s, etwas langsamer).
 - Wortzeiten: `take-a-woerter.json`, `take-b-woerter.json`. Regie-Tags wurden **nicht** gesprochen (Pegel und Tonhöhe geprüft; «Du?» steigt von ~100 auf ~270 Hz, danach 0,45 s Pause).
 - Szenen-Anker Take A: «Konkurrenz» 4,48 · «Du?» 5,53 · «Seite zwei» 6,76 · «niemand» 8,52 · «Arbeit» 10,72 · «Dunkeln» 12,40 · «Sichtbar» 14,14 · «Solleva» 16,30 · «anheben» 17,40 · «mehr» 19,28.
+
+## Storyboard v1 «Der graue Pin» (04.12.)
+Stimme: **Take B** (Wahl Gianluca). `docs/r01neu/storyboard-v1.png`, Composition `R01NeuStoryboardPin` (`src/reels/r01neu/StoryboardPin.tsx`), grosser Pin in `src/reels/r01neu/Pin.tsx`.
+Anker Take B: «Und findet» 3,31 · «Konkurrenz» 4,56 · «Du?» 5,61 · «Seite zwei» 6,92 · «niemand» 8,64 · «Dabei» 9,44 · «Arbeit» 10,96 · «Dunkeln» 12,60 · «Sichtbar» 14,40 · «zufällig» 15,48 · «Solleva» 16,48 · «anheben» 17,72 · «Folge» 18,56 · Ende 19,76.
+Zu beachten im Bau: M01 dauert heute 3 s, das Label wechselt schon bei ~1 s; im Reel wird M01 auf die Stimme gestreckt (Label-Wechsel auf «Und findet» 3,31 s, Pins fallen ab dort).
