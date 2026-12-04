@@ -67,7 +67,7 @@ const STRASSEN = (() => {
 })();
 // Konkurrenz-Pins (leuchten nacheinander auf), Lage in Karten-Koordinaten; der letzte liegt im Ziel der Fahrt
 const PINS = [
-  { x: 125, y: 300, bei: 4, stern: "4,7" },
+  { x: 95, y: 228, bei: 4, stern: "4,7" },
   { x: 610, y: 150, bei: 8, stern: "4,9" },
   { x: 420, y: 250, bei: 11, stern: "4,8" },
   { x: 180, y: 330, bei: 14, stern: "4,6" },
