@@ -109,11 +109,26 @@ Composition `R01Neu` (`src/reels/r01neu/Reel01Neu.tsx`, Props `stimme`/`effekte`
 | 557–650 | Folge für mehr. | Rausfahrt (M01-Kamera rückwärts mit Minimum-Jerk) bis zur Glaskarte = erstes Bild; Pin leuchtet; Endkarte, Tipp → «Folge ich ✓» |
 Neu in M01: Props `pinsAb`, `labelAb`, `ohneDu`, Helfer `m01Du(bild)`. `Filmlook` hat jetzt `vignette` (Standard 0,42).
 
-## Feedback v1 + neuer Schluss «Museum» (04.12. abends, offen)
+## Feedback v1 + neuer Schluss «Museum» (04.12. abends; in v2 umgesetzt)
 - Feedback Gianluca: v1 «sehr stark», besonders die ruhige Kamera. Pins kamen zu spät (Loch bis 4 s) → **erledigt**: Pins fallen ab ~1 s, alle 0,4 s (`PINS_AB`/`PINS_TAKT`, Vorschau `docs/r01neu/anfang-v2.mp4`).
 - Schluss mit dem leuchtenden Pin zu schwach. Variante «Seite 1 + Klick» (`storyboard-schluss.png`) **abgelehnt**: nicht wieder an einen früheren Ort zurück.
 - **Gewählt: Museum** (Farben dürfen von Solleva abweichen: Museumsgrün, Gold, Holz, roter Samt):
   dunkle Werkstatt → «Sichtbar wird man»: Klack, ein Scheinwerfer auf die Statue, Kamera fährt zurück, wir stehen in einer dunklen Museumshalle →
   «nicht zufällig»: klack-klack-klack, weitere Scheinwerfer, Halle mit Besuchern sichtbar → «Solleva heisst: anheben»: Marmorsockel fährt aus dem Boden,
   hebt die Statue, Kamera weiter zurück → «Folge für mehr» als Museumsschild, Tipp → «Folge ich ✓».
-- **Wartet auf Freigabe** (Higgsfield gpt_image_2_6, 0,75 Credits/Bild, Guthaben 1200): Museumshalle 9:16 (2 Varianten) + gleiche Statue ganze Figur nach Vorlage bildhauer-b (2 Varianten), dann freistellen. ≈ 3–5 Credits.
+- **Freigegeben und generiert** (Higgsfield gpt_image_2_6, 0,75 Credits/Bild, Guthaben 1200): Museumshalle 9:16 (2 Varianten) + gleiche Statue ganze Figur nach Vorlage bildhauer-b (2 Varianten), dann freistellen. ≈ 3–5 Credits.
+
+## v2 (08.12.2026): Museum-Schluss
+Bilder: Gianluca wählte Museum A (grüne Halle) und Statue A («beide A»). Statue per Farbschlüssel freigestellt: `assets/r01neu/frei/statue-a.png`.
+
+| Frame | s | Was |
+|---|---|---|
+| 430 | 14,33 | harter Schnitt im Dunkeln (Werkstatt ist schon fast schwarz) |
+| 432 | 14,40 | «Sichtbar»: Klack, ein Spot von oben auf die Statue (Staub im Kegel), Kamera s 1,75 fährt ruhig zurück |
+| 459 / 465 / 471 | 15,3–15,7 | «nicht zufällig»: klack-klack-klack, Lampe um Lampe: Besucher links, Besucherin + rote Bank rechts, Tür hinten |
+| 492–520 | 16,4–17,3 | «Solleva»: Klack, die ganze Halle wird hell; Decke oben bleibt abgedunkelt für die Schrift |
+| 504–546 | 16,8–18,2 | «anheben»: schwarzer Marmorsockel mit Messingtafel «Solleva» kommt aus dem Boden und hebt die Statue um 240 px (minimum jerk), tiefer Schlag beim Einrasten |
+| 557 | 18,56 | «Folge»: «FOLGE FÜR MEHR» wird in die Tafel geschrieben, dann «@solleva.ch»; Kamera fährt langsam an die Tafel |
+| 606 | 20,2 | Tipp auf die Tafel → «FOLGE ICH ✓», Messing-Glanz; Halt bis 660 (22,0 s) |
+
+Weg: Stadtplan, Rausflug aus dem Pin-Punkt, Lichtkegel-Suche und Endkarten-Knopf. Abgabe: `docs/r01neu/reel01neu-v2.mp4` (−14,0 LUFS, Peak −1,4 dBFS).
