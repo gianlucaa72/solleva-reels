@@ -655,5 +655,32 @@
   "dauer": 2.0,
   "einsatz": 0.02,
   "hit": 0.02
+ },
+ {
+  "datei": "stein-01-sockel-rastet.mp3",
+  "kategorie": "stein",
+  "titel": "Steinsockel rastet ein (Mixkit 3127, ein Schritt geschnitten)",
+  "quelle": "https://assets.mixkit.co/active_storage/sfx/3127/3127-preview.mp3",
+  "dauer": 1.5,
+  "einsatz": 0.15,
+  "hit": 0.35
+ },
+ {
+  "datei": "stein-02-schleifen-tief.mp3",
+  "kategorie": "stein",
+  "titel": "Stein schleift, tief (Mixkit 3195, 0,62× langsamer, Tiefpass)",
+  "quelle": "https://assets.mixkit.co/active_storage/sfx/3195/3195-preview.mp3",
+  "dauer": 1.92,
+  "einsatz": 0.2,
+  "hit": 0.85
+ },
+ {
+  "datei": "raum-01-museum-halle.mp3",
+  "kategorie": "raum",
+  "titel": "Museumshalle: leises Gemurmel, Schritte, Hall (Mixkit 365, Tiefpass + Echo)",
+  "quelle": "https://assets.mixkit.co/active_storage/sfx/365/365-preview.mp3",
+  "dauer": 10.14,
+  "einsatz": 0.25,
+  "hit": 8.45
  }
 ]

@@ -132,3 +132,8 @@ Bilder: Gianluca wählte Museum A (grüne Halle) und Statue A («beide A»). Sta
 | 606 | 20,2 | Tipp auf die Tafel → «FOLGE ICH ✓», Messing-Glanz; Halt bis 660 (22,0 s) |
 
 Weg: Stadtplan, Rausflug aus dem Pin-Punkt, Lichtkegel-Suche und Endkarten-Knopf. Abgabe: `docs/r01neu/reel01neu-v2.mp4` (−14,0 LUFS, Peak −1,4 dBFS).
+
+## v3 (10.12.2026): Feedback v2
+- Statue (mit Sockel und Spot) auf 70 % verkleinert und weiter hinten in die Halle gestellt (Fusspunkt y 1350 statt 1600); Schlussfahrt geht näher an die Messingtafel (s 1,45).
+- Sounds: die vier Klicks hintereinander (Lampen + «Solleva») sind weg. Spot: schwerer Scheinwerfer-Schalter (`neu-heavy-studio-light-s-4`); Halle: leises Gemurmel mit Schritten und Hall setzt mit den Lampen ein (`raum-01-museum-halle`, aus Mixkit 365); Sockel: Stein schleift tief (`stein-02-schleifen-tief`, Mixkit 3195) und rastet mit einem Steinschlag ein (`stein-01-sockel-rastet`, Mixkit 3127) statt Trommel-Schlag.
+- Schrift: «nicht zufällig.» wird nicht mehr Buchstabe für Buchstabe getippt, sondern blendet Wort für Wort weich ein, synchron zur Stimme; «FOLGE FÜR MEHR» auf der Tafel blendet weich ein statt getippt zu werden. Einflug bleibt nur auf «anheben.».

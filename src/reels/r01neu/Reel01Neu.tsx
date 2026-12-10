@@ -5,7 +5,7 @@
 //  4   8,7 s  Flug durch den Pin-Punkt (Bullauge) → Bildhauer: «gute Arbeit», Splitter
 //  5  12,6 s  Licht geht aus, «KEINER» als Kontur
 //  6  14,4 s  Schnitt im Dunkeln: Klack, ein Spot auf die Marmorstatue; Kamera fährt zurück: ein Museum
-//  7  15,3 s  «nicht zufällig»: klack-klack-klack, Lampe um Lampe zeigt die Halle; «Solleva»: alles hell
+//  7  15,3 s  «nicht zufällig»: Lampe um Lampe zeigt die Halle (leises Gemurmel setzt ein); «Solleva»: alles hell
 //  8  17,0 s  «anheben»: schwarzer Marmorsockel kommt aus dem Boden und hebt die Statue
 //  9  18,6 s  Messingtafel am Sockel: «Folge für mehr», Tipp → «Folge ich ✓»
 import React, { useMemo } from "react";
@@ -79,7 +79,7 @@ const punktVonSpitze = (h: number, rot: number) => {
   return { x: d * Math.sin(r), y: -d * Math.cos(r), r: (6.5 / 54) * h };
 };
 
-// ---------- Text: ruhige Zeile oben (steht einfach da) und Schlüsselwort (steigt mit Unschärfe auf) ----------
+// ---------- Text: ruhige Zeile oben (steht einfach da), Schlüsselwort (steigt mit Unschärfe auf), weich Wort für Wort ----------
 const Ruhig: React.FC<{ f: number; ab: number; bis: number; children: React.ReactNode; top?: number }> = ({ f, ab, bis, children, top = 300 }) => {
   const ein = glatt(ab, ab + 9, f);
   const aus = glatt(bis, bis + 6, f);
@@ -106,14 +106,20 @@ const Steigt: React.FC<{ f: number; ab: number; bis: number; worte: { text: stri
     </div>
   );
 };
-const Getippt: React.FC<{ f: number; ab: number; bis: number; text: string; size: number; top: number; proZeichen?: number }> = ({ f, ab, bis, text, size, top, proZeichen = 1.2 }) => {
-  const n = Math.max(0, Math.min(text.length, Math.floor((f - ab) / proZeichen) + 1));
+/** blendet Wort für Wort weich ein, synchron zur Stimme (ruhige Art, kein Einflug) */
+const Weich: React.FC<{ f: number; bis: number; worte: { text: string; ab: number }[]; size: number; top: number }> = ({ f, bis, worte, size, top }) => {
   const aus = glatt(bis, bis + 6, f);
-  if (f < ab || aus >= 1) return null;
+  if (f < worte[0].ab || aus >= 1) return null;
   return (
-    <div style={{ position: "absolute", top, left: 40, width: W - 80, textAlign: "center", opacity: 1 - aus, filter: `blur(${aus * 10}px)`, ...kopf(size, 7) }}>
-      {text.slice(0, n)}
-      <span style={{ opacity: n < text.length || Math.floor(f / 8) % 2 === 0 ? 0.7 : 0, fontWeight: 400 }}>|</span>
+    <div style={{ position: "absolute", top, left: 40, width: W - 80, textAlign: "center", opacity: 1 - aus, filter: `blur(${aus * 10}px)` }}>
+      {worte.map((w, i) => {
+        const p = glatt(w.ab, w.ab + 10, f);
+        return (
+          <div key={i} style={{ ...kopf(size, 7), opacity: p, transform: `scale(${0.97 + 0.03 * p})` }}>
+            {w.text}
+          </div>
+        );
+      })}
     </div>
   );
 };
@@ -191,12 +197,15 @@ const Werkstatt: React.FC<{ f: number }> = ({ f }) => {
 // ---------- Museum: Spot auf die Statue, Halle wird hell, Sockel hebt sie an, Tafel «Folge für mehr» ----------
 // Welt = Museumsbild bei s 1 (cover: 1080 × 1930, oben −5). Gemessen im Raster: Boden ab y ≈ 1000, Fluchtpunkt ≈ 540/700.
 const MUS = { top: -5, h: 1930 };
-const FUSS = 1600; // Boden unter der Statue
+// Statue, Sockel und Spot sind lokal für Boden y 1600 gezeichnet und als Gruppe verkleinert (G) weiter hinten in die Halle gestellt
+const FUSS = 1600; // Boden unter der Statue (lokal)
+const G = 0.7;
+const ORT = { x: 540, y: 1350 }; // wo der lokale Fusspunkt (STATUE_X, FUSS) in der Halle steht
 const STATUE_H = 680;
 const STATUE_W = (STATUE_H * 616) / 1268;
 const STATUE_X = 548;
 const SOCKEL = { b: 440, hub: 240 };
-const LAMPE = { x: 560, y: -260 };
+const LAMPE = { x: 560, y: -900 };
 const SPOTS = [
   { bei: 459, x: 235, y: 960, rx: 260, ry: 360 }, // Besucher links
   { bei: 465, x: 870, y: 980, rx: 320, ry: 330 }, // Besucherin rechts + rote Bank
@@ -205,11 +214,11 @@ const SPOTS = [
 const HEBEN = { ab: Z.heben + 4, bis: Z.anheben + 14 };
 const MUSEUM_KAMERA = flussKamera(
   [
-    { f: Z.schnitt, s: 1.75, cx: STATUE_X, cy: 1170 },
-    { f: 474, s: 1.55, cx: STATUE_X, cy: 1130 },
-    { f: HEBEN.bis, s: 1.08, cx: 540, cy: 985 },
+    { f: Z.schnitt, s: 1.8, cx: 540, cy: 1060 },
+    { f: 474, s: 1.6, cx: 540, cy: 1040 },
+    { f: HEBEN.bis, s: 1.08, cx: 540, cy: 975 },
     { f: Z.folge + 14, s: 1.06, cx: 540, cy: 975 },
-    { f: R01NEU_DAUER, s: 1.2, cx: 545, cy: 1105 },
+    { f: R01NEU_DAUER, s: 1.45, cx: 540, cy: 1080 },
   ],
   R01NEU_DAUER,
   { glaettung: 6, drift: 0.008 },
@@ -240,8 +249,7 @@ const Museum: React.FC<{ f: number }> = ({ f }) => {
   const tippe = f >= Z.tippen;
   const ring = klemm((f - Z.tippen) / 16);
   const druck = tippe && f < Z.tippen + 5 ? 0.96 : 1;
-  const schrift = Math.max(0, Math.floor((f - Z.folge - 2) / 1.3));
-  const folgeText = tippe ? "FOLGE ICH ✓" : "FOLGE FÜR MEHR".slice(0, schrift);
+  const folgeText = tippe ? "FOLGE ICH ✓" : "FOLGE FÜR MEHR";
   const glanz = klemm((f - Z.tippen - 2) / 18);
   const tf = tafel(f);
   return (
@@ -257,14 +265,15 @@ const Museum: React.FC<{ f: number }> = ({ f }) => {
             return <Img key={sp.bei} src={staticFile("assets/r01neu/roh/museum-a.png")} style={{ ...bildStil, opacity: an * (1 - 0.7 * hell), WebkitMaskImage: maske, maskImage: maske }} />;
           })}
         </div>
+        <AbsoluteFill style={{ transformOrigin: `${STATUE_X}px ${FUSS}px`, transform: `translate(${ORT.x - STATUE_X}px, ${ORT.y - FUSS}px) scale(${G})` }}>
         {/* Lichtkegel von oben mit Staub */}
         {spot > 0 && (
           <AbsoluteFill style={{ mixBlendMode: "screen", opacity: spot * (1 - 0.55 * hell) }}>
             <div style={{ position: "absolute", left: STATUE_X - 330, top: LAMPE.y, width: 660, height: FUSS + 30 - LAMPE.y, clipPath: "polygon(44% 0, 56% 0, 100% 100%, 0 100%)", background: "linear-gradient(180deg, rgba(255,236,200,.34), rgba(255,226,180,.12) 70%, rgba(255,220,170,.05))", filter: "blur(10px)" }} />
             <div style={{ position: "absolute", left: STATUE_X - 330, top: FUSS - 70, width: 660, height: 150, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(255,225,170,.55), rgba(255,215,160,.18) 60%, transparent)" }} />
-            {Array.from({ length: 34 }, (_, i) => {
-              const y = LAMPE.y + 300 + ((zufall(i) * 1500 + (f - Z.sichtbar) * (0.6 + 0.8 * zufall(i + 2))) % 1500);
-              const breite = 40 + (y - LAMPE.y) * 0.17;
+            {Array.from({ length: 40 }, (_, i) => {
+              const y = LAMPE.y + 700 + ((zufall(i) * 1750 + (f - Z.sichtbar) * (0.8 + 1.1 * zufall(i + 2))) % 1750);
+              const breite = 40 + (y - LAMPE.y) * 0.13;
               const x = STATUE_X + (zufall(i + 4) - 0.5) * breite * 1.6 + 10 * Math.sin(f / 25 + i);
               const g = 2 + 3 * zufall(i + 6);
               return <div key={i} style={{ position: "absolute", left: x, top: y, width: g, height: g, borderRadius: "50%", background: `rgba(255,240,215,${0.25 + 0.4 * zufall(i + 8)})` }} />;
@@ -279,7 +288,7 @@ const Museum: React.FC<{ f: number }> = ({ f }) => {
               {/* Messingtafel */}
               <div style={{ position: "absolute", left: SOCKEL.b / 2 - 180, top: (FUSS - fuss) / 2 - 80 - 16, width: 360, height: 160, transform: `scale(${druck})`, borderRadius: 6, background: "linear-gradient(135deg, #7d5f28, #e6c47a 42%, #b8924a 56%, #6a4f20)", boxShadow: "inset 0 0 0 3px rgba(255,236,190,.35), inset 0 0 0 6px rgba(70,48,14,.35), 0 6px 18px rgba(0,0,0,.5)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, overflow: "hidden" }}>
                 <div style={{ fontFamily: "Instrument Serif", fontSize: 54, lineHeight: 1, color: "#2a1b06", textShadow: "0 1px 0 rgba(255,240,200,.55)" }}>Solleva</div>
-                <div style={{ fontFamily: ARCHIVO, fontWeight: 900, fontStretch: "112%", fontSize: 28, letterSpacing: 1, whiteSpace: "nowrap", color: "#2a1b06", textShadow: "0 1px 0 rgba(255,240,200,.55)", height: 34 }}>{f >= Z.folge ? folgeText : ""}</div>
+                <div style={{ fontFamily: ARCHIVO, fontWeight: 900, fontStretch: "112%", fontSize: 28, letterSpacing: 1, whiteSpace: "nowrap", color: "#2a1b06", textShadow: "0 1px 0 rgba(255,240,200,.55)", height: 34, opacity: tippe ? 1 : glatt(Z.folge, Z.folge + 12, f), filter: `blur(${tippe ? 0 : 4 * (1 - glatt(Z.folge, Z.folge + 12, f))}px)` }}>{folgeText}</div>
                 <div style={{ fontFamily: "JetBrains Mono", fontSize: 18, color: "#3a2a10", opacity: glatt(Z.folge + 20, Z.folge + 28, f) }}>@solleva.ch</div>
                 {glanz > 0 && glanz < 1 && <div style={{ position: "absolute", top: -40, left: -120 + 560 * glanz, width: 70, height: 240, transform: "rotate(20deg)", background: "linear-gradient(90deg, transparent, rgba(255,250,230,.7), transparent)" }} />}
               </div>
@@ -293,6 +302,7 @@ const Museum: React.FC<{ f: number }> = ({ f }) => {
         <Img src={staticFile("assets/r01neu/frei/statue-a.png")} style={{ position: "absolute", left: STATUE_X - STATUE_W / 2, top: fuss - STATUE_H + 6, width: STATUE_W, height: STATUE_H, filter: `brightness(${0.03 + 1.02 * spot}) saturate(0.55) sepia(0.18) drop-shadow(0 0 30px rgba(255,230,190,${0.18 * spot}))` }} />
         {/* Tipp auf die Tafel */}
         {tippe && ring < 1 && <div style={{ position: "absolute", left: tf.x - 30 - 80 * ring, top: tf.y - 30 - 80 * ring, width: 60 + 160 * ring, height: 60 + 160 * ring, borderRadius: "50%", border: `4px solid rgba(255,244,220,${0.95 * (1 - ring)})`, boxShadow: `0 0 0 2px rgba(42,27,6,${0.5 * (1 - ring)})` }} />}
+        </AbsoluteFill>
       </AbsoluteFill>
       {/* Decke abdunkeln, damit die Schrift oben lesbar bleibt */}
       <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(7,6,10,${0.62 * hell}) 0%, rgba(7,6,10,${0.35 * hell}) 30%, transparent 48%)` }} />
@@ -351,7 +361,7 @@ export const R01Neu: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ stim
         <div style={{ position: "absolute", top: 1480, left: 0, width: W, textAlign: "center", ...kontur(200, "rgba(246,245,252,.5)"), opacity: glatt(Z.keiner, Z.keiner + 12, f) * (1 - glatt(Z.schnitt - 3, Z.schnitt, f)) }}>Keiner.</div>
       )}
       <Ruhig f={f} ab={Z.sichtbar} bis={Z.solleva - 8}>Sichtbar wird man</Ruhig>
-      <Getippt f={f} ab={Z.nicht} bis={Z.solleva - 6} text="nicht zufällig." size={118} top={370} />
+      <Weich f={f} bis={Z.solleva - 6} top={370} size={118} worte={[{ text: "nicht", ab: Z.nicht - 1 }, { text: "zufällig.", ab: sek(15.48) - 1 }]} />
       {f >= Z.solleva && f < Z.folge + 6 && (
         <div style={{ position: "absolute", top: 230, left: 0, width: W, textAlign: "center", opacity: glatt(Z.solleva, Z.solleva + 9, f) * (1 - glatt(Z.folge - 4, Z.folge + 2, f)), filter: `blur(${glatt(Z.folge - 4, Z.folge + 2, f) * 8}px)` }}>
           <span style={{ fontFamily: "Instrument Serif", fontSize: 96, color: pin.hell, textShadow: "0 4px 20px rgba(4,5,12,.8)" }}>Solleva</span>
@@ -382,20 +392,11 @@ export const R01Neu: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ stim
           <Ton nr="whoosh-03" bei={Z.zoomEinEnde - 4} vol={0.32} />
           {SCHLAEGE.map((s) => <Ton key={s} nr="schlag-07" bei={s} vol={0.2} />)}
           <Ton nr="klick-04" bei={Z.dunkeln} vol={0.55} />
-          {/* Museum: Klack (Spot), klack-klack-klack, Halle an, Sockel, Tafel */}
-          <Ton nr="klick-04" bei={Z.sichtbar} vol={0.65} />
-          <Ton nr="schlag-07" bei={Z.sichtbar} vol={0.16} />
-          {SPOTS.map((sp, i) => (
-            <React.Fragment key={sp.bei}>
-              <Ton nr="klick-04" bei={sp.bei} vol={0.5 - 0.05 * i} />
-              <Ton nr="schlag-07" bei={sp.bei} vol={0.08} />
-            </React.Fragment>
-          ))}
-          <Ton nr="klick-04" bei={Z.solleva - 2} vol={0.4} />
-          <Ton nr="schlag-07" bei={Z.solleva - 2} vol={0.12} />
-          <Ton nr="whoosh-01" bei={HEBEN.ab + 6} vol={0.16} />
-          <Ton nr="schlag-02" bei={HEBEN.bis - 2} vol={0.3} />
-          <Ton nr="klick-04" bei={Z.folge + 2} vol={0.22} />
+          {/* Museum: schwerer Scheinwerfer-Schalter, Halle (Gemurmel, Schritte), Stein schleift, Sockel rastet ein */}
+          <Ton nr="neu-heavy-studio-light-s-4" bei={Z.sichtbar} vol={0.75} max={2.2} />
+          <Ton nr="raum-01-museum-halle" bei={SPOTS[0].bei - 4} ab={0.2} vol={0.5} />
+          <Ton nr="stein-02-schleifen-tief" bei={HEBEN.ab + 20} vol={0.4} />
+          <Ton nr="stein-01-sockel-rastet" bei={HEBEN.bis - 3} vol={0.6} />
           <Ton nr="klick-03" bei={Z.tippen} ab={0.17} max={0.3} vol={0.5} />
         </>
       )}
