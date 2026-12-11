@@ -293,7 +293,6 @@ const Szene8: React.FC<{ f: number }> = ({ f }) => {
   ];
   // Polaroid mit Foto fällt zu Beginn der Szene auf die Matte.
   const t = f - polaStart();
-  const textWechsel = tw(f, W8.ich, 6, 0, 1, kurve.land);
   return (
     <AbsoluteFill style={{ background: "#2a1d14" }}>
       <Ebene css={kam.css} blur={kam.blur}>
@@ -307,9 +306,7 @@ const Szene8: React.FC<{ f: number }> = ({ f }) => {
       </Ebene>
       <TiltShift blur={8} fokus={56} />
       <Ebene css={halbeKamera(kam)} blur={kam.blur / 2}>
-        <div style={{ opacity: 1 - textWechsel }}>
-          <Zeile3D text="KEINE FILMCREW." start={W8.keine} top={250} groesse={74} f={f} pA="#B9A6F5" pB="#2A1670" />
-        </div>
+        {/* v7: «KEINE FILMCREW.» entfällt hier (steht schon im Hook) */}
         <Zeile3D text="NUR ICH." start={W8.ich} top={230} groesse={150} f={f} pA="#C9B48F" pB="#2B170C" />
       </Ebene>
     </AbsoluteFill>
@@ -412,7 +409,7 @@ export const R04Reel: React.FC<{ untertitel?: UntertitelStil; musik?: boolean; v
       {NEUE_STIMME
         ? STIMME_SEGMENTE.filter((sg) => !(v7 && sg.satz === 1)).map((sg) => (
             <Sequence key={`st${sg.satz}`} from={sg.reel} durationInFrames={Math.max(1, Math.round((sg.bis - sg.von) * 30))} layout="none">
-              <Audio src={staticFile(STIMME_DATEI)} startFrom={Math.round(sg.von * 30)} />
+              <Audio src={staticFile(STIMME_DATEI)} startFrom={Math.round(sg.von * 30)} volume={(fr) => (sg.satz === 8 ? Math.min(1, fr / 2) : 1)} />
             </Sequence>
           ))
         : [[S1, "s1"], [S2, "s2"], [V.s3, "s3"], [V.s4, "s4"], [V.s5, "s5"], [V.s6, "s6"], [V.s7, "s7"], [V.s8, "s8"], [V.s9, "s9"]].map(([from, n]) => (
