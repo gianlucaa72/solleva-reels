@@ -68,3 +68,9 @@ Datenschutz nur als Hinweis («revDSG ✓», sauber), keine Rechtsberatung.
 3. Stimme René (ein Take) + Wortzeiten → Zeitleiste
 4. 5-Sekunden-Stiltest: Bogen → Stapel → erster Flip-Morph
 5. Ganzes Reel, Mix, Abgabe, Logbuch
+
+## Storyboard v1 (11.12.2026)
+`docs/r02/storyboard-v1.jpg`, Composition `R02Storyboard` (`src/reels/r02/Storyboard.tsx`, Bausteine in `src/reels/r02/Look.tsx`), 16 Bilder mit Safe-Zone-Rahmen. Zeiten geschätzt (noch keine Stimme). Gelb gestrichelt = Higgsfield-Platzhalter.
+Ladezeit als **Diagramm**, zwei Optionen (Bild 11/12):
+- **A Kreis 53 %** (Ladebalken läuft über 3 s, wird rot, Kreis füllt sich): Quelle Google 2016, direkt belegt.
+- **B Kurve** Absprung-Risiko gegenüber 1 s: +32 % bei 3 s (Think with Google), +90 % bei 5 s, +123 % bei 10 s (Google/SOASTA, nur über Deloitte «Milliseconds Make Millions» belegt).
