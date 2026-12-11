@@ -7,7 +7,7 @@ import { Filmlook } from "../../kamera/welt";
 import { SchriftenR04 } from "../r04/Look";
 import { SafeZone } from "../r05/Look";
 import {
-  Bahn, Chip, GymSeite, Handy, Karte, KartenArt, KreisDiagramm, KurvenDiagramm, Knopf3D, LogoKachel,
+  Ton, Bahn, Chip, GymSeite, Handy, Karte, KartenArt, KreisDiagramm, KurvenDiagramm, Knopf3D, LogoKachel,
   Kapsel, mono, Platzhalter, r02, Stoppuhr, Welt, wortDunkel, wortHell, zeile,
 } from "./Look";
 
@@ -65,7 +65,7 @@ const Oben: React.FC<{ children: React.ReactNode; top?: number }> = ({ children,
 );
 
 // ---------- Szenen ----------
-const Szene: React.FC<{ nr: number }> = ({ nr }) => {
+const Szene: React.FC<{ nr: number; tief?: Ton }> = ({ nr, tief = "nacht" }) => {
   switch (nr) {
     case 0: // Hook: Seite fächert sich in den Bogen, riesige 4
       return (
@@ -178,7 +178,7 @@ const Szene: React.FC<{ nr: number }> = ({ nr }) => {
     case 8: // «Und vier? Liegt darunter.»: Kamera fährt am Stapel hinunter
       return (
         <AbsoluteFill>
-          <Welt ton="nacht" licht={0.5} />
+          <Welt ton={tief} licht={0.5} />
           <AbsoluteFill style={{ perspective: 1800 }}>
             {/* drei Karten liegen schräg auf der Glasplatte (Blick von unten-vorne) */}
             <div style={{ position: "absolute", left: 90, top: 560, width: 900, height: 600, transformStyle: "preserve-3d", transform: "rotateX(58deg)" }}>
@@ -196,7 +196,7 @@ const Szene: React.FC<{ nr: number }> = ({ nr }) => {
     case 9: // Glasplatte als Held, drei Lichtebenen klappen auf
       return (
         <AbsoluteFill>
-          <Welt ton="nacht" licht={0.6} />
+          <Welt ton={tief} licht={0.6} />
           <AbsoluteFill style={{ perspective: 2000 }}>
             <Karte art="glas" w={900} h={520} x={90} y={1140} transform="rotateX(52deg)" />
             {[
@@ -216,7 +216,7 @@ const Szene: React.FC<{ nr: number }> = ({ nr }) => {
     case 10: // Diagramm Option A: Kreis 53 %
       return (
         <AbsoluteFill>
-          <Welt ton="nacht" licht={0.7} />
+          <Welt ton={tief} licht={0.7} />
           <AbsoluteFill style={{ perspective: 2000 }}>
             <Karte art="glas" w={900} h={520} x={90} y={1120} transform="rotateX(52deg)" />
             <Karte art="glas" w={820} h={760} x={130} y={520} transform="rotateX(10deg)" style={HELLGLAS}>
@@ -236,7 +236,7 @@ const Szene: React.FC<{ nr: number }> = ({ nr }) => {
     case 11: // «Fehlt sie …»: Glasplatte wird herausgezogen, Stapel kippt
       return (
         <AbsoluteFill>
-          <Welt ton="nacht" licht={0.4} />
+          <Welt ton={tief} licht={0.4} />
           <AbsoluteFill style={{ perspective: 2000 }}>
             <Karte art="glas" w={760} h={220} x={520} y={1200} transform="rotate(-3deg)" />
             <div style={{ position: "absolute", left: 60, top: 640, transformOrigin: "100% 100%", transform: "rotate(-9deg)" }}>
@@ -253,7 +253,7 @@ const Szene: React.FC<{ nr: number }> = ({ nr }) => {
     case 12: // «… fällt alles.»: Kollaps, Stille
       return (
         <AbsoluteFill>
-          <Welt ton="nacht" licht={0.3} />
+          <Welt ton={tief} licht={0.3} />
           <Karte art="tinte" w={700} h={480} x={-80} y={1120} transform="rotate(-24deg)" />
           <Karte art="papier" w={700} h={480} x={420} y={1180} transform="rotate(17deg)" />
           <Karte art="violett" w={700} h={480} x={150} y={1290} transform="rotate(-6deg)" />
@@ -338,3 +338,29 @@ export const R02Storyboard: React.FC = () => {
   );
 };
 export const R02_STORYBOARD_BILDER = NOTIZ_R02.length;
+
+/** Farbprobe für den tiefen Teil (Bild 9–13): je Bild eine Variante, Szene 10 (Kreis 53 %) und 12 (fällt) */
+const PROBE: { ton: Ton; nr: number; name: string }[] = [
+  { ton: "nacht", nr: 10, name: "bisher · Nacht" },
+  { ton: "violett", nr: 10, name: "A · Violett satt" },
+  { ton: "graphit", nr: 10, name: "B · Graphit mit Spot" },
+  { ton: "bernstein", nr: 10, name: "C · Bernstein warm" },
+  { ton: "nacht", nr: 12, name: "bisher · Nacht" },
+  { ton: "violett", nr: 12, name: "A · Violett satt" },
+  { ton: "graphit", nr: 12, name: "B · Graphit mit Spot" },
+  { ton: "bernstein", nr: 12, name: "C · Bernstein warm" },
+];
+export const R02Farbprobe: React.FC = () => {
+  const f = useCurrentFrame();
+  const p = PROBE[f];
+  return (
+    <AbsoluteFill>
+      <Schriften />
+      <SchriftenR04 />
+      <Szene nr={p.nr} tief={p.ton} />
+      <Filmlook vignette={0.18} />
+      <div style={{ position: "absolute", top: 150, left: 60, background: "rgba(20,18,58,.88)", color: "#FFE27A", fontFamily: "JetBrains Mono", fontSize: 34, padding: "8px 16px", borderRadius: 8 }}>{p.name}</div>
+    </AbsoluteFill>
+  );
+};
+export const R02_FARBPROBE_BILDER = PROBE.length;

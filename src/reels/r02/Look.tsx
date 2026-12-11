@@ -32,7 +32,29 @@ export const Studio: React.FC<{ licht?: number; dunkel?: number }> = ({ licht = 
 );
 
 // ---------- Weltwechsel: Farbe und Bewegung pro Abschnitt (Wunsch Gianluca nach Storyboard v1) ----------
-export type Ton = "hell" | "lavendel" | "raster" | "baender" | "nacht" | "weiss";
+export type Ton = "hell" | "lavendel" | "raster" | "baender" | "nacht" | "weiss" | "violett" | "graphit" | "bernstein";
+export const SATTE_TOENE: Ton[] = ["violett", "graphit", "bernstein"];
+
+/** Satter Farb-Studio (Ersatz für «nacht»): Verlauf, Spot von oben, Lichtpfütze am Boden, Bodenkante mit Reflex */
+const SATT: Record<string, { oben: string; mitte: string; unten: string; spot: string; kante: string }> = {
+  violett: { oben: "#9A74F6", mitte: "#5B33CC", unten: "#22105E", spot: "255,245,255", kante: "214,200,255" },
+  graphit: { oben: "#5A5862", mitte: "#2C2B31", unten: "#111014", spot: "255,236,214", kante: "255,226,190" },
+  bernstein: { oben: "#E2A452", mitte: "#9A5A1E", unten: "#2E1708", spot: "255,240,210", kante: "255,214,150" },
+};
+export const SattesStudio: React.FC<{ ton: string; licht?: number }> = ({ ton, licht = 0.5 }) => {
+  const c = SATT[ton];
+  return (
+    <AbsoluteFill style={{ background: `radial-gradient(120% 75% at 50% 18%, ${c.oben} 0%, ${c.mitte} 48%, ${c.unten} 100%)` }}>
+      {/* Spot von oben, wandert leicht */}
+      <div style={{ position: "absolute", left: 140 + licht * 120, top: -200, width: 680, height: 1750, clipPath: "polygon(40% 0, 60% 0, 100% 100%, 0 100%)", background: `linear-gradient(180deg, rgba(${c.spot},.38), rgba(${c.spot},.06) 85%, transparent)`, filter: "blur(30px)" }} />
+      {/* Boden: dunklere Fläche ab der Kante, Lichtpfütze */}
+      <div style={{ position: "absolute", left: 0, top: 1420, width: W, height: H - 1420, background: "linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.45))" }} />
+      <div style={{ position: "absolute", left: 0, top: 1418, width: W, height: 2, background: `linear-gradient(90deg, transparent, rgba(${c.kante},.55), transparent)` }} />
+      <div style={{ position: "absolute", left: 190 + licht * 80, top: 1380, width: 700, height: 200, borderRadius: "50%", background: `radial-gradient(closest-side, rgba(${c.spot},.32), transparent)` }} />
+      <AbsoluteFill style={{ background: "radial-gradient(85% 70% at 50% 45%, transparent 55%, rgba(0,0,0,.35) 100%)" }} />
+    </AbsoluteFill>
+  );
+};
 
 /** Farbbänder wie in Ref. C («Focus»): weiche Schleifen wischen durchs Bild */
 export const Baender: React.FC<{ phase?: number; staerke?: number }> = ({ phase = 0, staerke = 1 }) => (
@@ -59,6 +81,7 @@ export const Welt: React.FC<{ ton: Ton; licht?: number; phase?: number }> = ({ t
       </AbsoluteFill>
     );
   }
+  if (ton === "violett" || ton === "graphit" || ton === "bernstein") return <SattesStudio ton={ton} licht={licht} />;
   if (ton === "weiss") return <AbsoluteFill style={{ background: "radial-gradient(90% 60% at 50% 45%, #FFFFFF 0%, #F1F1F4 70%, #E2E3E7 100%)" }} />;
   return (
     <AbsoluteFill>

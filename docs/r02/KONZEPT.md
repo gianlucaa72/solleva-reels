@@ -94,3 +94,8 @@ Ladezeit als **Diagramm**, zwei Optionen (Bild 11/12):
 | «Anfragen» + Endkarte | Weiss | Kapseln falten sich ins Handy, «+ Neue Anfrage» landen; Loop zurück in den Bogen |
 Der Rücklauf nach dem Kollaps fällt weg: die Kapseln **sind** der Wiederaufbau (4 Schichten als 4 Knöpfe).
 Option: 0,4–0,6 s Pause vor «Erst» in der Zeitleiste, damit der Schnitt ins Weiss atmen kann (Ref. C: Punkte im Abstand von ~0,6 s).
+
+## Stand 11.12.2026: Stimme gewählt, Stiltest v1
+- **Stimme: Take B** gewählt. Vor «Erst alle vier» sind 0,5 s Pause eingefügt (Schnitt bei 29,09 s, an der leisesten Stelle) → `assets/r02/stimme/take-b-pause.mp3` (33,18 s) und `take-b-pause-woerter.json` (Wörter ab 29,09 s um +0,5 s verschoben).
+- **Stiltest v1** (`R02Stiltest`, 0–8,5 s): Bogen fächert auf mit «4» → Bogen dreht, Glaskarte kommt vor mit «NIE» → Bogen schliesst sich zum Stapel → Stempel «MARKE.» mit Logo-Kachel → Flip-Morph zu den Farbkarten 60/30/10 → Aa-Schriftkarten. Abgabe `docs/r02/stiltest-v1.mp4` (auf −14 LUFS normalisiert).
+- **Dunkle Szenen:** Gianluca findet das Navy billig. Die Farbprobe (`R02Farbprobe`, `docs/r02/farbprobe.jpg`) zeigt drei Alternativen mit Lichtkegel und Boden: A Violett satt, B Graphit mit Spot, C Bernstein warm. Wartet auf Wahl.

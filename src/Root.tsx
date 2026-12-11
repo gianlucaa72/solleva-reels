@@ -20,10 +20,13 @@ import { R01NeuStoryboardSchluss, R01NEU_SCHLUSS_BILDER } from "./reels/r01neu/S
 import { R01Neu, R01NEU_DAUER } from "./reels/r01neu/Reel01Neu";
 import { R01NeuStiltest, R01NEU_STILTEST_DAUER } from "./reels/r01neu/Stiltest";
 import { R01NeuStoryboardPin, R01NEU_STORYBOARD_PIN_BILDER } from "./reels/r01neu/StoryboardPin";
-import { R02Storyboard, R02_STORYBOARD_BILDER } from "./reels/r02/Storyboard";
+import { R02Stiltest, R02_STILTEST_DAUER } from "./reels/r02/Stiltest";
+import { R02Farbprobe, R02Storyboard, R02_FARBPROBE_BILDER, R02_STORYBOARD_BILDER } from "./reels/r02/Storyboard";
 
 export const Root: React.FC = () => (
   <>
+    <Composition id="R02Stiltest" component={R02Stiltest} durationInFrames={R02_STILTEST_DAUER} fps={FPS} width={BREITE} height={HOEHE} defaultProps={{ stimme: true, effekte: true }} />
+    <Composition id="R02Farbprobe" component={R02Farbprobe} durationInFrames={R02_FARBPROBE_BILDER} fps={FPS} width={BREITE} height={HOEHE} />
     <Composition id="R02Storyboard" component={R02Storyboard} durationInFrames={R02_STORYBOARD_BILDER} fps={FPS} width={BREITE} height={HOEHE} />
     <Composition id="R04Freigabe" component={R04Freigabe} durationInFrames={4} fps={FPS} width={BREITE} height={HOEHE} />
     <Composition id="R04HookTest" component={R04Reel} durationInFrames={150} fps={FPS} width={BREITE} height={HOEHE} />
