@@ -137,3 +137,8 @@ Weg: Stadtplan, Rausflug aus dem Pin-Punkt, Lichtkegel-Suche und Endkarten-Knopf
 - Statue (mit Sockel und Spot) auf 70 % verkleinert und weiter hinten in die Halle gestellt (Fusspunkt y 1350 statt 1600); Schlussfahrt geht näher an die Messingtafel (s 1,45).
 - Sounds: die vier Klicks hintereinander (Lampen + «Solleva») sind weg. Spot: schwerer Scheinwerfer-Schalter (`neu-heavy-studio-light-s-4`); Halle: leises Gemurmel mit Schritten und Hall setzt mit den Lampen ein (`raum-01-museum-halle`, aus Mixkit 365); Sockel: Stein schleift tief (`stein-02-schleifen-tief`, Mixkit 3195) und rastet mit einem Steinschlag ein (`stein-01-sockel-rastet`, Mixkit 3127) statt Trommel-Schlag.
 - Schrift: «nicht zufällig.» wird nicht mehr Buchstabe für Buchstabe getippt, sondern blendet Wort für Wort weich ein, synchron zur Stimme; «FOLGE FÜR MEHR» auf der Tafel blendet weich ein statt getippt zu werden. Einflug bleibt nur auf «anheben.».
+
+## v4 (11.12.2026): zurück zu v2, nur der Aufsetzer neu
+- Gianluca findet v2 am besten (grosse Statue vorne, Klacks, getippte Schrift). v3-Änderungen (kleinere Statue, Museums-Gemurmel, Steinschleifen, weiche Schrift) sind zurückgenommen; die Sounddateien bleiben im Kit.
+- Hörproben Aufsetzer: Runde 1–3 (Stein, Golem-Steinschlag, Holztür, weicher Boom, Mechanik, Stempel, dezenter Aufprall, ohne) gefielen nicht, auch wegen Steinschleifen/Gemurmel im v3-Umfeld.
+- v4: «Knall» `schlag-02` (Trommel) ersetzt durch `neu-subtle-epic-impact-1` (dezenter tiefer Aufprall, vol 0,5). Hörprobe im v2-Umfeld: `docs/r01neu/hoerprobe-aufsetzer-v2.mp4` (bisher, 1 dezent, 2 Stempel, 3 Holztür, 4 ohne).
