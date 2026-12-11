@@ -98,4 +98,18 @@ Option: 0,4–0,6 s Pause vor «Erst» in der Zeitleiste, damit der Schnitt ins 
 ## Stand 11.12.2026: Stimme gewählt, Stiltest v1
 - **Stimme: Take B** gewählt. Vor «Erst alle vier» sind 0,5 s Pause eingefügt (Schnitt bei 29,09 s, an der leisesten Stelle) → `assets/r02/stimme/take-b-pause.mp3` (33,18 s) und `take-b-pause-woerter.json` (Wörter ab 29,09 s um +0,5 s verschoben).
 - **Stiltest v1** (`R02Stiltest`, 0–8,5 s): Bogen fächert auf mit «4» → Bogen dreht, Glaskarte kommt vor mit «NIE» → Bogen schliesst sich zum Stapel → Stempel «MARKE.» mit Logo-Kachel → Flip-Morph zu den Farbkarten 60/30/10 → Aa-Schriftkarten. Abgabe `docs/r02/stiltest-v1.mp4` (auf −14 LUFS normalisiert).
-- **Dunkle Szenen:** Gianluca findet das Navy billig. Die Farbprobe (`R02Farbprobe`, `docs/r02/farbprobe.jpg`) zeigt drei Alternativen mit Lichtkegel und Boden: A Violett satt, B Graphit mit Spot, C Bernstein warm. Wartet auf Wahl.
+- **Dunkle Szenen:** Gianluca findet das Navy billig. Die Farbprobe (`R02Farbprobe`, `docs/r02/farbprobe.jpg`) zeigt drei Alternativen mit Lichtkegel und Boden: A Violett satt, B Graphit mit Spot, C Bernstein warm. **Gewählt: A Violett satt.**
+
+## Reel v1 (11.12.2026): Stiltest freigegeben, Welt A Violett satt
+Composition `R02Reel` (`src/reels/r02/Reel02.tsx`, 1050 Frames = 35 s, Stimme Take B mit Pause).
+- **Anfang neu nach Feedback** («bis 5 s zu wenig Bewegung, Karten sehen strange aus»), Ref. B genauer:
+  **Rad** aus 11 grossen Karten (820 × 520, ≈ 76 % Bildbreite) wie Speichen um einen Mittelpunkt weit links (−640, 980), r 1200, 13° Abstand, endlos;
+  dreht ab Frame 0 schnell an und bremst, bis die «4» auf «vier» in der Mitte landet; danach Drift wie Ref. B. Die mittlere Karte liegt oben.
+  Keine rotateY-Schräge mehr (wirkte verzerrt), keine Überschrift über dem Bild: Text steht auf den Karten (Ref. A).
+  Karten = echte Website-Abschnitte von «Dein Gym» (Hero, Kurse heute, Styleguide, Standort, Bewertung, Preise, Team) + die 4 Schicht-Karten.
+- Ab 4,6 s unverändert wie Stiltest (Stapel, MARKE, Flip-Morph), dazu «echte Bilder»: Foto fällt aufs Moodboard (**Platzhalter**, Higgsfield-Foto nach Freigabe).
+- Stapel-Wechsel nach Ref. A: vorderste Karte fällt (ease-in 14 Frames), Stapel rückt auf (Heavy 26). STRUKTUR (Stoppuhr 0:00 → 0:05, Kacheln sortieren sich ins Raster), KNOPF (Tipp, Flip-Morph Knopf → Handy, «Termin angefragt»).
+- «Und vier?»: Rücklauf (gefallene Karten fliegen zurück), Stapel legt sich flach als Schichten, Glas «darunter», Welt wird **Violett satt**.
+  Glas als Held: Ladezeit, Lokal, Datenschutz steigen aus dem Glas; Ladezeit dreht sich zur grossen Karte (3,2 s, Kreis 53 %, Quelle Google 2016).
+- «Fehlt sie …»: Glas gleitet raus, Schichten stürzen (Schwerkraft), «FÄLLT.» bleibt schief liegen → harter Schnitt ins Weiss: Punkt → 4 Kapseln, «ZUSAMMEN.», «ANFRAGEN.» (einziger Einflug), Handy mit «+ Neue Anfrage», Endkarte «Folge für mehr» → «Folge ich ✓».
+- Abgabe ohne Musik: `docs/r02/reel02-v1.mp4` (−14 LUFS). Musik wählt Gianluca.
