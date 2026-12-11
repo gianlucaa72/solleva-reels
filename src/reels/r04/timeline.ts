@@ -5,36 +5,7 @@
 import tl from "./timeline.json";
 
 type Wort = { satz: number; w: string; n: string; f: number };
-type Segment = { satz: number; von: number; bis: number; reel: number };
-const roh = tl as unknown as { quelle: string; segmente: Segment[]; woerter: Wort[]; dauer: number };
-
-// v7 (Wunsch des Nutzers): Satz 8 nur noch «Nur ich.». «Dieses Video? Keine Filmcrew.» sagt schon der Hook, sonst doppelt.
-// Szene 8 beginnt am gleichen Frame wie vorher, «Nur» liegt NUR_NACH_SZENE Frames danach; alles ab Satz 8 rückt um KUERZUNG_S8 Frames vor.
-// Stimme setzt in der Sprechpause nach «Filmcrew» ein (Scribe: «Filmcrew» endet 21,94 s, «nur» beginnt 22,20 s).
-const SATZ8_STIMME_AB = 22.04;
-const NUR_NACH_SZENE = 12;
-const kuerzen = (d: typeof roh) => {
-  const w8 = d.woerter.filter((w) => w.satz === 8);
-  const nur = w8.find((w) => w.n === "nur");
-  if (!nur) return { daten: d, kuerzung: 0 };
-  const szene8 = Math.min(...w8.map((w) => w.f)) - 3;
-  const kuerzung = nur.f - (szene8 + NUR_NACH_SZENE);
-  const s8 = d.segmente.find((sg) => sg.satz === 8)!;
-  const nurDatei = s8.von + (nur.f - s8.reel) / 30; // Zeit von «nur» in der Stimmdatei
-  const segmente = d.segmente.map((sg) =>
-    sg.satz < 8 ? sg
-    : sg.satz === 8 ? { ...sg, von: SATZ8_STIMME_AB, reel: Math.round(szene8 + NUR_NACH_SZENE - (nurDatei - SATZ8_STIMME_AB) * 30) }
-    : { ...sg, reel: sg.reel - kuerzung },
-  );
-  const woerter = d.woerter
-    .filter((w) => !(w.satz === 8 && w.f < nur.f))
-    .map((w) => (w.satz >= 8 ? { ...w, f: w.f - kuerzung } : w));
-  return { daten: { ...d, segmente, woerter, dauer: d.dauer - kuerzung }, kuerzung, szene8 };
-};
-const gekuerzt = kuerzen(roh);
-const daten = gekuerzt.daten;
-/** Frames, um die Satz 8 kürzer ist als in v6 (für Prüfungen). */
-export const KUERZUNG_S8 = gekuerzt.kuerzung;
+const daten = tl as unknown as { quelle: string; segmente: { satz: number; von: number; bis: number; reel: number }[]; woerter: Wort[]; dauer: number };
 export const NEUE_STIMME = daten.quelle !== "platzhalter";
 export const STIMME_SEGMENTE = daten.segmente;
 export const STIMME_DATEI = "r04/stimme-neu.mp3";
@@ -74,7 +45,7 @@ const ALT = {
 // ---------- NEUE STIMME (aus timeline.json) ----------
 // Schnitt = 3 Frames vor dem ersten Wort des Satzes. Schlüssel bleiben gleich, damit die Szenen unverändert laufen.
 const neu = () => {
-  const V = { s3: satzStart(3) - 3, s4: satzStart(4) - 3, s5: satzStart(5) - 3, s6: satzStart(6) - 3, s7: satzStart(7) - 3, s8: satzStart(8) - NUR_NACH_SZENE, s9: satzStart(9) - 3 };
+  const V = { s3: satzStart(3) - 3, s4: satzStart(4) - 3, s5: satzStart(5) - 3, s6: satzStart(6) - 3, s7: satzStart(7) - 3, s8: satzStart(8) - 3, s9: satzStart(9) - 3 };
   return {
     T: { fuer: wf(1, "fuer"), video: wf(1, "video"), brauchte: wf(1, "brauchte"), man: wf(1, "man"), frueher: wf(1, "frueher"), eine: wf(1, "eine"), filmcrew: wf(1, "filmcrew") },
     SCHNITT: wf(2, "kamera") - 1,
@@ -88,8 +59,7 @@ const neu = () => {
     // Satz 6 neu: «… dass Leute stehenbleiben, zuschauen – und anrufen.» → die drei getippten Karten liegen auf diesen Wörtern
     W6: { den: wf(6, "den"), unterschied: wf(6, "unterschied"), machen: wf(6, "macht"), hook: wf(6, "stehenbleiben"), geschichte: wf(6, "zuschauen"), und: wf(6, "und"), details: wf(6, "anrufen") },
     W7: { heute: wf(7, "heute"), bekommen: wf(7, "bekommen"), das: wf(7, "das"), auch: wf(7, "auch"), kleine: wf(7, "kleine"), betriebe: wf(7, "betriebe") },
-    // v7: «Dieses Video? Keine Filmcrew.» entfällt in Satz 8 → diese Marken fallen auf «nur» (keine Anzeige mehr)
-    W8: { dieses: wf(8, "nur"), video: wf(8, "nur"), keine: wf(8, "nur"), filmcrew: wf(8, "nur"), nur: wf(8, "nur"), ich: wf(8, "ich") },
+    W8: { dieses: wf(8, "dieses"), video: wf(8, "video"), keine: wf(8, "keine"), filmcrew: wf(8, "filmcrew"), nur: wf(8, "nur"), ich: wf(8, "ich") },
     // Satz 9 neu: «Willst du so ein Video für deinen Betrieb? Schreib «Reel».» (CTA-Zeile 2 auf «für»)
     W9: { willst: wf(9, "willst"), du: wf(9, "du"), das: wf(9, "so"), auch: wf(9, "fuer"), schreib: wf(9, "schreib"), reel: wf(9, "reel") },
   };

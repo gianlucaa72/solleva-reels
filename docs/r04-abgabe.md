@@ -14,9 +14,6 @@ Neu rendern: `npm run r04:assets`, `npx remotion render R04ReelV7 out/r04/roh-v7
 - **Timing**: alles ab Szene 2 ist v6, um 28 Frames (0,93 s) nach vorne gerückt (`<Sequence from={-28}>`): Bild, Stimme, Sounds, Musik und Figur-Clips
   bleiben untereinander exakt synchron (geprüft: v7-Frame 200 = v6-Frame 228, Abweichung 0). Satz 1 der Stimme und die Sounds der alten Szene 1 fallen weg.
 
-- **Satz 8 nur noch «Nur ich.»** (Nachtrag 11.12.): «Dieses Video? Keine Filmcrew.» (Stimme + Text) entfernt, weil der Hook das schon sagt.
-  Kürzung in `timeline.ts` (`KUERZUNG_S8` = 51 Frames): Szene 8 beginnt am gleichen Frame, «Nur» 12 Frames danach, Stimme setzt in der Pause nach «Filmcrew» ein (22,04 s).
-  Alles danach (CTA, Sounds, Musik-Ende) rückt 1,7 s vor. Neue Länge 788 Frames = 26,3 s. Achtung: betrifft auch die v6-Komposition `R04Reel`.
 - **Satz 8 mit echtem Foto als Polaroid** (Nachtrag 11.12.): Statt der Karikatur fällt ein Polaroid mit dem Foto des Nutzers flach auf die Matte
   (Kopf und Schultern, Shirt-Logo weggeschnitten; Datei `assets/r04/foto/ich-polaroid.jpg`, nicht im öffentlichen Repo). Erscheint erst kurz vor «Nur ich.» (Aufprall 3 Frames vor dem Wort, Tock-Sound mitverschoben), Puls auf «Nur ich.».
 - *(ersetzt)* **Figur in Satz 8 ohne Lippensynchronisation** (Nachtrag 27.11., Wunsch des Nutzers): Statt des Higgsfield-Clips steht die Figur still,
