@@ -145,4 +145,4 @@ Weg: Stadtplan, Rausflug aus dem Pin-Punkt, Lichtkegel-Suche und Endkarten-Knopf
 
 ## v5 (11.12.2026): Aufsetzer von ElevenLabs
 - Gianluca hat mit meinen Prompts zwei Sounds bei ElevenLabs generiert («Heavy stone settling» 1 und 4). Im Kit als `neu-stein-setzt-sich-1` (Schlag sofort, +4,8 dB) und `neu-stein-setzt-sich-4` (leiser Vorlauf, Schlag bei 0,65 s, +9,3 dB), beide Spitze −1 dBFS.
-- Reel unverändert v2/v4, Aufsetzer per Prop `aufsetzer` ("1" Standard, "4"). Abgaben: `reel01neu-v5-aufsetzer1.mp4`, `reel01neu-v5-aufsetzer4.mp4`; Hörprobe `hoerprobe-aufsetzer-elevenlabs.mp4` (v4 dezent, 1, 4).
+- Reel unverändert v2/v4, Aufsetzer per Prop `aufsetzer` ("1" oder "4"). **Gewählt: ElevenLabs 4** (Standard). Abgabe: `reel01neu-v5.mp4`; Hörprobe `hoerprobe-aufsetzer-elevenlabs.mp4` (v4 dezent, 1, 4).

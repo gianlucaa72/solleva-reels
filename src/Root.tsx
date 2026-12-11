@@ -32,7 +32,7 @@ export const Root: React.FC = () => (
     <Composition id="M02Typo" component={M02Typo} durationInFrames={M02_DAUER} fps={FPS} width={BREITE} height={HOEHE} />
     <Composition id="M01Kartenflug" component={M01Kartenflug} durationInFrames={M01_DAUER} fps={FPS} width={BREITE} height={HOEHE} />
     <Composition id="R01NeuStoryboardSchluss" component={R01NeuStoryboardSchluss} durationInFrames={R01NEU_SCHLUSS_BILDER} fps={FPS} width={BREITE} height={HOEHE} />
-    <Composition id="R01Neu" component={R01Neu} durationInFrames={R01NEU_DAUER} fps={FPS} width={BREITE} height={HOEHE} defaultProps={{ stimme: true, effekte: true, aufsetzer: "1" as const }} />
+    <Composition id="R01Neu" component={R01Neu} durationInFrames={R01NEU_DAUER} fps={FPS} width={BREITE} height={HOEHE} defaultProps={{ stimme: true, effekte: true, aufsetzer: "4" as const }} />
     <Composition id="R01NeuStiltest" component={R01NeuStiltest} durationInFrames={R01NEU_STILTEST_DAUER} fps={FPS} width={BREITE} height={HOEHE} />
     <Composition id="R01NeuStoryboardPin" component={R01NeuStoryboardPin} durationInFrames={R01NEU_STORYBOARD_PIN_BILDER} fps={FPS} width={BREITE} height={HOEHE} />
     <Composition id="R01NeuStoryboard" component={R01NeuStoryboard} durationInFrames={R01NEU_STORYBOARD_BILDER} fps={FPS} width={BREITE} height={HOEHE} />

@@ -312,7 +312,7 @@ const useSeiten = () =>
 
 // Aufsetzer, wenn die Statue oben ankommt: ElevenLabs «Heavy stone settling» (Gianluca), Variante 1 oder 4
 const AUFSETZER = { "1": { nr: "neu-stein-setzt-sich-1", vol: 0.8 }, "4": { nr: "neu-stein-setzt-sich-4", vol: 0.6 } } as const;
-export const R01Neu: React.FC<{ stimme?: boolean; effekte?: boolean; aufsetzer?: "1" | "4" }> = ({ stimme = true, effekte = true, aufsetzer = "1" }) => {
+export const R01Neu: React.FC<{ stimme?: boolean; effekte?: boolean; aufsetzer?: "1" | "4" }> = ({ stimme = true, effekte = true, aufsetzer = "4" }) => {
   const f = useCurrentFrame();
   const { ph, kamera } = useSeiten();
   const fl = f - OFF;
