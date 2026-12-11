@@ -1,0 +1,70 @@
+# Reel 2 «Vier Schichten» (Entwurf v0, 11.12.2026, wartet auf Freigabe)
+
+Inhalt aus dem alten Reel «Vier Schichten v1» (gut), Aufbau neu nach dem Konzept von Reel 01 neu
+(eine Hauptfigur, K06-Kamera, Bild-Pointe, René, natürliche Sounds, Musik unter der Stimme).
+Referenzen: `docs/referenzen/ref13-r02-karten.md`.
+
+## Entscheide (Gianluca, 11.12.2026)
+- Idee 1: **Stapel, der ohne die unsichtbare Glasplatte zusammenbricht**
+- **Hell**: Studio Hellgrau, Akzentfarben nur auf den Karten
+- Hook als **Bogen** (Ref. B), danach Stapel (Ref. A)
+- Beispiel bleibt **«Dein Gym», Olten**
+- Nah an den Referenzen: **drehende Elemente, die sich verwandeln**, **ein grosses Item im Fokus + Schrift dazu**
+
+## Stil-Steckbrief
+- **Welt (eine fürs ganze Reel):** Studio Hellgrau `#E3E4E6`, Boden-Verlauf nach `#B8BABE`, weiches Oberlicht, das langsam wandert; echte Schatten unter den Karten. Keine Hintergrund-Wechsel.
+- **Hauptfigur:** der Karten-Stapel der Gym-Seite (4 Karten = 4 Schichten).
+  - Karte 1 MARKE: Violett `#6C3FD4`, weisse Logo-Kachel «DEIN GYM.»
+  - Karte 2 STRUKTUR: Papier `#F6F5FC` mit Raster, Tinte `#14123A`
+  - Karte 3 HANDLUNG: Tinte `#14123A`, Button in Violett
+  - Karte 4 DAS UNSICHTBARE: **Glas** (Lichtbrechung, Kantenlicht, fast unsichtbar auf Grau)
+  - Option: ein warmer Signal-Akzent (z. B. Gelb wie Ref. A) für eine Karte, falls dir das Violett/Weiss/Tinte zu ruhig ist
+- **Schrift:** Archivo 900 breit, Versalien, Schlüsselwort **auf** der Karte (Ref. A). Nebeninfos JetBrains Mono, getippt (Ref. D). Pro Moment eine eigene Schrift-Idee (siehe Skript).
+- **Kamera:** K06, eine Bahn: Bogen → Stapel → nach unten zur Glasplatte → Rückfahrt. Keine harten Schnitte; einziger Bruch = Zusammenbruch.
+- **Übergänge (Ref. A + D):**
+  - **Stapel-Wechsel**: vorderste Karte fällt nach unten weg (ease-in, ~12 Frames), Stapel rückt auf (Heavy, 24–30 Frames)
+  - **Flip-Morph**: Objekt dreht sich auf die Kante, auf der Kante wird es zum nächsten Objekt, dreht zurück (~15 Frames)
+  - **Aufklappen**: Lichtebenen klappen aus der Glasplatte auf (Ref. D, Bildschirm um den Edelstein)
+- **Stimme:** René (ElevenLabs `muSxG4dqYjBCkbpXqbEl`, `eleven_v4`), ein Take + Scribe-Wortzeiten.
+- **Musik:** unter der Stimme wie Reel 01 neu, eher leichter/heller als «Museum Light» (Gianluca wählt).
+- **Sound (nur natürlich):** Karton gleitet/fällt (Stapel-Wechsel), weicher Luft-Swish auf jeden Flip, Glas gleitet auf Karton (Platte rausziehen), Karten-Stapel bricht zusammen (dumpf, papierig, kein Knall), Luft rückwärts (Rücklauf), Glas rastet satt ein. Keine Klick-Serien.
+- **Neu gegenüber den letzten 3 Reels:** helles Karten-Studio, Flip-Morph, Stapel-Mechanik, Glas-Physik-Kollaps mit Rücklauf.
+
+## Skript v0 (≈ 60 Wörter, Ziel ≈ 25–28 s mit René)
+| # | Satz | Schlüsselwort | Grosses Item / Bild | Drehung · Verwandlung | Schrift-Idee |
+|---|---|---|---|---|---|
+| 1 | Jede gute Website hat **vier** Schichten. | VIER | Gym-Seite steht schräg im Studio und **fächert sich in einen Bogen aus 4 Karten** (Ref. B) | Karten drehen um ihre Achse in den Bogen | riesige «4» auf der vordersten Karte, ab Frame 0 (Hook ≤ 0,8 s) |
+| 2 | Die wichtigste siehst du **nie**. | NIE | Bogen dreht weiter, die 4. Karte kommt nach vorn: **Glas**, kaum sichtbar, nur Lichtkante | Bogen schliesst sich zum **Stapel** (Ref. A) | «NIE» sandgestrahlt ins Glas (Gravur) |
+| 3 | Eins: die **Marke**. Zwei Farben, zwei Schriften, echte Bilder. | MARKE | Logo-Kachel «DEIN GYM.» gross → Farbkarten → «Aa» → Foto | **Flip-Morph**: Kachel dreht auf die Kante → kommt als Farbkarten-Fächer zurück → dreht → «Aa»-Karte → Foto-Karte (Physik: Karten landen mit Gewicht) | «MARKE» als Prägung auf der violetten Karte |
+| 4 | Zwei: **Struktur**. In fünf Sekunden ist klar, was du anbietest. | STRUKTUR | Stapel-Wechsel → Papier-Karte, **Stoppuhr** als Held zählt 0:00 → 0:05 | Seiten-Kacheln **sortieren sich selbst** ins Raster, während die Uhr läuft | Raster-Wort: «STRUKTUR» setzt sich aus Kacheln zusammen |
+| 5 | Drei: ein **Knopf**. Anrufen, buchen, fertig. | KNOPF | Stapel-Wechsel → Tinte-Karte, **3D-Button** «Probetraining buchen» gross | Tap drückt (Squish) → Button **dreht auf die Kante und wird zum Handy** (Ref. D) mit «Termin angefragt ✓» | «KNOPF» als Etikett/Prägeband auf dem Button |
+| 6 | Und vier? Liegt **darunter**. | DARUNTER | Kamera fährt am Stapel hinunter, unter die drei Karten: die **Glasplatte** trägt alles | – (Fahrt, Licht fällt durchs Glas) | ruhig: steht einfach da |
+| 7 | Schnell laden. Lokal gefunden werden. **Datenschutz**. | DATENSCHUTZ | Glasplatte als Held, drei Lichtebenen **klappen aus dem Glas auf**: Ladebalken 1,0 → 2,9 s · Pin mit ★★★★★ «Gym · Olten» · Schloss «revDSG ✓» | Aufklappen (Ref. D) | Nebeninfo getippt: «Über 3 s Ladezeit: mehr als die Hälfte springt ab. Quelle: Google» |
+| 8 | Fehlt sie … | – | Hand/Cursor **zieht die Glasplatte heraus** | **Signature / Bruch**: Stapel kippt, Karten fallen und rutschen aus (Physik, Simulation wie Pin) | keine Schrift, nur Ton |
+| 9 | … **fällt** alles. | FÄLLT | Karten liegen durcheinander, kurze Stille | – | «FÄLLT» als einzelnes Wort, fällt mit den Karten und bleibt schief liegen |
+| 10 | Erst alle vier zusammen bringen **Anfragen**. | ANFRAGEN | **Rücklauf**: Karten fliegen zurück, Glas rastet ein, Stapel steht und dreht sich zur fertigen Seite im Handy; «+ Neue Anfrage»-Kärtchen landen | Flip vom Stapel zur Website | «ANFRAGEN» fliegt aus der Tiefe (einziger auffälliger Einflug) |
+| 11 | Folge für mehr. | – | Endkarte Solleva (fest), dann fächert der Stapel zurück in den **Bogen** = erstes Bild (Loop) | Bogen-Fächer | Endkarte «Folgen» → «Folge ich ✓» |
+
+**Bruch-Moment:** 8–9 (Zusammenbruch + Stille). **Signature-Moment:** Glasplatte rausziehen, Kollaps, Rücklauf.
+**Physik-Momente:** Farbkarten landen (3), Stapel-Wechsel (4, 5), Kollaps (8–9), Einrasten (10).
+
+## Fakt (geprüft)
+Google, «The Need for Mobile Speed» (Sept. 2016) und Think with Google «Mobile page speed new industry benchmarks» (2017):
+**53 % der mobilen Besuche werden abgebrochen, wenn die Seite länger als 3 Sekunden lädt.** Formulierung im Reel: «mehr als die Hälfte», Quelle «Google» im Bild.
+Hinweis: Die Zahl ist von 2016 (Google-Analytics-Benchmark), wird aber weiter von Google zitiert.
+- https://blog.google/products/admanager/the-need-for-mobile-speed/
+- https://thinkwithgoogle.com/intl/en-gb/marketing-strategies/app-and-mobile/mobile-page-speed-new-industry-benchmarks
+
+Datenschutz nur als Hinweis («revDSG ✓», sauber), keine Rechtsberatung.
+
+## Herkunft der Bilder
+- Code (Remotion): Studio, Karten, Stapel-Mechanik, Flip-Morph, Stoppuhr, Raster, Button, Handy, Ladebalken, Pin, Schloss, Physik.
+- Higgsfield (erst nach Freigabe, Kosten mit `estimate_*` vorher): Hero-Foto Krafttraining (Gym), Trainer-Foto für «echte Bilder», evtl. Glasplatte als echtes Material-Bild (Lichtbrechung). Geschätzt 3 Bilder × 2 Varianten ≈ 4,5 Credits.
+- ElevenLabs: Stimme René; Kollaps- und Glas-Sounds evtl. als Sound-Effekte (Prompt von Claude, Nutzer generiert).
+
+## Nächste Schritte
+1. Freigabe Skript v0 (Sätze, Reihenfolge, Pointe)
+2. Storyboard als Standbilder (Remotion `still`, Safe-Zone-Rahmen, Platzhalter für Higgsfield)
+3. Stimme René (ein Take) + Wortzeiten → Zeitleiste
+4. 5-Sekunden-Stiltest: Bogen → Stapel → erster Flip-Morph
+5. Ganzes Reel, Mix, Abgabe, Logbuch

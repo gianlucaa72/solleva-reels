@@ -1,7 +1,7 @@
 # Solleva Motion-System (Baukasten für Reels)
 
 > **Zuletzt fertig: Reel 01 neu «Der graue Pin»** (11.12.2026, sehr gelobt) → als Vorlage für Qualität, Kamera, Sounds und Musik `docs/r01neu/KONZEPT.md` und den Abschnitt «Gelernt aus Reel 01 neu» lesen.
-> **Als Nächstes: Reel 2** (Thema noch offen, mit Gianluca klären). Reel 05 «50 Millisekunden»: Stand in `docs/r05/UEBERGABE.md`.
+> **In Arbeit: Reel 2 «Vier Schichten»** (Stapel bricht ohne unsichtbare Glasplatte zusammen; hell, Bogen-Hook, Gym Olten): `docs/r02/KONZEPT.md` (Skript v0 wartet auf Freigabe), Referenzen `docs/referenzen/ref13-r02-karten.md`. Reel 05 «50 Millisekunden»: Stand in `docs/r05/UEBERGABE.md`.
 
 Status: **v0.2: Bausteine aus 7 Referenzen gebaut, wartet auf Freigabe des Nutzers** (Katalog-Video). Was der Nutzer im Katalog verwirft, wird entfernt; Freigegebenes gilt als Solleva-Stil.
 
