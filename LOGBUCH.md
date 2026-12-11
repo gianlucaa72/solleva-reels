@@ -17,3 +17,4 @@ Vor jedem neuen Reel lesen. Kombinationen der letzten 3 Reels nicht wiederholen.
 | 01 neu v3 | 10.12.2026 | wie v2 | wie v1 | wie v2 | wie v2, Statue kleiner und weiter hinten, Schlussfahrt an die Tafel | «nicht zufällig.» weich Wort für Wort statt getippt, Tafeltext blendet ein | Scheinwerfer-Schalter, Museumshalle (Gemurmel, Schritte), Stein schleift + rastet ein; keine Klick-Serie mehr | 22,0 s; −14,0 LUFS |
 | 01 neu v4 | 11.12.2026 | wie v2 | wie v1 | wie v2 | wie v2 | wie v2 | wie v2, Aufsetzer: dezenter tiefer Aufprall statt Trommel-Knall | 22,0 s; −14,0 LUFS |
 | 01 neu v5 | 11.12.2026 | wie v2 | wie v1 | wie v2 | wie v2 | wie v2 | wie v2, Aufsetzer von ElevenLabs («Heavy stone settling» 4, gewählt) | 22,0 s; −14,0 LUFS |
+| 01 neu v6 | 11.12.2026 | wie v5 | Stimme René + Musik «Museum Light» (ElevenLabs, Klavier/Streicher, ≈ 84 BPM) | wie v2 | wie v2 | wie v2 | wie v5; Musik taucht im Dunkeln ab, Schlussakkord auf dem Aufsetzer | 22,0 s; −14,0 LUFS |

@@ -148,3 +148,8 @@ Weg: Stadtplan, Rausflug aus dem Pin-Punkt, Lichtkegel-Suche und Endkarten-Knopf
 - Reel unverändert v2/v4, Aufsetzer per Prop `aufsetzer` ("1" oder "4"). **Gewählt: ElevenLabs 4** (Standard). Abgabe: `reel01neu-v5.mp4`; Hörprobe `hoerprobe-aufsetzer-elevenlabs.mp4` (v4 dezent, 1, 4).
 
 **Status 11.12.2026: fertig, von Gianluca freigegeben (v5 mit Aufsetzer ElevenLabs 4).**
+
+## v6 (11.12.2026): Musik «Museum Light»
+- Musik von Gianluca bei ElevenLabs gefunden/generiert: `assets/r01neu/musik/museum-light.mp3` (30 s, ≈ 84 BPM, Klavier-Puls + Streicher, Takt ≈ 2,86 s, Schlussakkord ab 23,57 s).
+- Mischung mit `bash tools/r01neu_mix.sh v6` auf `reel01neu-v5.mp4`: Schlussakkord auf dem Aufsetzer der Statue (Reel 18,13 s), Taktwechsel auf «Seite zwei», Musik im Dunkeln auf 35 %, mit dem Scheinwerfer zurück, unter der Stimme geduckt (Sidechain), Ausklang unter der Endkarte ausgeglichen. Musik etwa 10–13 dB unter Stimme+Effekten. −14,0 LUFS, Spitze −1,4 dBFS.
+- `reel01neu-v5.mp4` bleibt als Fassung ohne Musik (falls die Musik in Instagram gewählt wird).
