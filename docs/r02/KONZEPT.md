@@ -74,3 +74,23 @@ Datenschutz nur als Hinweis («revDSG ✓», sauber), keine Rechtsberatung.
 Ladezeit als **Diagramm**, zwei Optionen (Bild 11/12):
 - **A Kreis 53 %** (Ladebalken läuft über 3 s, wird rot, Kreis füllt sich): Quelle Google 2016, direkt belegt.
 - **B Kurve** Absprung-Risiko gegenüber 1 s: +32 % bei 3 s (Think with Google), +90 % bei 5 s, +123 % bei 10 s (Google/SOASTA, nur über Deloitte «Milliseconds Make Millions» belegt).
+
+## Freigabe Storyboard v1 + Stimme (11.12.2026)
+- Diagramm **Option A (Kreis 53 %)** gewählt. René spricht den Satz mit: «Lädt sie länger als drei Sekunden, ist mehr als die Hälfte weg.»
+- Stimme René (`muSxG4dqYjBCkbpXqbEl`, `eleven_v4`), 2 Takes über das ElevenLabs-MCP (Flow «Solleva Reel 2 Vier Schichten – Stimme René»):
+  `assets/r02/stimme/take-a.mp3` (33,3 s) und `take-b.mp3` (32,7 s, etwas straffer), Wortzeiten `take-?-woerter.json` (aus der Generierung, Tags entfernt).
+  Regie-Tags nicht gesprochen (Pausen gemessen < −76 dB). Hörproben: `docs/r02/stimme-take-a.mp3`, `stimme-take-b.mp3`.
+- Anker Take B: «vier» 1,44 · «NIE» 4,16 · «Marke» 5,84 · «Struktur» 10,40 · «Knopf» 15,12 · «darunter» 19,36 · «Datenschutz» 22,40 · «Hälfte weg» 25,92 · «Fehlt sie» 26,96 · «fällt alles» 28,08 · «Erst alle vier» 29,12 · «Anfragen» 30,80 · «Folge» 31,72 · Ende 32,72.
+
+## Storyboard v2: Weltwechsel (Wunsch Gianluca: nicht zu einfarbig, Ref. C dunkel → hell, Punkt → Knöpfe)
+`docs/r02/storyboard-v2.jpg`, Zeiten nach Take B. Komponente `Welt` (`src/reels/r02/Look.tsx`, Töne hell/lavendel/raster/baender/nacht/weiss), `Kapsel`, `Baender`.
+| Abschnitt | Welt | Bewegung |
+|---|---|---|
+| Bogen + Marke (0–9,6 s) | Studio mit Lavendel-Licht | Licht wandert |
+| Struktur (9,7–14 s) | Studio mit feinem Raster | Raster läuft langsam diagonal |
+| Knopf (14–18 s) | Studio + **Farbbänder** (Violett, Lavendel, Gold) wie Ref. C | Bänder wischen durch |
+| «Und vier? darunter» bis «fällt alles» (18–29 s) | **Nacht** (Kamera taucht unter den Stapel), Glas leuchtet, Bodenlinie violett, Staub | Glas-Glanz, Staub schwebt |
+| «Erst alle vier zusammen» (29,1 s) | harter Schnitt ins **Weiss** (Ref. C) | **Punkt → Kapsel**: ✓ Marke, ✓ Struktur, ✓ Knopf, ✓ Fundament, je ein Punkt, der sich zur Kapsel zieht, Text tippt |
+| «Anfragen» + Endkarte | Weiss | Kapseln falten sich ins Handy, «+ Neue Anfrage» landen; Loop zurück in den Bogen |
+Der Rücklauf nach dem Kollaps fällt weg: die Kapseln **sind** der Wiederaufbau (4 Schichten als 4 Knöpfe).
+Option: 0,4–0,6 s Pause vor «Erst» in der Zeitleiste, damit der Schnitt ins Weiss atmen kann (Ref. C: Punkte im Abstand von ~0,6 s).

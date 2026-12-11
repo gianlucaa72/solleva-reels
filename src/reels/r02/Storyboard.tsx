@@ -8,7 +8,7 @@ import { SchriftenR04 } from "../r04/Look";
 import { SafeZone } from "../r05/Look";
 import {
   Bahn, Chip, GymSeite, Handy, Karte, KartenArt, KreisDiagramm, KurvenDiagramm, Knopf3D, LogoKachel,
-  mono, Platzhalter, r02, Stoppuhr, Studio, wortDunkel, wortHell, zeile,
+  Kapsel, mono, Platzhalter, r02, Stoppuhr, Welt, wortDunkel, wortHell, zeile,
 } from "./Look";
 
 // ---------- Stapel (Ref. A): vorderste Karte gross, dahinter Streifen ----------
@@ -58,6 +58,8 @@ const Bogen: React.FC<{ dreh: number; glasNie?: boolean }> = ({ dreh, glasNie })
   );
 };
 
+const HELLGLAS: React.CSSProperties = { background: "linear-gradient(135deg, rgba(255,255,255,.9), rgba(226,220,255,.72))", boxShadow: "0 0 60px rgba(169,139,255,.35), inset 0 2px 0 #fff" };
+
 const Oben: React.FC<{ children: React.ReactNode; top?: number }> = ({ children, top = 300 }) => (
   <div style={{ position: "absolute", top, left: 95, width: 805 }}>{children}</div>
 );
@@ -68,7 +70,7 @@ const Szene: React.FC<{ nr: number }> = ({ nr }) => {
     case 0: // Hook: Seite fächert sich in den Bogen, riesige 4
       return (
         <AbsoluteFill>
-          <Studio licht={0.2} />
+          <Welt ton="lavendel" licht={0.2} />
           <Bogen dreh={0} />
           <Oben><div style={zeile(54)}>Jede gute Website hat</div><div style={{ ...wortHell(120, 7), marginTop: 6 }}>vier Schichten.</div></Oben>
           <Bahn d="M 880 1650 C 980 1350, 980 900, 860 600" />
@@ -77,7 +79,7 @@ const Szene: React.FC<{ nr: number }> = ({ nr }) => {
     case 1: // «nie»: Bogen dreht weiter, Glaskarte kommt nach vorn
       return (
         <AbsoluteFill>
-          <Studio licht={0.35} />
+          <Welt ton="lavendel" licht={0.35} />
           <Bogen dreh={-26} glasNie />
           <Oben><div style={zeile(54)}>Die wichtigste siehst du</div></Oben>
           <Bahn d="M 900 1500 C 1000 1200, 980 900, 900 700" />
@@ -86,7 +88,7 @@ const Szene: React.FC<{ nr: number }> = ({ nr }) => {
     case 2: // Bogen schliesst sich zum Stapel, vorne MARKE
       return (
         <AbsoluteFill>
-          <Studio licht={0.45} />
+          <Welt ton="lavendel" licht={0.45} />
           <Stapel arten={["violett", "papier", "tinte", "glas"]}>
             <div style={{ position: "absolute", left: 56, top: 50, ...zeile(46, "rgba(255,255,255,.85)") }}>Eins: die</div>
             <div style={{ position: "absolute", left: 50, top: 110, ...wortDunkel(150, 8) }}>Marke.</div>
@@ -98,7 +100,7 @@ const Szene: React.FC<{ nr: number }> = ({ nr }) => {
     case 3: // Flip-Morph: Logo-Kachel auf der Kante → Farbkarten
       return (
         <AbsoluteFill>
-          <Studio licht={0.5} />
+          <Welt ton="lavendel" licht={0.5} />
           <Stapel arten={["violett", "papier", "tinte", "glas"]}>
             <div style={{ position: "absolute", left: 50, top: 110, ...wortDunkel(150, 8) }}>Marke.</div>
             <div style={{ position: "absolute", left: 300, top: 420, transform: "perspective(1200px) rotateY(78deg)" }}><LogoKachel s={1} /></div>
@@ -110,7 +112,7 @@ const Szene: React.FC<{ nr: number }> = ({ nr }) => {
     case 4: // Farbkarten landen, Aa, Foto
       return (
         <AbsoluteFill>
-          <Studio licht={0.55} />
+          <Welt ton="lavendel" licht={0.55} />
           <Stapel arten={["violett", "papier", "tinte", "glas"]}>
             <div style={{ position: "absolute", left: 56, top: 50, ...zeile(42, "rgba(255,255,255,.9)") }}>Zwei Farben, zwei Schriften,</div>
             <div style={{ position: "absolute", left: 50, top: 104, ...wortDunkel(96, 6) }}>echte Bilder.</div>
@@ -126,7 +128,7 @@ const Szene: React.FC<{ nr: number }> = ({ nr }) => {
     case 5: // Stapel-Wechsel: Marke fällt weg, Struktur vorne, Stoppuhr
       return (
         <AbsoluteFill>
-          <Studio licht={0.6} />
+          <Welt ton="raster" licht={0.6} />
           <Stapel arten={["papier", "tinte", "glas"]}>
             <div style={{ position: "absolute", left: 56, top: 50, ...zeile(46) }}>Zwei:</div>
             <div style={{ position: "absolute", left: 50, top: 104, ...wortHell(108, 7) }}>Struktur.</div>
@@ -145,7 +147,7 @@ const Szene: React.FC<{ nr: number }> = ({ nr }) => {
     case 6: // Handlung: grosser 3D-Knopf, Tap
       return (
         <AbsoluteFill>
-          <Studio licht={0.65} />
+          <Welt ton="baender" licht={0.65} />
           <Stapel arten={["tinte", "glas"]}>
             <div style={{ position: "absolute", left: 56, top: 50, ...zeile(46, "rgba(255,255,255,.85)") }}>Drei: ein</div>
             <div style={{ position: "absolute", left: 50, top: 104, ...wortDunkel(150, 8) }}>Knopf.</div>
@@ -160,7 +162,7 @@ const Szene: React.FC<{ nr: number }> = ({ nr }) => {
     case 7: // Flip-Morph: Knopf dreht auf die Kante und kommt als Handy zurück
       return (
         <AbsoluteFill>
-          <Studio licht={0.7} />
+          <Welt ton="baender" licht={0.7} phase={1} />
           <Stapel arten={["tinte", "glas"]}>
             <div style={{ position: "absolute", left: 50, top: 104, ...wortDunkel(150, 8), opacity: 0.35 }}>Knopf.</div>
             <div style={{ position: "absolute", left: 300, top: 200 }}>
@@ -176,7 +178,7 @@ const Szene: React.FC<{ nr: number }> = ({ nr }) => {
     case 8: // «Und vier? Liegt darunter.»: Kamera fährt am Stapel hinunter
       return (
         <AbsoluteFill>
-          <Studio licht={0.75} />
+          <Welt ton="nacht" licht={0.5} />
           <AbsoluteFill style={{ perspective: 1800 }}>
             {/* drei Karten liegen schräg auf der Glasplatte (Blick von unten-vorne) */}
             <div style={{ position: "absolute", left: 90, top: 560, width: 900, height: 600, transformStyle: "preserve-3d", transform: "rotateX(58deg)" }}>
@@ -186,14 +188,15 @@ const Szene: React.FC<{ nr: number }> = ({ nr }) => {
               <Karte art="glas" w={900} h={600} y={60} style={{ background: "linear-gradient(135deg, rgba(255,255,255,.65), rgba(190,220,255,.25))" }} />
             </div>
           </AbsoluteFill>
-          <Oben><div style={zeile(54)}>Und vier? Liegt</div><div style={{ ...wortHell(124, 7), marginTop: 4 }}>darunter.</div></Oben>
-          <Bahn d="M 540 700 L 540 1250" />
+          <Oben><div style={zeile(54, "#fff")}>Und vier? Liegt</div><div style={{ ...wortDunkel(124, 7), marginTop: 4 }}>darunter.</div></Oben>
+          <Bahn d="M 540 700 L 540 1250" farbe="rgba(246,245,252,.6)" />
+          <div style={{ position: "absolute", left: 95, top: 1440, ...mono(24, "#fff"), opacity: 0.6 }}>Kamera taucht unter den Stapel: es wird Nacht, das Glas leuchtet</div>
         </AbsoluteFill>
       );
     case 9: // Glasplatte als Held, drei Lichtebenen klappen auf
       return (
         <AbsoluteFill>
-          <Studio licht={0.8} />
+          <Welt ton="nacht" licht={0.6} />
           <AbsoluteFill style={{ perspective: 2000 }}>
             <Karte art="glas" w={900} h={520} x={90} y={1140} transform="rotateX(52deg)" />
             {[
@@ -201,22 +204,22 @@ const Szene: React.FC<{ nr: number }> = ({ nr }) => {
               { y: 770, t: "Lokal gefunden", inhalt: <div style={{ ...zeile(40), fontWeight: 800 }}>📍 Gym · Olten <span style={{ color: r02.gold }}>★★★★★</span></div> },
               { y: 560, t: "Datenschutz", inhalt: <div style={{ ...zeile(40), fontWeight: 800 }}>🔒 revDSG ✓</div> },
             ].map((e) => (
-              <Karte key={e.t} art="glas" w={760} h={180} x={160} y={e.y} transform="rotateX(18deg)">
+              <Karte key={e.t} art="glas" w={760} h={180} x={160} y={e.y} transform="rotateX(18deg)" style={HELLGLAS}>
                 <div style={{ position: "absolute", left: 34, top: 18, ...mono(24), opacity: 0.65 }}>{e.t.toUpperCase()}</div>
                 <div style={{ position: "absolute", left: 34, top: 72, display: "flex", gap: 30, alignItems: "center" }}>{e.inhalt}</div>
               </Karte>
             ))}
           </AbsoluteFill>
-          <Oben><div style={zeile(44)}>Schnell laden. Lokal gefunden werden.</div><div style={{ ...wortHell(92, 7), marginTop: 6 }}>Datenschutz.</div></Oben>
+          <Oben><div style={zeile(44, "#fff")}>Schnell laden. Lokal gefunden werden.</div><div style={{ ...wortDunkel(92, 7), marginTop: 6 }}>Datenschutz.</div></Oben>
         </AbsoluteFill>
       );
     case 10: // Diagramm Option A: Kreis 53 %
       return (
         <AbsoluteFill>
-          <Studio licht={0.8} />
+          <Welt ton="nacht" licht={0.7} />
           <AbsoluteFill style={{ perspective: 2000 }}>
             <Karte art="glas" w={900} h={520} x={90} y={1120} transform="rotateX(52deg)" />
-            <Karte art="glas" w={820} h={760} x={130} y={520} transform="rotateX(10deg)">
+            <Karte art="glas" w={820} h={760} x={130} y={520} transform="rotateX(10deg)" style={HELLGLAS}>
               <div style={{ position: "absolute", left: 40, top: 30, ...mono(26), opacity: 0.7 }}>LADEZEIT · HANDY</div>
               <div style={{ position: "absolute", left: 40, top: 80, width: 740, height: 22, borderRadius: 11, background: "rgba(20,18,58,.12)" }}>
                 <div style={{ width: "92%", height: "100%", borderRadius: 11, background: `linear-gradient(90deg, ${r02.gruen} 0 33%, ${r02.rot} 33% 100%)` }} />
@@ -227,30 +230,13 @@ const Szene: React.FC<{ nr: number }> = ({ nr }) => {
               <div style={{ position: "absolute", left: 40, top: 680, ...mono(22), opacity: 0.6 }}>Quelle: Google, 2016</div>
             </Karte>
           </AbsoluteFill>
-          <Oben><div style={{ ...mono(28), color: r02.violett, fontWeight: 700 }}>OPTION A · KREIS FÜLLT SICH</div><div style={zeile(46)}>Lädt sie über drei Sekunden …</div></Oben>
+          <Oben><div style={zeile(46, "#fff")}>Lädt sie länger als drei Sekunden,</div><div style={{ ...wortDunkel(84, 6), marginTop: 6 }}>Hälfte weg.</div></Oben>
         </AbsoluteFill>
       );
-    case 11: // Diagramm Option B: Kurve
+    case 11: // «Fehlt sie …»: Glasplatte wird herausgezogen, Stapel kippt
       return (
         <AbsoluteFill>
-          <Studio licht={0.8} />
-          <AbsoluteFill style={{ perspective: 2000 }}>
-            <Karte art="glas" w={900} h={520} x={90} y={1120} transform="rotateX(52deg)" />
-            <Karte art="glas" w={820} h={760} x={130} y={520} transform="rotateX(10deg)">
-              <div style={{ position: "absolute", left: 40, top: 30, ...mono(26), opacity: 0.7 }}>ABSPRUNG-RISIKO VS. LADEZEIT</div>
-              <div style={{ position: "absolute", left: 30, top: 110 }}>
-                <KurvenDiagramm w={760} h={480} punkte={[{ s: 3, p: 32, label: "+32 %" }, { s: 5, p: 90, label: "+90 %" }, { s: 10, p: 123, label: "+123 %" }]} />
-              </div>
-              <div style={{ position: "absolute", left: 40, top: 680, ...mono(22), opacity: 0.6 }}>Quelle: Google/SOASTA · Vergleich mit 1 s</div>
-            </Karte>
-          </AbsoluteFill>
-          <Oben><div style={{ ...mono(28), color: r02.violett, fontWeight: 700 }}>OPTION B · KURVE ZEICHNET SICH</div><div style={zeile(46)}>Jede Sekunde mehr kostet Besucher.</div></Oben>
-        </AbsoluteFill>
-      );
-    case 12: // «Fehlt sie …»: Glasplatte wird herausgezogen, Stapel kippt
-      return (
-        <AbsoluteFill>
-          <Studio licht={0.7} />
+          <Welt ton="nacht" licht={0.4} />
           <AbsoluteFill style={{ perspective: 2000 }}>
             <Karte art="glas" w={760} h={220} x={520} y={1200} transform="rotate(-3deg)" />
             <div style={{ position: "absolute", left: 60, top: 640, transformOrigin: "100% 100%", transform: "rotate(-9deg)" }}>
@@ -259,26 +245,39 @@ const Szene: React.FC<{ nr: number }> = ({ nr }) => {
               <Karte art="violett" w={760} h={540} y={0}><div style={{ position: "absolute", left: 230, top: 140 }}><LogoKachel s={0.8} /></div></Karte>
             </div>
           </AbsoluteFill>
-          <Bahn d="M 600 1310 L 1000 1310" />
-          <Oben><div style={zeile(60)}>Fehlt sie …</div></Oben>
-          <div style={{ position: "absolute", left: 95, top: 1440, ...mono(24), opacity: 0.6 }}>Signature: Glas gleitet raus · Stapel verliert den Halt</div>
+          <Bahn d="M 600 1310 L 1000 1310" farbe="rgba(246,245,252,.6)" />
+          <Oben><div style={zeile(60, "#fff")}>Fehlt sie …</div></Oben>
+          <div style={{ position: "absolute", left: 95, top: 1440, ...mono(24, "#fff"), opacity: 0.6 }}>Signature: Glas gleitet raus · Stapel verliert den Halt</div>
         </AbsoluteFill>
       );
-    case 13: // «… fällt alles.»: Kollaps, Stille
+    case 12: // «… fällt alles.»: Kollaps, Stille
       return (
         <AbsoluteFill>
-          <Studio licht={0.6} dunkel={0.06} />
+          <Welt ton="nacht" licht={0.3} />
           <Karte art="tinte" w={700} h={480} x={-80} y={1120} transform="rotate(-24deg)" />
           <Karte art="papier" w={700} h={480} x={420} y={1180} transform="rotate(17deg)" />
           <Karte art="violett" w={700} h={480} x={150} y={1290} transform="rotate(-6deg)" />
-          <div style={{ position: "absolute", left: 160, top: 760, transform: "rotate(-11deg)", ...wortHell(220, 9) }}>fällt.</div>
-          <Oben><div style={zeile(54)}>… fällt alles.</div></Oben>
+          <div style={{ position: "absolute", left: 160, top: 760, transform: "rotate(-11deg)", ...wortDunkel(220, 9) }}>fällt.</div>
+          <Oben><div style={zeile(54, "#fff")}>… fällt alles.</div></Oben>
         </AbsoluteFill>
       );
-    case 14: // Rücklauf: Stapel steht, Seite im Handy, Anfragen landen
+    case 13: // Schnitt ins Weisse: aus einem Punkt werden 4 Knöpfe (Ref. C)
       return (
         <AbsoluteFill>
-          <Studio licht={0.4} />
+          <Welt ton="weiss" />
+          <Kapsel text="Marke" y={560} stufe={1} haken />
+          <Kapsel text="Struktur" y={720} stufe={1} haken />
+          <Kapsel text="Knopf" y={880} stufe={1} haken />
+          <Kapsel text="Fundament" y={1040} stufe={0.55} />
+          <Bahn d="M 540 1240 L 540 1110" />
+          <Oben><div style={zeile(54)}>Erst alle vier</div><div style={{ ...wortHell(104, 7), marginTop: 4 }}>zusammen</div></Oben>
+          <div style={{ position: "absolute", left: 95, top: 1440, ...mono(24), opacity: 0.6 }}>Punkt erscheint · zieht sich zur Kapsel · Text tippt · nächster Punkt</div>
+        </AbsoluteFill>
+      );
+    case 14: // Kapseln falten sich ins Handy, Anfragen landen
+      return (
+        <AbsoluteFill>
+          <Welt ton="weiss" />
           <div style={{ position: "absolute", left: 340, top: 640 }}>
             <Handy w={400} transform="perspective(1400px) rotateY(-12deg)">
               <GymSeite w={372} h={780} />
@@ -287,14 +286,14 @@ const Szene: React.FC<{ nr: number }> = ({ nr }) => {
           <Chip text="+ Neue Anfrage" x={110} y={760} dreh={-6} />
           <Chip text="+ Neue Anfrage" x={600} y={1010} dreh={5} />
           <Chip text="+ Neue Anfrage" x={150} y={1260} dreh={-3} />
-          <Oben><div style={zeile(50)}>Erst alle vier zusammen bringen</div><div style={{ ...wortHell(116, 8), marginTop: 6 }}>Anfragen.</div></Oben>
+          <Oben><div style={zeile(50)}>… bringen</div><div style={{ ...wortHell(116, 8), marginTop: 6 }}>Anfragen.</div></Oben>
           <Bahn d="M 540 1700 C 300 1500, 300 1200, 420 1000" />
         </AbsoluteFill>
       );
     default: // Endkarte, danach fächert der Stapel zurück in den Bogen (Loop)
       return (
         <AbsoluteFill>
-          <Studio licht={0.2} />
+          <Welt ton="weiss" />
           <AbsoluteFill style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 36 }}>
             <div style={{ fontFamily: "Instrument Serif", fontSize: 110, color: r02.tinte }}>Solleva</div>
             <div style={{ padding: "26px 64px", borderRadius: 60, background: r02.tinte, ...zeile(44, "#fff"), fontWeight: 800 }}>Folge für mehr</div>
@@ -307,22 +306,22 @@ const Szene: React.FC<{ nr: number }> = ({ nr }) => {
 };
 
 export const NOTIZ_R02 = [
-  "1 · 0,0 s · «vier Schichten» · Seite fächert sich in den Bogen (Ref. B)",
-  "2 · 2,0 s · «nie» · Bogen dreht, Glaskarte vorn, NIE graviert",
-  "3 · 3,6 s · «Marke» · Bogen schliesst sich zum Stapel (Ref. A)",
-  "4 · 4,6 s · Flip-Morph · Logo-Kachel auf der Kante (Ref. D)",
-  "5 · 5,2 s · «echte Bilder» · Farbkarten landen, Aa, Foto",
-  "6 · 7,6 s · «Struktur» · Marke fällt weg, Stoppuhr, Raster",
-  "7 · 10,6 s · «Knopf» · grosser 3D-Knopf, Tap mit Ripple",
-  "8 · 12,0 s · Flip-Morph · Knopf wird Handy, ✓ angefragt",
-  "9 · 13,6 s · «darunter» · Kamera fährt hinunter zum Glas",
-  "10 · 15,4 s · «Datenschutz» · 3 Lichtebenen klappen aus dem Glas",
-  "11 · Option A · Ladezeit als Kreis-Diagramm 53 %",
-  "12 · Option B · Ladezeit als Kurve +32 / +90 / +123 %",
-  "13 · 19,6 s · «Fehlt sie …» · Glas gleitet raus, Stapel kippt",
-  "14 · 20,6 s · «fällt» · Kollaps, Stille (Bruch)",
-  "15 · 22,0 s · «Anfragen» · Rücklauf, Seite im Handy, Chips",
-  "16 · 24,6 s · «Folge für mehr» · Endkarte → Bogen (Loop)",
+  "1 · 0,0 s · «vier Schichten» · Bogen (Ref. B) · Lavendel-Licht",
+  "2 · 2,5 s · «NIE» · Bogen dreht, Glaskarte vorn",
+  "3 · 5,0 s · «Marke» · Bogen schliesst sich zum Stapel (Ref. A)",
+  "4 · 5,9 s · Flip-Morph · Logo-Kachel auf der Kante (Ref. D)",
+  "5 · 6,6 s · «echte Bilder» · Farbkarten landen, Aa, Foto",
+  "6 · 9,7 s · «Struktur» · Welt: Raster läuft · Stoppuhr",
+  "7 · 14,2 s · «Knopf» · Welt: Farbbänder (Ref. C) · 3D-Knopf",
+  "8 · 15,9 s · Flip-Morph · Knopf wird Handy",
+  "9 · 18,0 s · «darunter» · Kamera taucht ab: NACHT",
+  "10 · 20,1 s · «Datenschutz» · Lichtebenen aus dem Glas",
+  "11 · 23,4 s · «Hälfte weg» · Kreis 53 % (Option A)",
+  "12 · 27,0 s · «Fehlt sie …» · Glas gleitet raus",
+  "13 · 28,1 s · «fällt alles» · Kollaps ins Dunkle",
+  "14 · 29,1 s · «Erst alle vier» · Schnitt ins WEISS: Punkt → 4 Knöpfe (Ref. C)",
+  "15 · 30,8 s · «Anfragen» · Knöpfe falten sich ins Handy",
+  "16 · 31,7 s · «Folge für mehr» · Endkarte → Bogen (Loop)",
 ];
 
 export const R02Storyboard: React.FC = () => {

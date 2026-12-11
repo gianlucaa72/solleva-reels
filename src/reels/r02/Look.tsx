@@ -31,6 +31,71 @@ export const Studio: React.FC<{ licht?: number; dunkel?: number }> = ({ licht = 
   </AbsoluteFill>
 );
 
+// ---------- Weltwechsel: Farbe und Bewegung pro Abschnitt (Wunsch Gianluca nach Storyboard v1) ----------
+export type Ton = "hell" | "lavendel" | "raster" | "baender" | "nacht" | "weiss";
+
+/** Farbbänder wie in Ref. C («Focus»): weiche Schleifen wischen durchs Bild */
+export const Baender: React.FC<{ phase?: number; staerke?: number }> = ({ phase = 0, staerke = 1 }) => (
+  <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: staerke }}>
+    <defs><filter id="bandWeich"><feGaussianBlur stdDeviation="14" /></filter></defs>
+    <g filter="url(#bandWeich)" fill="none" strokeLinecap="round">
+      <path d={`M -200 ${520 + phase * 60} C 260 ${260 - phase * 40}, 620 ${900 + phase * 30}, 1300 ${380 + phase * 50}`} stroke={farben.lavendelAkzent} strokeWidth={60} opacity={0.75} />
+      <path d={`M -200 ${1500 - phase * 40} C 300 ${1150 + phase * 30}, 700 ${1750 - phase * 50}, 1300 ${1250 + phase * 20}`} stroke={farben.violett} strokeWidth={46} opacity={0.55} />
+      <path d={`M 1300 ${760 + phase * 30} C 900 ${560 - phase * 20}, 420 ${1180 + phase * 40}, -200 ${980 - phase * 30}`} stroke={farben.gold} strokeWidth={30} opacity={0.5} />
+    </g>
+  </svg>
+);
+
+export const Welt: React.FC<{ ton: Ton; licht?: number; phase?: number }> = ({ ton, licht = 0.5, phase = 0 }) => {
+  if (ton === "nacht") {
+    return (
+      <AbsoluteFill style={{ background: `radial-gradient(80% 55% at 50% 40%, #1A1450 0%, ${farben.nacht} 75%)` }}>
+        {/* Bodenlinie mit violettem Schein, Staub im Licht */}
+        <div style={{ position: "absolute", left: 0, top: 1480, width: W, height: 3, background: "linear-gradient(90deg, transparent, rgba(169,139,255,.8), transparent)", boxShadow: "0 0 40px 8px rgba(108,63,212,.5)" }} />
+        <AbsoluteFill style={{ background: `radial-gradient(30% 40% at ${40 + licht * 20}% 0%, rgba(169,139,255,.28), transparent 70%)` }} />
+        {Array.from({ length: 26 }, (_, i) => (
+          <div key={i} style={{ position: "absolute", left: (i * 397) % W, top: 300 + ((i * 613) % 1100), width: 4, height: 4, borderRadius: 2, background: "rgba(246,245,252,.35)" }} />
+        ))}
+      </AbsoluteFill>
+    );
+  }
+  if (ton === "weiss") return <AbsoluteFill style={{ background: "radial-gradient(90% 60% at 50% 45%, #FFFFFF 0%, #F1F1F4 70%, #E2E3E7 100%)" }} />;
+  return (
+    <AbsoluteFill>
+      <Studio licht={licht} />
+      {ton === "lavendel" && <AbsoluteFill style={{ background: `radial-gradient(70% 50% at 50% 35%, rgba(236,230,255,.9), rgba(236,230,255,.25) 70%, transparent)` }} />}
+      {ton === "raster" && (
+        <AbsoluteFill style={{
+          backgroundImage: "linear-gradient(rgba(20,18,58,.07) 2px, transparent 2px), linear-gradient(90deg, rgba(20,18,58,.07) 2px, transparent 2px)",
+          backgroundSize: "60px 60px", backgroundPosition: `${phase * 30}px ${phase * 60}px`,
+          maskImage: "radial-gradient(75% 60% at 50% 45%, #000 40%, transparent 100%)",
+        }} />
+      )}
+      {ton === "baender" && <Baender phase={phase} />}
+    </AbsoluteFill>
+  );
+};
+
+/** Punkt → Kapsel-Knopf mit Text (Ref. C «Your focus is stolen»): stufe 0 Punkt, 1 Kapsel */
+export const Kapsel: React.FC<{ text: string; y: number; stufe: number; haken?: boolean }> = ({ text, y, stufe, haken }) => {
+  const w = 120 + stufe * 640;
+  return (
+    <div style={{
+      position: "absolute", left: (W - w) / 2, top: y, width: w, height: 120, borderRadius: 60,
+      background: stufe < 1 ? farben.violett : "#fff", border: stufe < 1 ? "none" : `3px solid ${farben.violett}`,
+      boxShadow: "0 24px 40px rgba(40,30,90,.18), 0 0 0 10px rgba(169,139,255,.15)",
+      display: "flex", alignItems: "center", justifyContent: "center", gap: 22, overflow: "hidden",
+    }}>
+      {stufe < 1 ? <div style={{ color: "#fff", fontSize: 70, fontWeight: 300, lineHeight: 1 }}>+</div> : (
+        <>
+          {haken && <div style={{ width: 54, height: 54, borderRadius: 27, background: farben.violett, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 34, fontWeight: 900 }}>✓</div>}
+          <div style={{ fontFamily: ARCHIVO, fontWeight: 800, fontSize: 52, color: farben.tinte, whiteSpace: "nowrap" }}>{text}</div>
+        </>
+      )}
+    </div>
+  );
+};
+
 // ---------- Schrift ----------
 /** Schlüsselwort auf hellem Grund / Papier: Tinte mit violetter Prägung */
 export const wortHell = (size: number, tiefe = 6): React.CSSProperties => ({
