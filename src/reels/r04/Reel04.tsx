@@ -244,25 +244,37 @@ const Szene7: React.FC<{ f: number }> = ({ f }) => {
 };
 
 // ---------- Satz 8 (Signature): Dieses Video? Keine Filmcrew. Nur ich. → Mini-Figur landet in der Mitte der Matte ----------
-// Figur: figur-b-frei.png (Karikatur mit grossem Kopf wie Buffett, 835×1842, freigestellt). Höhe im Bild ca. 860 px (≈ 45 %), Füsse bei y 1330.
-const FIGUR = { breite: 390, links: 345, oben: 470, fussY: 1330 };
-// v7: Figur spricht nicht mehr lippensynchron (Wunsch des Nutzers). Sie steht still, nur der Kopf wackelt leicht
-// und nickt einmal auf «Nur ich.». Kopf und Körper aus figur-b-frei.png zerlegt (tools/r04_figur_kopf.py), keine Credits.
-// Drehpunkt = Hals (x 450, y 900 im 835×1842-Bild).
-const KOPF_DREHPUNKT = `${(450 / 835) * 100}% ${(900 / 1842) * 100}%`;
-export const kopfWackeln = (t: number, nick: number) => {
-  const tt = Math.max(0, t);
-  const ein = Math.min(1, tt / 12);
-  const dreh = ein * (2.2 * Math.sin(tt / 6) + 0.7 * Math.sin(tt / 2.7 + 1));
-  const n = nick >= 0 && nick < 16 ? Math.sin((nick / 16) * Math.PI) : 0;
-  return { dreh: dreh - 1.5 * n, y: 14 * n };
-};
-const StehendeFigur: React.FC<{ f: number; start: number; nickBei: number }> = ({ f, start, nickBei }) => {
-  const w = kopfWackeln(f - start, f - nickBei);
+// v7: statt Figur ein echtes Foto als Polaroid, das flach auf die Matte fällt (Wunsch des Nutzers, wirkt seriöser).
+// Foto: assets/r04/foto/ich-polaroid.jpg (Kopf und Schultern, ohne Shirt-Logo), 1040×960.
+const POLA = { x: 540, y: 950, w: 600, rand: 30, unten: 120, dreh: -3 };
+const PolaroidIch: React.FC<{ f: number; t: number }> = ({ f, t }) => {
+  const fotoW = POLA.w - 2 * POLA.rand;
+  const fotoH = Math.round((fotoW * 960) / 1040);
+  const h = POLA.rand + fotoH + POLA.unten;
+  // fällt von «oben» (näher an der Kamera) auf die Matte: gross + unscharf → 1, dreht sich dabei ein
+  const p = Math.max(0, Math.min(1, t / 9));
+  const k = kurve.whip(p);
+  let s = 1.7 - 0.7 * k;
+  let dreh = -12 + (12 + POLA.dreh) * k;
+  const unschaerfe = 8 * (1 - p);
+  if (t > 9) {
+    const n = t - 9; // kleines Nachfedern beim Aufliegen
+    s = 1 - 0.025 * Math.exp(-n / 3) * Math.cos(n / 1.3);
+    dreh = POLA.dreh;
+  }
+  // kurzer Puls auf «NUR ICH.»
+  const ni = f - W8.ich;
+  const puls = ni >= 0 && ni < 12 ? 1 + 0.03 * Math.sin((ni / 12) * Math.PI) : 1;
+  const luft = Math.max(0, s - 1); // Abstand zur Matte → weicher, versetzter Schatten
   return (
-    <div style={{ position: "absolute", left: FIGUR.links, top: FIGUR.oben, width: FIGUR.breite }}>
-      <Img src={staticFile("r04/figur-koerper.png")} style={{ width: "100%", display: "block" }} />
-      <Img src={staticFile("r04/figur-kopf.png")} style={{ position: "absolute", left: 0, top: 0, width: "100%", transformOrigin: KOPF_DREHPUNKT, transform: `translateY(${w.y}px) rotate(${w.dreh}deg)` }} />
+    <div style={{ position: "absolute", left: POLA.x - POLA.w / 2, top: POLA.y - h / 2, width: POLA.w, height: h, opacity: t < 0 ? 0 : 1, transform: `scale(${s * puls}) rotate(${dreh}deg)`, filter: `blur(${unschaerfe}px)` }}>
+      <div style={{ position: "absolute", inset: 0, background: "#f4f1ea", borderRadius: 4, boxShadow: `${14 + 60 * luft}px ${22 + 90 * luft}px ${18 + 60 * luft}px rgba(10,4,34,${0.6 - 0.3 * luft}), 0 0 0 1px rgba(0,0,0,.05)` }} />
+      <div style={{ position: "absolute", left: POLA.rand, top: POLA.rand, width: fotoW, height: fotoH, overflow: "hidden", background: "#ddd" }}>
+        <Img src={staticFile("r04/ich-polaroid.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "saturate(.95) contrast(1.03) sepia(.06)" }} />
+        {/* leichter Glanz auf dem Foto */}
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(125deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 38%)" }} />
+        <div style={{ position: "absolute", inset: 0, boxShadow: "inset 0 0 18px rgba(0,0,0,.18)" }} />
+      </div>
     </div>
   );
 };
@@ -277,22 +289,8 @@ const Szene8: React.FC<{ f: number }> = ({ f }) => {
     { src: "r04/obj-polaroid-a.png", x: 250, y: 1360, w: 210, d: -9 },
     { src: "r04/obj-laden-a.png", x: 830, y: 1370, w: 240, d: 0 },
   ];
-  // Figur landet zu Beginn der Szene mit kleinem Hüpfer, danach steht sie und wackelt nur mit dem Kopf.
+  // Polaroid mit Foto fällt zu Beginn der Szene auf die Matte.
   const t = f - V.s8;
-  let fy = -900, fs = 1.25, fb = 10;
-  if (t >= 0) {
-    const p = Math.min(1, t / 8);
-    const k = kurve.whip(p);
-    fy = -900 * (1 - k);
-    fs = 1.25 - 0.25 * k;
-    fb = 10 * (1 - p);
-    if (t > 8) {
-      const h = t - 8; // kleiner Hüpfer nach der Landung
-      fy = -Math.max(0, Math.sin((h / 10) * Math.PI)) * 40 * Math.exp(-h / 12);
-      fs = 1 - 0.03 * Math.exp(-h / 3) * Math.cos(h / 1.4);
-    }
-  }
-  const hoehe = Math.min(1, Math.abs(fy) / 400);
   const textWechsel = tw(f, W8.ich, 6, 0, 1, kurve.land);
   return (
     <AbsoluteFill style={{ background: "#2a1d14" }}>
@@ -303,15 +301,7 @@ const Szene8: React.FC<{ f: number }> = ({ f }) => {
           <Img src={staticFile("r04/obj-klappe-brett.png")} style={{ position: "absolute", width: "100%" }} />
           <Img src={staticFile("r04/obj-klappe-stab.png")} style={{ position: "absolute", width: "100%", transformOrigin: `${(90 / 1024) * 100}% ${(258 / 1024) * 100}%`, transform: "rotate(11.5deg)" }} />
         </div>
-        {t >= -2 && (
-          <>
-            {/* weicher Schatten am Boden: klein und dunkel bei Landung, gross und blass in der Luft */}
-            <div style={{ position: "absolute", left: 540 - 170 * (1 + hoehe), top: FIGUR.fussY - 40, width: 340 * (1 + hoehe), height: 80, borderRadius: "50%", background: "rgba(20,8,60,.5)", filter: `blur(${12 + 30 * hoehe}px)`, opacity: t < 0 ? 0 : 1 - 0.6 * hoehe }} />
-            <div style={{ position: "absolute", inset: 0, transformOrigin: `540px ${FIGUR.fussY}px`, transform: `translateY(${fy}px) scale(${fs})`, filter: `blur(${fb}px) ${Schatten(0.9)}`, opacity: t < 0 ? 0 : 1 }}>
-              <StehendeFigur f={f} start={V.s8 + 10} nickBei={W8.ich} />
-            </div>
-          </>
-        )}
+        {t >= -2 && <PolaroidIch f={f} t={t} />}
       </Ebene>
       <TiltShift blur={8} fokus={56} />
       <Ebene css={halbeKamera(kam)} blur={kam.blur / 2}>
