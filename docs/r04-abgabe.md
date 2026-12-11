@@ -15,7 +15,7 @@ Neu rendern: `npm run r04:assets`, `npx remotion render R04ReelV7 out/r04/roh-v7
   bleiben untereinander exakt synchron (geprüft: v7-Frame 200 = v6-Frame 228, Abweichung 0). Satz 1 der Stimme und die Sounds der alten Szene 1 fallen weg.
 
 - **Satz 8 mit echtem Foto als Polaroid** (Nachtrag 11.12.): Statt der Karikatur fällt ein Polaroid mit dem Foto des Nutzers flach auf die Matte
-  (Kopf und Schultern, Shirt-Logo weggeschnitten; Datei `assets/r04/foto/ich-polaroid.jpg`, nicht im öffentlichen Repo). Puls auf «Nur ich.».
+  (Kopf und Schultern, Shirt-Logo weggeschnitten; Datei `assets/r04/foto/ich-polaroid.jpg`, nicht im öffentlichen Repo). Erscheint erst kurz vor «Nur ich.» (Aufprall 3 Frames vor dem Wort, Tock-Sound mitverschoben), Puls auf «Nur ich.».
 - *(ersetzt)* **Figur in Satz 8 ohne Lippensynchronisation** (Nachtrag 27.11., Wunsch des Nutzers): Statt des Higgsfield-Clips steht die Figur still,
   nur der Kopf wackelt leicht (±2–3°) und nickt einmal auf «Nur ich.». Kopf und Körper aus `figur-b-frei.png` zerlegt
   (`tools/r04_figur_kopf.py` → `assets/r04/figur-kopf/`), Drehpunkt am Hals. Keine Credits. Landung mit Hüpfer, Stimme und Timing unverändert.

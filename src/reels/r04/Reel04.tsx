@@ -246,6 +246,8 @@ const Szene7: React.FC<{ f: number }> = ({ f }) => {
 // ---------- Satz 8 (Signature): Dieses Video? Keine Filmcrew. Nur ich. → Mini-Figur landet in der Mitte der Matte ----------
 // v7: statt Figur ein echtes Foto als Polaroid, das flach auf die Matte fällt (Wunsch des Nutzers, wirkt seriöser).
 // Foto: assets/r04/foto/ich-polaroid.jpg (Kopf und Schultern, ohne Shirt-Logo), 1040×960.
+// Polaroid erscheint kurz vor «Nur ich.»: Aufprall (t = 9) 3 Frames vor dem Wort.
+const polaStart = () => W8.ich - 12;
 const POLA = { x: 540, y: 950, w: 600, rand: 30, unten: 120, dreh: -3 };
 const PolaroidIch: React.FC<{ f: number; t: number }> = ({ f, t }) => {
   const fotoW = POLA.w - 2 * POLA.rand;
@@ -290,7 +292,7 @@ const Szene8: React.FC<{ f: number }> = ({ f }) => {
     { src: "r04/obj-laden-a.png", x: 830, y: 1370, w: 240, d: 0 },
   ];
   // Polaroid mit Foto fällt zu Beginn der Szene auf die Matte.
-  const t = f - V.s8;
+  const t = f - polaStart();
   const textWechsel = tw(f, W8.ich, 6, 0, 1, kurve.land);
   return (
     <AbsoluteFill style={{ background: "#2a1d14" }}>
@@ -474,10 +476,10 @@ export const R04Reel: React.FC<{ untertitel?: UntertitelStil; musik?: boolean; v
       <Ton nr="schreiben-01" bei={W7.heute + 2} vol={0.3} />
       <Ton nr="neu-small-brass-bell-abo-1" bei={W7.kleine + 2} vol={0.8} />
       <Ton nr="neu-soft-wind-swoosh-lo-4" bei={V.s8} vor={2} vol={0.35} />
-      {/* Satz 8 (Signature): Figur landet mit dumpfem Tock */}
-      <Ton nr="neu-quick-air-swoosh-li-2" bei={V.s8 + 7} vor={2} vol={0.3} />
-      <Ton nr="neu-wooden-knock-on-a-ta-2" bei={V.s8 + 8} vol={0.9} />
-      <Ton nr="neu-kick-drum-vintage-4" bei={V.s8 + 8} vol={0.4} />
+      {/* Satz 8 (Signature): Polaroid landet kurz vor «Nur ich.» mit dumpfem Tock */}
+      <Ton nr="neu-quick-air-swoosh-li-2" bei={polaStart() + 7} vor={2} vol={0.3} />
+      <Ton nr="neu-wooden-knock-on-a-ta-2" bei={polaStart() + 9} vol={0.9} />
+      <Ton nr="neu-kick-drum-vintage-4" bei={polaStart() + 9} vol={0.4} />
       <Ton nr="neu-deep-cinematic-boom" bei={W8.ich} vol={0.3} />
       <Ton nr="neu-soft-wind-swoosh-lo-3" bei={V.s9} vor={2} vol={0.35} />
       {/* Satz 9: Button-Klick (mechanisch), dumpfer Impact auf «Reel» */}
