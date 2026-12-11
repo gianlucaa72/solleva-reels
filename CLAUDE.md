@@ -55,6 +55,11 @@ Status: **v0.2: Bausteine aus 7 Referenzen gebaut, wartet auf Freigabe des Nutze
 - **Musik wählt Gianluca in Instagram:** Video ohne Ton liefern; Takt aus einer Bildschirmaufnahme des Instagram-Musik-Editors messen (Spektrogramm, Akzente), Bewegungen auf den Akzenten landen lassen; Vorschau mit Song zum Prüfen.
 - Nicht Kunden-Projekte zeigen, wenn es um solleva.ch geht (nachfragen, was gezeigt werden soll).
 
+## Gelernt aus Reel 01 neu «Der graue Pin» (fertig 11.12.2026, sehr gelobt)
+- Gelobt: ruhige K06-Kamera, Storyboard mit einer Hauptfigur (grauer Pin) und Bild-Pointe (Statue kommt ins Museum, Sockel hebt sie an), ElevenLabs-Stimme René (Take B), Musik «Museum Light» unter der Stimme (`tools/r01neu_mix.sh`).
+- Sounds: keine Klick-Serien, kein Trommel-Knall; schwere Objekte mit ElevenLabs-Sound-Effekten (Prompt vom Assistenten, Nutzer generiert). Bei Feedback nur den genannten Punkt ändern.
+- Abgabe: `docs/r01neu/reel01neu-v6.mp4` (mit Musik), `reel01neu-v5.mp4` (ohne Musik). Details in `docs/r01neu/KONZEPT.md`.
+
 ## Dynamik-Vorgaben (Gianluca, 03.12.2026)
 Referenzen des Nutzers sind die Vorlage, so nah wie möglich daran bauen. Text mit Balance (mal steht er einfach da oder wird geschrieben, auffällige Einflüge nur auf Schlüsselmomenten), Hintergründe leben immer, Info-Animationen (Kreis, Zähler, Diagramm) statt Text, Physik-Momente (Ball fällt und rollt), Vorbild Reel 04 Hook + Szene 2 (Liste aus echten Gegenständen), einfallsreiche Story, nur natürliche basic Sounds. Details im Skill, Abschnitt «Dynamik-Vorgaben».
 
