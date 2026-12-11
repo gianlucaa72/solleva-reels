@@ -142,3 +142,7 @@ Weg: Stadtplan, Rausflug aus dem Pin-Punkt, Lichtkegel-Suche und Endkarten-Knopf
 - Gianluca findet v2 am besten (grosse Statue vorne, Klacks, getippte Schrift). v3-Änderungen (kleinere Statue, Museums-Gemurmel, Steinschleifen, weiche Schrift) sind zurückgenommen; die Sounddateien bleiben im Kit.
 - Hörproben Aufsetzer: Runde 1–3 (Stein, Golem-Steinschlag, Holztür, weicher Boom, Mechanik, Stempel, dezenter Aufprall, ohne) gefielen nicht, auch wegen Steinschleifen/Gemurmel im v3-Umfeld.
 - v4: «Knall» `schlag-02` (Trommel) ersetzt durch `neu-subtle-epic-impact-1` (dezenter tiefer Aufprall, vol 0,5). Hörprobe im v2-Umfeld: `docs/r01neu/hoerprobe-aufsetzer-v2.mp4` (bisher, 1 dezent, 2 Stempel, 3 Holztür, 4 ohne).
+
+## v5 (11.12.2026): Aufsetzer von ElevenLabs
+- Gianluca hat mit meinen Prompts zwei Sounds bei ElevenLabs generiert («Heavy stone settling» 1 und 4). Im Kit als `neu-stein-setzt-sich-1` (Schlag sofort, +4,8 dB) und `neu-stein-setzt-sich-4` (leiser Vorlauf, Schlag bei 0,65 s, +9,3 dB), beide Spitze −1 dBFS.
+- Reel unverändert v2/v4, Aufsetzer per Prop `aufsetzer` ("1" Standard, "4"). Abgaben: `reel01neu-v5-aufsetzer1.mp4`, `reel01neu-v5-aufsetzer4.mp4`; Hörprobe `hoerprobe-aufsetzer-elevenlabs.mp4` (v4 dezent, 1, 4).

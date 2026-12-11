@@ -754,5 +754,23 @@
   "hit": 12.86,
   "lufs": -9.2,
   "kategorie": "neu"
+ },
+ {
+  "datei": "neu/neu-stein-setzt-sich-1.mp3",
+  "original": "Heavy_stone_settling_1-1796981292252.mp3 (ElevenLabs, +4,8 dB)",
+  "dauer": 2.0,
+  "einsatz": 0.0,
+  "hit": 0.02,
+  "lufs": -24.6,
+  "kategorie": "neu"
+ },
+ {
+  "datei": "neu/neu-stein-setzt-sich-4.mp3",
+  "original": "Heavy_stone_settling_4-1796981292254.mp3 (ElevenLabs, +9,3 dB)",
+  "dauer": 2.0,
+  "einsatz": 0.6,
+  "hit": 0.65,
+  "lufs": -22.0,
+  "kategorie": "neu"
  }
 ]

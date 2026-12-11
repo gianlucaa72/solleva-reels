@@ -310,7 +310,9 @@ const useSeiten = () =>
     return { ph, kamera };
   }, []);
 
-export const R01Neu: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ stimme = true, effekte = true }) => {
+// Aufsetzer, wenn die Statue oben ankommt: ElevenLabs «Heavy stone settling» (Gianluca), Variante 1 oder 4
+const AUFSETZER = { "1": { nr: "neu-stein-setzt-sich-1", vol: 0.8 }, "4": { nr: "neu-stein-setzt-sich-4", vol: 0.6 } } as const;
+export const R01Neu: React.FC<{ stimme?: boolean; effekte?: boolean; aufsetzer?: "1" | "4" }> = ({ stimme = true, effekte = true, aufsetzer = "1" }) => {
   const f = useCurrentFrame();
   const { ph, kamera } = useSeiten();
   const fl = f - OFF;
@@ -394,7 +396,7 @@ export const R01Neu: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ stim
           <Ton nr="klick-04" bei={Z.solleva - 2} vol={0.4} />
           <Ton nr="schlag-07" bei={Z.solleva - 2} vol={0.12} />
           <Ton nr="whoosh-01" bei={HEBEN.ab + 6} vol={0.16} />
-          <Ton nr="neu-subtle-epic-impact-1" bei={HEBEN.bis - 2} vol={0.5} />
+          <Ton nr={AUFSETZER[aufsetzer].nr} bei={HEBEN.bis - 2} vol={AUFSETZER[aufsetzer].vol} />
           <Ton nr="klick-04" bei={Z.folge + 2} vol={0.22} />
           <Ton nr="klick-03" bei={Z.tippen} ab={0.17} max={0.3} vol={0.5} />
         </>
