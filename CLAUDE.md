@@ -61,6 +61,13 @@ Status: **v0.2: Bausteine aus 7 Referenzen gebaut, wartet auf Freigabe des Nutze
 - Sounds: keine Klick-Serien, kein Trommel-Knall; schwere Objekte mit ElevenLabs-Sound-Effekten (Prompt vom Assistenten, Nutzer generiert). Bei Feedback nur den genannten Punkt ändern.
 - Abgabe: `docs/r01neu/reel01neu-v6.mp4` (mit Musik), `reel01neu-v5.mp4` (ohne Musik). Details in `docs/r01neu/KONZEPT.md`.
 
+## Übergänge (Gianluca, 13.12.2026, gilt ab jetzt)
+Jede neue Szene entsteht aus einem Objekt der vorherigen (Prinzip aus Ref. 13 «Focus»/«POV», nicht deren Farben/Stil; unser Look Lila/Weiss bleibt).
+1. **Standard = Match-Cut**: Objekt verwandelt sich ins nächste (drehen, falten, zusammenziehen, aufreissen, hineinfahren).
+2. **Signatur = Lichtlinie/Riss**, höchstens 2× pro Video.
+3. **Nie zwei Szenen halbtransparent übereinander** (keine Crossfades/Doppelbelichtungen, auch nicht bei Hintergründen und Text).
+Solleva-Reels: 1–3 fest. Kunden-Reels: 3 immer, 1 und 2 als Option pro Marke. Details: Skill, Stil-DNA Punkt 2.
+
 ## Dynamik-Vorgaben (Gianluca, 03.12.2026)
 Referenzen des Nutzers sind die Vorlage, so nah wie möglich daran bauen. Text mit Balance (mal steht er einfach da oder wird geschrieben, auffällige Einflüge nur auf Schlüsselmomenten), Hintergründe leben immer, Info-Animationen (Kreis, Zähler, Diagramm) statt Text, Physik-Momente (Ball fällt und rollt), Vorbild Reel 04 Hook + Szene 2 (Liste aus echten Gegenständen), einfallsreiche Story, nur natürliche basic Sounds. Details im Skill, Abschnitt «Dynamik-Vorgaben».
 

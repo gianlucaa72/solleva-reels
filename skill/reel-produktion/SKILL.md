@@ -45,7 +45,11 @@ Erst Bausteine und Assets aus dem Baukasten nehmen; Neues nur ergänzen und mit 
 
 ## Stil-DNA (gilt für jedes Reel)
 1. **Eine durchgehende Kamera (K01)**: alle Szenen liegen in einer Welt; die Kamera ist eine einzige Scale/Translate-Animation über die ganze Timeline. Ebenen mit Tiefe: Hintergrund 0,3 · Hauptobjekt 1,0 · Text 1,1 · Vordergrund 1,6 → Parallax.
-2. **Übergänge als Zoom-Through**: die nächste Szene liegt verkleinert in einem 9:16-Fenster eines Schlüsselobjekts der aktuellen Szene (Handy-Bildschirm, Münze, Tropfen, Rauchwolke, Laptop, Pokal …). Fahrt **0,7 s, cubic-bezier(0.65,0,0.15,1)**, Bewegungsunschärfe, danach unsichtbarer Wechsel. Höchstens **ein** bewusster harter Schnitt pro Reel (Bruch-Moment).
+2. **Übergänge (Gianluca, 13.12.2026, nach Ref. 13 «Focus» und «POV»):** Jede neue Szene entsteht aus einem Objekt der vorherigen. Übernommen wird das Prinzip, nicht Farben oder Stil der Referenz.
+   - **Regel A, Standard: Match-Cut.** Ein Objekt aus Szene A wird zu Szene B: dreht sich auf die Kante und kommt als anderes Objekt zurück, faltet sich, zieht sich zusammen (Punkt → Zeile), reisst auf (Kreis wächst und öffnet die nächste Szene), schiebt sich vor die Kamera, fährt in ein anderes Objekt hinein (Zoom-Through ins 9:16-Fenster eines Schlüsselobjekts, 0,7 s, cubic-bezier(0.65,0,0.15,1)).
+   - **Regel B, Signatur: Lichtlinie oder Riss,** höchstens **2× pro Video**, nur auf den stärksten Momenten (z. B. Bruch-Moment, Wechsel dunkel → hell).
+   - **Regel C, immer: nie zwei Szenen halbtransparent übereinander.** Keine Crossfades, keine Doppelbelichtungen, auch nicht bei Hintergründen oder Text. Was verschwindet, wird verdeckt, weggeschoben, verwandelt oder fällt aus dem Bild.
+   - **Geltung:** Solleva-Reels: A, B und C fest. **Kunden-Reels: C immer; A und B als Option**, pro Marke im Stil-Steckbrief festlegen (ruhige Marken evtl. saubere Schnitte statt Match-Cuts).
 3. **Kamera fliesst (Feedback Reel 05):** eine durchgehende Bahn mit Minimum-Jerk und Glättung (K06 `src/lib/flussKamera.ts`), keine ruckartigen Zooms und keine Stösse auf Wörter. **Nichts steht still, aber nichts schiesst Text aus dem Bild**: Drift 100 → 104 %, 2–4 px seitlich; **Kamera-Stoss (3 %) auf jedes Schlüsselwort**; 1–2 kleine Schwenks pro Szene; Objekte mit Idle (Schweben, Wackeln, rieselnder Sand). Idle vor jeder Fahrt auf 0 ausblenden (sonst trifft die Kamera das Fenster nicht).
 4. **Alle 0,3–0,6 s ein Ereignis** (Wort, Objekt, Stoss), gleiche Szene max. ~2,5–3 s.
 5. **Pro Satz eine neue Welt**: anderer Hintergrund-Typ, jeder Hintergrund bewegt sich (Strahlen drehen, Tapete schwenkt, Punkte atmen, Spirale dreht). Hintergründe mit **echter Textur** (Higgsfield), nicht flach im Code.
@@ -246,6 +250,7 @@ Regeln:
 - Jeder Satz hat genau einen Moment auf einem bestimmten Wort; neues Ereignis mindestens alle 2 s.
 - Alle Texte in x 95–900 / y ≥ 300 (Safe-Zone-Übersicht), keine leere Papierfläche > 0,2 s, Kontrast ok, keine halb angeschnittenen Deko-Elemente.
 - Jeder Zoom-Through ohne Aufblitzen des Objektrands, Wechsel-Abweichung ≈ letzter Zoom-Schritt.
+- Übergänge: jeder Szenenwechsel entsteht aus einem Objekt (Match-Cut); Lichtlinie/Riss höchstens 2×; Frames rund um jeden Wechsel prüfen: **nie zwei Szenen halbtransparent übereinander** (auch Hintergrund und Text).
 - Keine Smileys, kein KI-Text in generierten Bildern, keine erfundenen Fakten.
 - Ton: −14 LUFS ±1, Peak ≤ −1 dBTP, nur natürliche Effekte, nie zwei wichtige Sounds gleichzeitig.
 - motion-design-Prüfliste abgehakt.

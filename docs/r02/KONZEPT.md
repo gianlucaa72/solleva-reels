@@ -113,3 +113,8 @@ Composition `R02Reel` (`src/reels/r02/Reel02.tsx`, 1050 Frames = 35 s, Stimme Ta
   Glas als Held: Ladezeit, Lokal, Datenschutz steigen aus dem Glas; Ladezeit dreht sich zur grossen Karte (3,2 s, Kreis 53 %, Quelle Google 2016).
 - «Fehlt sie …»: Glas gleitet raus, Schichten stürzen (Schwerkraft), «FÄLLT.» bleibt schief liegen → harter Schnitt ins Weiss: Punkt → 4 Kapseln, «ZUSAMMEN.», «ANFRAGEN.» (einziger Einflug), Handy mit «+ Neue Anfrage», Endkarte «Folge für mehr» → «Folge ich ✓».
 - Abgabe ohne Musik: `docs/r02/reel02-v1.mp4` (−14 LUFS). Musik wählt Gianluca.
+
+## Runde 1 nach v1 (13.12.2026)
+- **Übergangs-Regeln** (Match-Cut Standard, Lichtlinie/Riss max. 2×, nie zwei Szenen halbtransparent übereinander) in `CLAUDE.md` und Skill eingetragen. Solleva fest, Kunden: Regel 3 immer, 1+2 als Option.
+- **Foto «echte Bilder»** freigegeben und generiert: Higgsfield `gpt_image_2_6`, 4:5, 2 Varianten, 2,5 Credits → `assets/r02/foto/trainerin-a.png`, `trainerin-b.png` (Vergleich `docs/r02/foto-varianten.jpg`).
+- Umbau v2: Gianluca schickt ca. 8 Prompts nacheinander, die einzeln umgesetzt werden. Musik wählt Gianluca über ElevenLabs.
