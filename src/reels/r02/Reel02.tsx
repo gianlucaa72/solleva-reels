@@ -15,6 +15,7 @@ import { AbsoluteFill, Audio, Img, Sequence, spring, staticFile, useCurrentFrame
 import { Schriften } from "../../components/Basis";
 import { Filmlook } from "../../kamera/welt";
 import { Ton as Effekt } from "../../lib/kamera";
+import { fortschritt, kurve, overshoot } from "../../lib/bewegung";
 import { flussKamera, kameraCss, Wegpunkt } from "../../lib/flussKamera";
 import { SchriftenR04 } from "../r04/Look";
 import { ARCHIVO } from "../r05/Look";
@@ -369,48 +370,67 @@ const StrukturInhalt: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
+// Knopf-Szene (v2): Klick staucht auf 96 % und federt zurück → Knopf streckt sich zum Handy-Screen
+// (Lila bleibt als Header) → «Termin angefragt» ploppt aus der Stelle, an der der Knopf war.
+const KLICK = T.anrufen, MORPH = T.buchen - 2, MORPH_D = 15, TOAST = T.fertig - 6;
+const KNOPF = { x: 130, y: 150, w: 640, h: 134.4 }; // Knopf-Fläche (Box-Koordinaten)
+const HANDY = { x: 335, y: -30, w: 230, h: 471.5, rand: 8 }; // Handy (wie bisher)
+const KnopfMorph: React.FC<{ f: number; ein: number }> = ({ f, ein }) => {
+  const tipp = f - KLICK;
+  const druck = tipp < 0 ? 1 : tipp < 3 ? mix(1, 0.96, kurve.land(tipp / 3)) : 0.96 + 0.04 * feder(f, KLICK + 3, 9, 240, 0.6);
+  const t = fortschritt(f, MORPH, MORPH_D, kurve.heavy);
+  const w = mix(KNOPF.w, HANDY.w, t);
+  const h = mix(KNOPF.h, HANDY.h, t);
+  const x = 450 - w / 2;
+  const y = mix(KNOPF.y, HANDY.y, t);
+  const rad = mix(KNOPF.h / 2, HANDY.w * 0.16, t);
+  const rand = HANDY.rand * t;
+  const kopf = mix(100, 44, t); // Lila-Anteil des Screens: ganzer Knopf → Header
+  const inhalt = (d: number) => heavy(p(f, MORPH + 9 + d, 8)); // Handy-Inhalte schieben sich hinein
+  // Label «Probetraining buchen» wandert vom Knopf in den Header und wird zur Pille
+  const lx = mix(450, HANDY.x + HANDY.rand + 16 + 76, t);
+  const ly = mix(KNOPF.y + KNOPF.h / 2, HANDY.y + HANDY.rand + 150 + 15, t);
+  const lf = mix(41.6, 13, t);
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: 900, height: 480, transform: `scale(${(0.5 + 0.5 * ein) * druck})`, transformOrigin: "450px 217px", opacity: klemm(ein * 2) }}>
+      {/* Unterseite des 3D-Knopfs, verschwindet beim Strecken hinter der Fläche */}
+      <div style={{ position: "absolute", left: x, top: y + 19.2 * (1 - t), width: w, height: h, borderRadius: rad, background: "#2E1680" }} />
+      <div style={{ position: "absolute", left: x, top: y, width: w, height: h, borderRadius: rad, background: "#0B0A1E", padding: rand, boxShadow: `0 ${30 + 20 * t}px ${50 + 30 * t}px rgba(40,20,120,.35), inset 0 0 0 2px rgba(255,255,255,${0.18 * t})` }}>
+        <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: Math.max(0, rad - rand), overflow: "hidden", background: "#F6F5FC" }}>
+          <div style={{ position: "absolute", left: 0, top: 0, right: 0, height: `${kopf}%`, background: `linear-gradient(180deg, #8A62F2, ${r02.violett})`, boxShadow: `inset 0 ${3 * (1 - t)}px 0 rgba(255,255,255,.35)` }}>
+            <div style={{ position: "absolute", left: 16, top: 26, ...zeile(15, "#fff"), fontWeight: 900, transform: `translateY(${(1 - inhalt(0)) * -40}px)` }}>DEIN GYM<span style={{ color: "#D9CCFF" }}>.</span></div>
+            <div style={{ position: "absolute", left: 16, top: 70, ...zeile(24, "#fff"), fontWeight: 900, lineHeight: 1.05, transform: `translateX(${(1 - inhalt(2)) * -230}px)` }}>Krafttraining<br />in Olten.</div>
+          </div>
+          {[0, 1, 2].map((j) => <div key={j} style={{ position: "absolute", left: 16, right: 16, top: 250 + j * 50, height: 36, borderRadius: 10, background: "rgba(20,18,58,.08)", transform: `translateY(${(1 - inhalt(3 + j * 2)) * 260}px)` }} />)}
+        </div>
+      </div>
+      <div style={{ position: "absolute", left: lx, top: ly, transform: "translate(-50%, -50%)", padding: `${8 * t}px ${14 * t}px`, borderRadius: 20, background: `rgba(255,255,255,${0.22 * t})`, ...zeile(lf, "#fff"), fontWeight: 800, whiteSpace: "nowrap" }}>Probetraining buchen</div>
+      {/* Finger-Tipp: Kreis drückt, Ring läuft aus */}
+      {tipp > -10 && tipp < 20 && (
+        <>
+          <div style={{ position: "absolute", left: KNOPF.x + 440 - 45, top: KNOPF.y + 75 - 45, width: 90, height: 90, borderRadius: 45, background: "rgba(255,255,255,.55)", transform: `scale(${tipp >= 0 && tipp < 6 ? 0.8 : 1})`, opacity: klemm((tipp + 10) / 5) * (1 - p(tipp, 8, 8)) }} />
+          <div style={{ position: "absolute", left: KNOPF.x + 440 - 45, top: KNOPF.y + 75 - 45, width: 90, height: 90, borderRadius: 45, border: "4px solid rgba(255,255,255,.8)", transform: `scale(${1 + 2.2 * p(tipp, 0, 16)})`, opacity: tipp >= 0 ? 1 - p(tipp, 0, 16) : 0 }} />
+        </>
+      )}
+    </div>
+  );
+};
+
 const KnopfInhalt: React.FC<{ f: number }> = ({ f }) => {
   const drei = p(f, T.drei, 8);
   const stempel = feder(f, T.knopf, 11, 180, 0.7);
   const knopfEin = feder(f, T.drei + 6, 12, 130, 1);
-  const tipp = f - T.anrufen;
-  const druck = tipp >= -3 && tipp < 3 ? klemm((tipp + 3) / 3) : tipp >= 3 && tipp < 12 ? 1 - p(tipp, 3, 9) : 0;
-  const hin = easeIn(p(f, T.buchen, 6));
-  const zurueck = heavy(p(f, T.buchen + 6, 10));
-  const nachFlip = f >= T.buchen + 6;
-  const toast = feder(f, T.fertig - 2, 11, 160, 0.8);
+  const toast = overshoot(f, TOAST, 12, 1.06); // Land-Kurve mit leichtem Overshoot
   const woerter: [string, number][] = [["Anrufen,", T.anrufen], ["buchen,", T.buchen], ["fertig.", T.fertig]];
   return (
     <>
       <div style={{ position: "absolute", left: 56, top: 50, ...zeile(46, "rgba(255,255,255,.85)"), opacity: drei, transform: `translateY(${(1 - drei) * 16}px)` }}>Drei: ein</div>
       <div style={{ position: "absolute", left: 50, top: 110, ...wortDunkel(150, 8), opacity: klemm(stempel * 3), transform: `scale(${mix(1.25, 1, stempel)})`, transformOrigin: "0 50%", filter: `blur(${Math.max(0, (1 - stempel) * 8)}px)` }}>Knopf.</div>
-      <div style={{ position: "absolute", left: 0, top: 290, width: 900, height: 480, perspective: 1400 }}>
-        {!nachFlip && (
-          <div style={{ position: "absolute", left: 130, top: 150, transform: `rotateY(${90 * hin}deg) scale(${(0.5 + 0.5 * knopfEin) * (1 - 0.04 * druck)})`, opacity: klemm(knopfEin * 2) }}>
-            <Knopf3D w={640} text="Probetraining buchen" druck={druck} />
-            {/* Finger-Tipp: Kreis drückt, Ring läuft aus */}
-            {tipp > -10 && tipp < 20 && (
-              <>
-                <div style={{ position: "absolute", left: 440 - 45, top: 75 - 45, width: 90, height: 90, borderRadius: 45, background: "rgba(255,255,255,.55)", transform: `scale(${1 - 0.25 * druck})`, opacity: klemm((tipp + 10) / 5) * (1 - p(tipp, 8, 8)) }} />
-                <div style={{ position: "absolute", left: 440 - 45, top: 75 - 45, width: 90, height: 90, borderRadius: 45, border: "4px solid rgba(255,255,255,.8)", transform: `scale(${1 + 2.2 * p(tipp, 0, 16)})`, opacity: tipp >= 0 ? 1 - p(tipp, 0, 16) : 0 }} />
-              </>
-            )}
-          </div>
-        )}
-        {nachFlip && (
-          <div style={{ position: "absolute", left: 335, top: -30, transform: `rotateY(${-90 * (1 - zurueck)}deg)` }}>
-            <Handy w={230}>
-              <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, ${r02.tinte} 0 46%, #F6F5FC 46%)` }}>
-                <div style={{ position: "absolute", left: 16, top: 26, ...zeile(15, "#fff"), fontWeight: 900 }}>DEIN GYM<span style={{ color: "#B9A2FF" }}>.</span></div>
-                <div style={{ position: "absolute", left: 16, top: 70, ...zeile(24, "#fff"), fontWeight: 900, lineHeight: 1.05 }}>Krafttraining<br />in Olten.</div>
-                <div style={{ position: "absolute", left: 16, top: 150, padding: "8px 14px", borderRadius: 20, background: r02.violett, ...zeile(13, "#fff"), fontWeight: 800 }}>Probetraining buchen</div>
-                {[0, 1, 2].map((j) => <div key={j} style={{ position: "absolute", left: 16, right: 16, top: 250 + j * 50, height: 36, borderRadius: 10, background: "rgba(20,18,58,.08)" }} />)}
-              </div>
-            </Handy>
-          </div>
-        )}
-        {f >= T.fertig - 2 && (
-          <div style={{ position: "absolute", left: 470, top: 150, transform: `scale(${toast}) rotate(${mix(-12, 4, toast)}deg)`, transformOrigin: "0 50%" }}>
+      <div style={{ position: "absolute", left: 0, top: 290, width: 900, height: 480 }}>
+        <KnopfMorph f={f} ein={knopfEin} />
+        {f >= TOAST && (
+          // ploppt aus der Knopf-Mitte (450, 217) an seinen Platz rechts neben dem Handy
+          <div style={{ position: "absolute", left: 470, top: 150, transform: `translate(${(1 - toast) * -225}px, ${(1 - toast) * 29}px) scale(${mix(0.15, 1, toast)}) rotate(${mix(-8, 4, toast)}deg)`, transformOrigin: "205px 38px", opacity: klemm(toast * 5) }}>
             <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "18px 26px", borderRadius: 24, background: "#fff", boxShadow: "0 24px 40px rgba(10,5,40,.45)", ...zeile(32), fontWeight: 800, whiteSpace: "nowrap" }}>
               <div style={{ width: 40, height: 40, borderRadius: 20, background: r02.gruen, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26 }}>✓</div>Termin angefragt
             </div>
@@ -868,8 +888,8 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ sti
           <Effekt nr="papier-01" bei={T.fuenf + 10} vol={0.22} />
           <Effekt nr="neu-paper-page-flip-qui-4" bei={T.fall2 + 6} vol={0.4} />
           <Effekt nr="klick-01" bei={T.anrufen} vol={0.25} />
-          <Effekt nr="swish-06" bei={T.buchen + 4} vor={1} vol={0.3} />
-          <Effekt nr="pop-04" bei={T.fertig} vol={0.18} />
+          <Effekt nr="swish-06" bei={MORPH + 6} vor={1} vol={0.28} />
+          <Effekt nr="pop-04" bei={TOAST + 3} vol={0.2} />
           {/* Lichtpunkt → Spotlight, Glas fällt ins Licht */}
           <Effekt nr="neu-quick-air-swoosh-li-1" bei={PUNKT - 2} vol={0.28} />
           <Effekt nr="neu-fast-whoosh-transition" bei={PUNKT + 6} vor={2} vol={0.22} />
