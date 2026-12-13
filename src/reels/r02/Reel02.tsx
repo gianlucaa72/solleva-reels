@@ -1007,6 +1007,51 @@ const WeissTeil: React.FC<{ f: number }> = ({ f }) => {
 };
 
 // ======================================================================
+// Gesamt-Kamera (v2 Prompt 7): nie ganz still. Dauer-Drift 1–3 px, Push-in 100 → 103 % pro Szene
+// (in den Übergängen sanft zurück), bei den grossen Übergängen (2 Riss, 4 Spotlight, 5 Weiss)
+// eine kurze Fahrt mit 3D-Neigung (max. 4°). Nur glatte Kurven, kein Wackeln.
+// ======================================================================
+const UEBERGAENGE: { a: number; b: number }[] = [
+  { a: KONV, b: LANDUNG }, // 1 Fächer → Marke
+  { a: LINIE_ZU, b: REISS + REISS_D }, // 2 Riss Marke → Struktur
+  { a: T.fall2, b: T.fall2 + 26 }, // 3 Struktur → Knopf
+  { a: T.und, b: SPOT + 26 }, // 4 Lichtpunkt → Spotlight
+  { a: SCHWARZ, b: T.schnitt + 22 }, // 5 Fällt → Weiss
+  { a: WISCH, b: WISCH + WISCH_D }, // 6 Lichtlinien-Wisch
+  { a: T.folge - 2, b: T.folge + 12 }, // 7 Endkarte
+];
+const PUSH = 0.03;
+const pushIn = (f: number) => {
+  let szeneStart = 0;
+  for (const u of UEBERGAENGE) {
+    if (f < u.a) return 1 + PUSH * p(f, szeneStart, u.a - szeneStart); // gleichmässig langsam hinein
+    if (f < u.b) return 1 + PUSH * (1 - inOut(p(f, u.a, u.b - u.a))); // im Übergang weich zurück
+    szeneStart = u.b;
+  }
+  return 1 + PUSH * p(f, szeneStart, R02_DAUER - szeneStart);
+};
+const glocke = (f: number, a: number, b: number) => (1 - Math.cos(2 * Math.PI * p(f, a, b - a))) / 2; // 0 → 1 → 0, Anfang/Ende ohne Ruck
+const fahrt = (f: number) => {
+  // Riss: Linie öffnet sich vertikal → Kamera neigt sich leicht nach hinten und fährt hinein
+  const riss = glocke(f, LINIE_ZU, REISS + REISS_D + 6);
+  // Spotlight: Punkt schiesst hoch → Kamera neigt sich nach oben und folgt
+  const spot = glocke(f, T.und - 2, SPOT + 22);
+  // Weiss: Kamera kommt nach dem Schnitt geneigt an und setzt sich (Land-Kurve)
+  const weiss = f >= T.schnitt ? 1 - fortschritt(f, T.schnitt, 24, kurve.land) : 0;
+  const rx = 3.2 * riss - 3.5 * spot + 4 * weiss;
+  const ry = 1.2 * riss + 1.5 * spot - 2 * weiss;
+  const ty = -18 * riss + 34 * spot + 46 * weiss;
+  const deck = 1 + 0.06 * Math.max(Math.abs(rx), Math.abs(ry)) / 4; // Ränder bleiben bei der Neigung bedeckt
+  return { rx, ry, ty, deck };
+};
+const gesamtKamera = (f: number) => {
+  const dx = 1.5 * Math.sin(f / 47) + 0.8 * Math.sin(f / 83 + 1.3);
+  const dy = 1.3 * Math.sin(f / 61 + 0.7) + 0.8 * Math.sin(f / 101 + 2.1);
+  const k = fahrt(f);
+  return `perspective(2000px) translate(${dx.toFixed(2)}px, ${(dy + k.ty).toFixed(2)}px) rotateX(${k.rx.toFixed(3)}deg) rotateY(${k.ry.toFixed(3)}deg) scale(${(1.006 * pushIn(f) * k.deck).toFixed(4)})`;
+};
+
+// ======================================================================
 // Reel
 // ======================================================================
 export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ stimme = true, effekte = true }) => {
@@ -1042,6 +1087,7 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ sti
     <AbsoluteFill style={{ background: r02.studio }}>
       <Schriften />
       <SchriftenR04 />
+      <AbsoluteFill style={{ transform: gesamtKamera(f), transformOrigin: "540px 960px" }}>
       {f < T.schnitt && (
         <AbsoluteFill style={{ transform: ruck(f) }}>
           <Welten f={f} kam={kam} />
@@ -1063,6 +1109,7 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ sti
       )}
       {f >= SCHWARZ && f < T.schnitt && <AbsoluteFill style={{ background: "#07060F" }} />}
       <WeissTeil f={f} />
+      </AbsoluteFill>
       <Filmlook vignette={f < T.schnitt ? 0.18 : 0.08} />
       {stimme && <Audio src={staticFile("assets/r02/stimme/take-b-pause3.mp3")} />}
       {effekte && (
