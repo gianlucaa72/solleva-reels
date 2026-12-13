@@ -22,7 +22,7 @@ import { ARCHIVO } from "../r05/Look";
 import { Chip, GlasGlanz, Handy, KartenArt, Knopf3D, KreisDiagramm, LogoKachel, mono, r02, Stoppuhr, Welt, wortDunkel, wortHell, zeile } from "./Look";
 
 const FPS = 30;
-export const R02_DAUER = 1050;
+export const R02_DAUER = 1105; // v2: +1,8 s Pausen am Schluss
 
 // ---------- Takt (Wortzeiten Take B mit Pause, Frame = s · 30) ----------
 const T = {
@@ -31,7 +31,7 @@ const T = {
   fall2: 420, drei: 425, knopf: 454, anrufen: 478, buchen: 498, fertig: 518,
   und: 540, liegt: 574, darunter: 581, schnell: 602, lokal: 629, daten: 672,
   laedt: 701, drei3: 727, mehr: 761, haelfte: 778, weg: 790,
-  fehlt: 809, faellt: 842, schnitt: 884, erst: 889, alle: 901, vier2: 908, zusammen: 915, bringen: 929, anfragen: 939, folge: 967, klick: 996,
+  fehlt: 809, faellt: 842, schnitt: 884, erst: 889, alle: 901, vier2: 908, zusammen: 939, bringen: 953, anfragen: 963, folge: 1021, klick: 1050, // ab «zusammen» +0,8 s, ab «Folge» +1,8 s (take-b-pause2)
 };
 
 const klemm = (x: number) => Math.min(1, Math.max(0, x));
@@ -631,7 +631,7 @@ const WEGE: Wegpunkt[] = [
   { f: 790, s: 1.12, cx: 540, cy: 940 },
   { f: 822, s: 0.98, cx: 540, cy: 900 },
   { f: 884, s: 1.04, cx: 540, cy: 960 },
-  { f: 1050, s: 1.06, cx: 540, cy: 960 },
+  { f: 1105, s: 1.06, cx: 540, cy: 960 },
 ];
 const KAMERA = flussKamera(WEGE, R02_DAUER, { glaettung: 9, drift: 0.008 });
 
@@ -794,7 +794,7 @@ const Faellt: React.FC<{ f: number }> = ({ f }) => {
 const AUFPRALL = T.faellt - 2 + Math.round(Math.sqrt((2 * (1250 + 260)) / 5200) * FPS); // «Fällt.» schlägt auf
 const SCHWARZ = T.schnitt - 3;
 const PLUS = T.schnitt + 4; // Punkt wird zum Plus-Knopf
-const KLICKS = [T.schnitt + 13, T.schnitt + 19, T.vier2 + 2, T.zusammen + 2];
+const KLICKS = [T.schnitt + 13, T.schnitt + 25, T.schnitt + 37, T.schnitt + 49]; // je 0,4 s, letzte Pille kurz vor «zusammen»
 const PILLEN = ["Marke", "Struktur", "Knopf", "Fundament"];
 const KNOPF_Y = 1250, PILLE_0 = KNOPF_Y - 60 - 36 - 55, PILLE_ABSTAND = 140;
 const ruck = (f: number) => {
@@ -892,7 +892,7 @@ const WeissTeil: React.FC<{ f: number }> = ({ f }) => {
             </Handy>
           </div>
         )}
-        {[{ x: 90, y: 760, d: -6, t: T.anfragen + 8 }, { x: 640, y: 960, d: 5, t: T.anfragen + 15 }, { x: 120, y: 1190, d: -3, t: T.anfragen + 22 }].map((c, j) => {
+        {[{ x: 90, y: 760, d: -6, t: T.anfragen + 10 }, { x: 640, y: 960, d: 5, t: T.anfragen + 24 }, { x: 120, y: 1190, d: -3, t: T.anfragen + 38 }].map((c, j) => {
           const e = feder(f, c.t, 11, 170, 0.7);
           return f >= c.t ? <div key={j} style={{ position: "absolute", left: 0, top: 0, transform: `translate(0, ${(1 - e) * -40}px) scale(${e})`, transformOrigin: `${c.x + 150}px ${c.y + 30}px`, opacity: klemm(e * 2) }}><Chip text="+ Neue Anfrage" x={c.x} y={c.y} dreh={c.d} /></div> : null;
         })}
@@ -976,7 +976,7 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ sti
       {f >= SCHWARZ && f < T.schnitt && <AbsoluteFill style={{ background: "#07060F" }} />}
       <WeissTeil f={f} />
       <Filmlook vignette={f < T.schnitt ? 0.18 : 0.08} />
-      {stimme && <Audio src={staticFile("assets/r02/stimme/take-b-pause.mp3")} />}
+      {stimme && <Audio src={staticFile("assets/r02/stimme/take-b-pause2.mp3")} />}
       {effekte && (
         <Sequence layout="none">
           {/* Rad */}
