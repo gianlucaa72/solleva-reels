@@ -50,6 +50,8 @@ type Pose = { cx: number; cy: number; w: number; h: number; rot: number; rx: num
 const KONV = T.schliessen - 2, KONV_D = 21, FLUG = KONV + KONV_D, FLUG_D = 18, LANDUNG = FLUG + FLUG_D, MARKE_AN = FLUG + FLUG_D / 2;
 // v2 Fix 2: Knopf-Stapel zieht sich zum Lichtpunkt zusammen (0,4 s), Punkt schiesst hoch, wird zum Spotlight, Glas fällt hinein
 const PUNKT = T.und + 12, SPOT = PUNKT + 6, GLAS_FALL = T.darunter - 15, ZURUECK = 794;
+// v2 Prompt 3: MARKE → Lichtlinie (0,3 s) → Pause → Linie reisst auf, Struktur im Spalt (0,5 s, Whip)
+const LINIE_ZU = T.fall1 - 6, LINIE = LINIE_ZU + 9, REISS = LINIE + 5, REISS_D = 15, LINIE_Y = 1000;
 const VERSTECKT: Pose = { cx: 540, cy: -9999, w: 10, h: 10, rot: 0, rx: 0, op: 1, z: -999 };
 // Feste Lage im Fächer (wie ein echtes Deck): nichts springt beim Drehen durch eine andere Karte.
 // Karte 0 (VIER/Marke) zuoberst, Glas direkt darunter (liegt über Struktur), sonst nach Abstand zu Karte 0
@@ -76,9 +78,9 @@ const radPose = (platz: number, k: number, extraSpin = 0): Pose => {
 };
 
 // Stapel: Fortschritt (welche Karte vorne liegt) und Rücklauf
-const vorrueck = (f: number) => heavy(p(f, T.fall1 + 4, 26)) + heavy(p(f, T.fall2 + 4, 26));
+const vorrueck = (f: number) => (f >= LINIE ? 1 : 0) + heavy(p(f, T.fall2 + 4, 26)); // 1. Schritt verdeckt (Lichtlinie)
 const fallT = (i: number, f: number) => {
-  const start = i === 0 ? T.fall1 : i === 1 ? T.fall2 : 99999;
+  const start = i === 1 ? T.fall2 : 99999;
   return easeIn(p(f, start, 14));
 };
 const stapelPose = (q: number): Pose => {
@@ -131,6 +133,7 @@ const einlaufPose = (platz: number, i: number | null, f: number): Pose => {
 
 const schichtKartePose = (i: number, f: number): Pose => {
   if (f >= T.und) return spaetPose(i, f);
+  if (i === 0 && f >= LINIE) return VERSTECKT; // Marke ist zur Lichtlinie geworden
   let ps = einlaufPose(PLATZ.indexOf(i), i, f);
   const fa = fallT(i, f);
   if (fa > 0) ps = { ...ps, cy: ps.cy + 1400 * fa, rot: ps.rot + (i ? -9 : 9) * fa, z: ps.z + 5 };
@@ -635,8 +638,71 @@ const KAMERA = flussKamera(WEGE, R02_DAUER, { glaettung: 9, drift: 0.008 });
 // ======================================================================
 // Welten (Bildschirm-Ebene): Lavendel → Raster → Bänder → Violett satt → Weiss
 // ======================================================================
-const Welten: React.FC<{ f: number }> = ({ f }) => {
-  const raster = p(f, T.fall1, 14) * (1 - p(f, T.fall2, 14));
+// ---------- Lichtlinie / Riss (Signatur, 1× im Reel) ----------
+const rissE = (f: number) => fortschritt(f, REISS, REISS_D, kurve.whip);
+// halbe Spalthöhe an Stelle x: reisst in der Mitte zuerst auf, die Enden folgen
+const spalt = (f: number, x: number) => {
+  const e = rissE(f);
+  const u = Math.min(1, Math.abs(x - 540) / 470);
+  return 1150 * e * (1 - (1 - e) * 0.85 * u * u);
+};
+const XS = [60, 140, 220, 300, 380, 460, 540, 620, 700, 780, 860, 940, 1020];
+// Spalt als Polygon; abb bildet Welt-Koordinaten ab (für die Bildschirm-Ebene mit der Kamera)
+const spaltPolygon = (f: number, abb: (x: number, y: number) => [number, number] = (x, y) => [x, y]) => {
+  const pt = (x: number, y: number) => abb(x, y).map((v) => `${v.toFixed(1)}px`).join(" ");
+  const oben = [pt(-3000, LINIE_Y - spalt(f, 1020)), ...XS.map((x) => pt(x, LINIE_Y - spalt(f, x))), pt(4000, LINIE_Y - spalt(f, 1020))];
+  const unten = [pt(4000, LINIE_Y + spalt(f, 1020)), ...[...XS].reverse().map((x) => pt(x, LINIE_Y + spalt(f, x))), pt(-3000, LINIE_Y + spalt(f, 1020))];
+  return `polygon(${[...oben, ...unten].join(", ")})`;
+};
+const LICHT_KERN = "#FBF9FF";
+const LICHT_GLUT = "drop-shadow(0 0 6px rgba(246,242,255,1)) drop-shadow(0 0 16px rgba(176,148,255,.95)) drop-shadow(0 0 44px rgba(124,77,255,.5))";
+const Lichtlinie: React.FC<{ f: number }> = ({ f }) => {
+  if (f < LINIE - 3 || f > REISS + REISS_D + 2) return null;
+  if (f < REISS) {
+    // dünne helle Linie, breitet sich in der Pause leicht aus
+    const w = mix(900, 980, inOut(p(f, LINIE, REISS - LINIE)));
+    return (
+      <div style={{ position: "absolute", left: 540 - w / 2, top: LINIE_Y - 4, width: w, height: 8, borderRadius: 4, opacity: p(f, LINIE - 3, 3), filter: LICHT_GLUT,
+        background: `linear-gradient(90deg, rgba(251,249,255,0), ${LICHT_KERN} 10%, #fff 50%, ${LICHT_KERN} 90%, rgba(251,249,255,0))` }} />
+    );
+  }
+  // zwei Lichtränder öffnen sich nach oben und unten (Streifen werden mit dem Tempo länger = Bewegungsunschärfe)
+  const tempo = Math.min(1, (rissE(f + 1) - rissE(f - 1)) * 4);
+  const dicke = 7 + 26 * tempo;
+  const rand = (vz: number) => `M ${[20, ...XS, 1060].map((x) => `${x} ${LINIE_Y + vz * spalt(f, Math.min(1020, Math.max(60, x)))}`).join(" L ")}`;
+  return (
+    <svg width={1080} height={3000} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", filter: LICHT_GLUT }}>
+      <defs>
+        <linearGradient id="r02-riss" gradientUnits="userSpaceOnUse" x1="20" x2="1060" y1="0" y2="0">
+          <stop offset="0" stopColor={LICHT_KERN} stopOpacity="0" /><stop offset=".12" stopColor={LICHT_KERN} /><stop offset=".88" stopColor={LICHT_KERN} /><stop offset="1" stopColor={LICHT_KERN} stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      {[-1, 1].map((vz) => <path key={vz} d={rand(vz)} stroke="url(#r02-riss)" strokeWidth={dicke} strokeLinecap="round" strokeLinejoin="round" fill="none" />)}
+    </svg>
+  );
+};
+// Stapel-Ebene: zieht sich zur Linie zusammen, ist in der Pause weg, erscheint dann im Spalt
+const stapelStil = (f: number): React.CSSProperties | null => {
+  if (f >= LINIE_ZU && f < LINIE) {
+    const t = fortschritt(f, LINIE_ZU, LINIE - LINIE_ZU, kurve.heavy);
+    return { transform: `scaleY(${mix(1, 0.006, t)})`, transformOrigin: `540px ${LINIE_Y}px`, filter: `brightness(${1 + 3.5 * t}) saturate(${1 - 0.8 * t})` };
+  }
+  if (f >= LINIE && f < REISS) return null;
+  if (f >= REISS && f < REISS + REISS_D) {
+    const tempo = rissE(f + 1) - rissE(f - 1);
+    return { clipPath: spaltPolygon(f), filter: `blur(${Math.min(3, tempo * 9).toFixed(2)}px)` };
+  }
+  return {};
+};
+
+const Welten: React.FC<{ f: number; kam: { s: number; cx: number; cy: number; rot?: number } }> = ({ f, kam }) => {
+  const raster = 1 - p(f, T.fall2, 14);
+  const th = ((kam.rot ?? 0) * Math.PI) / 180;
+  const aufBild = (x: number, y: number): [number, number] => {
+    const dx = (x - kam.cx) * kam.s, dy = (y - kam.cy) * kam.s;
+    return [540 + dx * Math.cos(th) - dy * Math.sin(th), 960 + dx * Math.sin(th) + dy * Math.cos(th)];
+  };
+  const rasterClip = f < REISS ? null : f < REISS + REISS_D ? spaltPolygon(f, aufBild) : undefined;
   const baender = p(f, T.fall2, 14);
   const spot = heavy(p(f, SPOT, 26));
   const voll = f >= SPOT + 26;
@@ -647,7 +713,7 @@ const Welten: React.FC<{ f: number }> = ({ f }) => {
   return (
     <>
       {!voll && <Welt ton="lavendel" licht={0.15 + 0.7 * (0.5 + 0.5 * Math.sin(f / 70))} />}
-      {!voll && <AbsoluteFill style={{ opacity: raster }}><Welt ton="raster" licht={0.5 + 0.4 * Math.sin(f / 60)} phase={f / 30} /></AbsoluteFill>}
+      {!voll && rasterClip !== null && <AbsoluteFill style={{ opacity: raster, clipPath: rasterClip }}><Welt ton="raster" licht={0.5 + 0.4 * Math.sin(f / 60)} phase={f / 30} /></AbsoluteFill>}
       {!voll && <AbsoluteFill style={{ opacity: baender }}><Welt ton="baender" licht={0.4} phase={Math.sin((f - T.fall2) / 28) * 1.4} /></AbsoluteFill>}
       {f >= SPOT && (
         <AbsoluteFill style={{ clipPath: voll ? undefined : kegel(1) }}>
@@ -852,13 +918,16 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ sti
       <SchriftenR04 />
       {f < T.schnitt && (
         <>
-          <Welten f={f} />
+          <Welten f={f} kam={kam} />
           <AbsoluteFill style={{ transform: kameraCss(kam), transformOrigin: "0 0" }}>
+            {stapelStil(f) !== null && <AbsoluteFill style={stapelStil(f)!}>
             {/* Bodenschatten des Stapels */}
             <div style={{ position: "absolute", left: 150, top: 1470, width: 780, height: 90, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(40,42,60,.35), transparent)", filter: "blur(10px)", opacity: p(f, LANDUNG - 8, 12) * (1 - inOut(p(f, T.und, 12))) }} />
             <AbsoluteFill style={{ perspective: 2600 }}>
               {karten.map((k) => <React.Fragment key={k.key}>{k.el}</React.Fragment>)}
             </AbsoluteFill>
+            </AbsoluteFill>}
+            <Lichtlinie f={f} />
             <Lichtpunkt f={f} />
             <GlasHeld f={f} />
           </AbsoluteFill>
@@ -884,7 +953,9 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ sti
           <Effekt nr="papier-04" bei={T.schriften + 6} vol={0.3} />
           <Effekt nr="papier-02" bei={T.echte + 12} vol={0.3} />
           {/* Struktur, Knopf */}
-          <Effekt nr="neu-paper-page-flip-qui-3" bei={T.fall1 + 6} vol={0.4} />
+          <Effekt nr="neu-quick-air-swoosh-li-2" bei={LINIE - 2} vol={0.25} />
+          <Effekt nr="neu-paper-tearing-quickl-3" bei={REISS} vol={0.14} />
+          <Effekt nr="neu-double-swoosh-two-f-3" bei={REISS + 3} vol={0.26} />
           <Effekt nr="papier-01" bei={T.fuenf + 10} vol={0.22} />
           <Effekt nr="neu-paper-page-flip-qui-4" bei={T.fall2 + 6} vol={0.4} />
           <Effekt nr="klick-01" bei={T.anrufen} vol={0.25} />
