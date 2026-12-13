@@ -50,6 +50,9 @@ const KONV = T.schliessen - 2, KONV_D = 21, FLUG = KONV + KONV_D, FLUG_D = 18, L
 // v2 Fix 2: Knopf-Stapel zieht sich zum Lichtpunkt zusammen (0,4 s), Punkt schiesst hoch, wird zum Spotlight, Glas fällt hinein
 const PUNKT = T.und + 12, SPOT = PUNKT + 6, GLAS_FALL = T.darunter - 15, ZURUECK = 794;
 const VERSTECKT: Pose = { cx: 540, cy: -9999, w: 10, h: 10, rot: 0, rx: 0, op: 1, z: -999 };
+// Feste Lage im Fächer (wie ein echtes Deck): nichts springt beim Drehen durch eine andere Karte.
+// Karte 0 (VIER/Marke) zuoberst, Glas direkt darunter (liegt über Struktur), sonst nach Abstand zu Karte 0
+const RAD_Z: Record<string, number> = { s0: 0, s3: -0.5, s1: -1, e2: -1.2, s2: -2, e3: -3, e1: -3.2, e0: -4, e4: -4.2, e5: -5, e6: -6 };
 const ARTEN: KartenArt[] = ["violett", "papier", "tinte", "glas"];
 const RAD = { px: -640, py: 980, r: 1200, w: 820, h: 520, schritt: 13, n: 11 };
 // Platz im Rad (oben → unten). Schicht-Karten: 0 VIER/Marke, 1 Struktur, 2 Knopf, 3 Glas. Extras: e0…e6
@@ -107,7 +110,9 @@ const lerpPose = (a: Pose, b: Pose, t: number): Pose => ({
 });
 
 // Karte 0 (VIER) ist der Anker: alle anderen ziehen sich auf sie zusammen
-const anker = (f: number): Pose => radPose(PLATZ.indexOf(0), radK(Math.min(f, FLUG)));
+// Karte 0 zieht dabei in die Bildmitte (nicht oben links aus dem Bild)
+const KONV_ZIEL: Pose = { cx: 540, cy: 880, w: 800, h: 508, rot: -8, rx: 0, op: 1, z: 0 };
+const anker = (f: number): Pose => lerpPose(radPose(PLATZ.indexOf(0), radK(Math.min(f, FLUG))), KONV_ZIEL, heavy(p(f, KONV, KONV_D)));
 const flugPose = (f: number): Pose => {
   const t = inOut(p(f, FLUG, FLUG_D));
   const ps = lerpPose(anker(FLUG), stapelPose(0), t);
@@ -427,7 +432,7 @@ const NieInhalt: React.FC<{ f: number }> = ({ f }) => {
   const woerter: [string, number][] = [["Die", T.wichtigste], ["wichtigste", T.wichtigste + 3], ["siehst", T.siehst], ["du", T.siehst + 9]];
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 820, height: 520 }}>
-      <div style={{ position: "absolute", left: 44, top: 40, ...zeile(36), display: "flex", gap: 11 }}>
+      <div style={{ position: "absolute", right: 44, top: 40, ...zeile(36), display: "flex", gap: 11 }}>{/* rechts: links oben liegt die «4»-Karte darüber */}
         {woerter.map(([w, z]) => {
           const e = heavy(p(f, z, 9));
           return <span key={w} style={{ display: "inline-block", opacity: e, transform: `translateY(${(1 - e) * 16}px)`, filter: `blur(${(1 - e) * 6}px)` }}>{w}</span>;
@@ -816,9 +821,8 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ sti
   // im Stapel vorne zuletzt; flach liegend nach Höhe
   const schichtZ = (k: string) => (k.startsWith("s") ? -Number(k.slice(1)) : -200);
   const rang = (k: { key: string; ps: Pose }) => {
-    if (f < KONV || f >= T.liegt - 14) return k.ps.z;
-    if (k.key === "s0") return 1e6;
-    return f < FLUG ? k.ps.z : schichtZ(k.key);
+    if (f >= T.liegt - 14) return k.ps.z;
+    return f < FLUG ? RAD_Z[k.key] : schichtZ(k.key);
   };
   karten.sort((a, b) => rang(a) - rang(b));
 
