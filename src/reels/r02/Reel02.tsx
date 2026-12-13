@@ -31,7 +31,7 @@ const T = {
   fall2: 420, drei: 425, knopf: 454, anrufen: 478, buchen: 498, fertig: 518,
   und: 540, liegt: 574, darunter: 581, schnell: 602, lokal: 629, daten: 672,
   laedt: 701, drei3: 727, mehr: 761, haelfte: 778, weg: 790,
-  fehlt: 809, faellt: 842, schnitt: 884, erst: 889, alle: 901, vier2: 908, zusammen: 939, bringen: 953, anfragen: 963, folge: 1021, klick: 1050, // ab «zusammen» +0,8 s, ab «Folge» +1,8 s (take-b-pause2)
+  fehlt: 809, faellt: 842, schnitt: 890, erst: 913, alle: 925, vier2: 932, zusammen: 939, bringen: 953, anfragen: 963, folge: 1021, klick: 1050, // ab «Erst» +0,8 s, ab «Folge» +1,8 s (take-b-pause3)
 };
 
 const klemm = (x: number) => Math.min(1, Math.max(0, x));
@@ -794,7 +794,7 @@ const Faellt: React.FC<{ f: number }> = ({ f }) => {
 const AUFPRALL = T.faellt - 2 + Math.round(Math.sqrt((2 * (1250 + 260)) / 5200) * FPS); // «Fällt.» schlägt auf
 const SCHWARZ = T.schnitt - 3;
 const PLUS = T.schnitt + 4; // Punkt wird zum Plus-Knopf
-const KLICKS = [T.schnitt + 13, T.schnitt + 25, T.schnitt + 37, T.schnitt + 49]; // je 0,4 s, letzte Pille kurz vor «zusammen»
+const KLICKS = [T.schnitt + 13, T.schnitt + 24, T.schnitt + 35, T.schnitt + 46]; // je 0,37 s, startet in der Stille vor «Erst», letzte Pille kurz vor «zusammen»
 const PILLEN = ["Marke", "Struktur", "Knopf", "Fundament"];
 const KNOPF_Y = 1250, PILLE_0 = KNOPF_Y - 60 - 36 - 55, PILLE_ABSTAND = 140;
 const ruck = (f: number) => {
@@ -976,7 +976,7 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ sti
       {f >= SCHWARZ && f < T.schnitt && <AbsoluteFill style={{ background: "#07060F" }} />}
       <WeissTeil f={f} />
       <Filmlook vignette={f < T.schnitt ? 0.18 : 0.08} />
-      {stimme && <Audio src={staticFile("assets/r02/stimme/take-b-pause2.mp3")} />}
+      {stimme && <Audio src={staticFile("assets/r02/stimme/take-b-pause3.mp3")} />}
       {effekte && (
         <Sequence layout="none">
           {/* Rad */}
