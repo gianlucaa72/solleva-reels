@@ -11,7 +11,7 @@
 //  29,5 s  harter Schnitt ins Weiss (Ref. C): Punkt → 4 Kapseln, «ZUSAMMEN»; «ANFRAGEN.» → Handy mit Anfragen
 //  32,2 s  Endkarte «Folge für mehr» → «Folge ich ✓»
 import React from "react";
-import { AbsoluteFill, Audio, Img, Sequence, spring, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Easing, Img, Sequence, spring, staticFile, useCurrentFrame } from "remotion";
 import { Schriften } from "../../components/Basis";
 import { Filmlook } from "../../kamera/welt";
 import { Ton as Effekt } from "../../lib/kamera";
@@ -820,7 +820,7 @@ const KapselR02: React.FC<{ text: string; cy: number; s: number; zieh: number; f
     </div>
   );
 };
-const PlusPillen: React.FC<{ f: number }> = ({ f }) => {
+const PlusPillen: React.FC<{ f: number; ohne?: (j: number) => boolean }> = ({ f, ohne = () => false }) => {
   const wird = fortschritt(f, PLUS, 8, kurve.heavy);
   const puls = 1 + 0.6 * Math.sin(Math.PI * p(f, T.schnitt + 1, 6)) * (1 - wird);
   const by = mix(960, KNOPF_Y, wird);
@@ -834,7 +834,7 @@ const PlusPillen: React.FC<{ f: number }> = ({ f }) => {
   return (
     <>
       {KLICKS.map((c, j) => {
-        if (f < c) return null;
+        if (f < c || ohne(j)) return null;
         const raus = fortschritt(f, c, 9, kurve.land);
         const hoch = KLICKS.slice(j + 1).reduce((sum, m) => sum + fortschritt(f, m, 8, kurve.heavy), 0);
         return <KapselR02 key={j} text={PILLEN[j]} cy={mix(by, PILLE_0, raus) - PILLE_ABSTAND * hoch} s={mix(0.4, 1, raus)} zieh={fortschritt(f, c + 3, 10, kurve.land)} f={f} t={c + 3} />;
@@ -851,13 +851,90 @@ const PlusPillen: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
+// v2 Prompt 6: ZUSAMMEN → ANFRAGEN: 3 weiche Lichtlinien wischen diagonal (0,5 s), nehmen «ZUSAMMEN.» und die
+// Checkliste mit, dahinter steht «ANFRAGEN.» mit dem Handy; die Pillen fliegen als Punkte ins Display.
+const WISCH = T.anfragen - 6, WISCH_D = 15;
+const NRM = { x: Math.sin((35 * Math.PI) / 180), y: Math.cos((35 * Math.PI) / 180) }; // Wischrichtung (nach rechts unten)
+const LANG = { x: NRM.y, y: -NRM.x }; // Richtung der Linien (diagonal «/»)
+const WISCH_KURVE = Easing.bezier(0.42, 0.08, 0.58, 0.92); // gleichmässig, damit die Linien die ganze 0,5 s sichtbar sind
+const wischE = (f: number) => fortschritt(f, WISCH, WISCH_D, WISCH_KURVE);
+const wischD = (f: number) => mix(-120, 2560, wischE(f)); // Lage der vordersten Linie (Abstand entlang NRM)
+const MITNAHME = 140; // alte Szene wird ein Stück mitgezogen
+const halbebene = (D: number, vor: boolean) => {
+  const q = (a: number, b: number) => `${(NRM.x * D + LANG.x * a + NRM.x * b).toFixed(1)}px ${(NRM.y * D + LANG.y * a + NRM.y * b).toFixed(1)}px`;
+  const v = vor ? 6000 : -6000;
+  return `polygon(${q(-6000, 0)}, ${q(6000, 0)}, ${q(6000, v)}, ${q(-6000, v)})`;
+};
+// wann die Linie eine Pille erreicht (Pillen stehen dann still: Mitte x 540, Abstand PILLE_ABSTAND)
+const PILLE_Y = (j: number) => PILLE_0 - PILLE_ABSTAND * (KLICKS.length - 1 - j);
+const PILLE_WEG = KLICKS.map((_, j) => {
+  for (let f = WISCH; f < WISCH + WISCH_D + 20; f++) {
+    const d = NRM.x * 540 + NRM.y * PILLE_Y(j) + MITNAHME * wischE(f);
+    if (wischD(f) >= d - 420) return f; // werden zu Punkten, kurz bevor die Linie sie erreicht
+  }
+  return WISCH + WISCH_D;
+});
+const PUNKT_ZIEL = { x: 499, y: 916 }; // «Probetraining buchen» im Handy
+const PUNKT_FLUG = 10;
+const Lichtwisch: React.FC<{ f: number }> = ({ f }) => {
+  if (f < WISCH || f > WISCH + WISCH_D) return null;
+  const D = wischD(f);
+  const linien = [
+    { off: 0, dicke: 90, farbe: "rgba(243,239,255,.95)" },
+    { off: -170, dicke: 140, farbe: "rgba(138,98,242,.8)" },
+    { off: -330, dicke: 60, farbe: "rgba(196,176,255,.9)" },
+  ];
+  const winkel = (Math.atan2(LANG.y, LANG.x) * 180) / Math.PI;
+  return (
+    <>
+      {linien.map((l, i) => {
+        const cx = NRM.x * (D + l.off), cy = NRM.y * (D + l.off);
+        return <div key={i} style={{ position: "absolute", left: cx - 2200, top: cy - l.dicke / 2, width: 4400, height: l.dicke, transform: `rotate(${winkel}deg)`, filter: "blur(7px)",
+          background: `linear-gradient(180deg, rgba(255,255,255,0), ${l.farbe} 35%, ${l.farbe} 65%, rgba(255,255,255,0))` }} />;
+      })}
+    </>
+  );
+};
+// Pille → Punkt → fliegt im Bogen ins Display und versinkt dort
+const PillenPunkte: React.FC<{ f: number }> = ({ f }) => (
+  <>
+    {PILLE_WEG.map((s0, j) => {
+      if (f < s0 || f >= s0 + 4 + PUNKT_FLUG + 3) return null;
+      const start = { x: 540 + NRM.x * MITNAHME * wischE(s0), y: PILLE_Y(j) + NRM.y * MITNAHME * wischE(s0) };
+      const klein = fortschritt(f, s0, 4, kurve.heavy);
+      const flug = fortschritt(f, s0 + 4, PUNKT_FLUG, kurve.heavy);
+      const ziel = { x: PUNKT_ZIEL.x + (j - 1.5) * 14, y: PUNKT_ZIEL.y };
+      const k = { x: (start.x + ziel.x) / 2 + 260 - j * 40, y: Math.min(start.y, ziel.y) - 120 };
+      const bz = (a: number, b: number, c: number) => (1 - flug) * (1 - flug) * a + 2 * (1 - flug) * flug * b + flug * flug * c;
+      const x = bz(start.x, k.x, ziel.x), y = bz(start.y, k.y, ziel.y);
+      const w = mix(640, 30, klein), h = mix(110, 30, klein);
+      const sinkt = 1 - p(f, s0 + 4 + PUNKT_FLUG, 3);
+      const weiss = 1 - klein;
+      return (
+        <div key={j} style={{ position: "absolute", left: x - w / 2, top: y - h / 2, width: w, height: h, borderRadius: h / 2, transform: `scale(${sinkt})`, overflow: "hidden",
+          background: `rgb(${mix(255, 108, klein)},${mix(255, 62, klein)},${mix(255, 228, klein)})`, border: `3px solid ${r02.violett}`,
+          boxShadow: `0 0 ${24 * klein}px ${6 * klein}px rgba(169,139,255,.7), 0 24px 40px rgba(40,30,90,${0.16 * weiss})`,
+          display: "flex", alignItems: "center", justifyContent: "center", gap: 20 }}>
+          {/* Inhalt bleibt drin und wird beim Zusammenziehen abgeschnitten */}
+          {klein < 0.9 && (
+            <>
+              <div style={{ flexShrink: 0, width: 54, height: 54, borderRadius: 27, background: r02.violett, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 32, fontWeight: 900 }}>✓</div>
+              <div style={{ flexShrink: 0, fontFamily: ARCHIVO, fontWeight: 800, fontSize: 52, color: r02.tinte, whiteSpace: "nowrap" }}>{PILLEN[j]}</div>
+            </>
+          )}
+        </div>
+      );
+    })}
+  </>
+);
+
 const WeissTeil: React.FC<{ f: number }> = ({ f }) => {
   if (f < T.schnitt) return null;
-  const zuHandy = inOut(p(f, T.anfragen - 4, 16));
-  const handy = feder(f, T.anfragen + 2, 13, 110, 1);
   const ende = inOut(p(f, T.folge - 2, 14));
-  const flug = p(f, T.anfragen - 2, 14);
-  const flugE = heavy(flug);
+  const D = wischD(f);
+  const mit = MITNAHME * wischE(f);
+  const ankunft = PILLE_WEG.map((s0) => s0 + 4 + PUNKT_FLUG);
+  const tippen = ankunft.reduce((m, a) => m + Math.max(0, 1 - Math.abs(f - a - 1) / 3), 0); // Handy-Knopf reagiert auf jeden Punkt
   const endBtn = feder(f, T.folge + 6, 12, 160, 0.8);
   const k = f - T.klick;
   const druck = k >= 0 && k < 4 ? k / 4 : k >= 4 && k < 12 ? 1 - (k - 4) / 8 : 0;
@@ -868,34 +945,45 @@ const WeissTeil: React.FC<{ f: number }> = ({ f }) => {
       {/* langsamer Lichtschleier, damit das Weiss lebt */}
       <AbsoluteFill style={{ background: `radial-gradient(50% 30% at ${30 + 40 * (0.5 + 0.5 * Math.sin(f / 40))}% 20%, rgba(214,200,255,.45), transparent 70%)` }} />
       <div style={{ opacity: 1 - ende }}>
-        <Block f={f} von={T.erst} bis={T.anfragen - 4}>
-          <div style={zeile(50)}><Wort f={f} t={T.erst} style={{}}>Erst</Wort><Wort f={f} t={T.alle} style={{}}>alle</Wort><Wort f={f} t={T.vier2} style={{}}>vier</Wort></div>
-          <Stempel f={f} t={T.zusammen} style={{ ...wortHell(118, 8), marginTop: 8 }}>Zusammen.</Stempel>
+        {/* alte Szene: vor der Lichtlinie, wird mitgezogen */}
+        {f < WISCH + WISCH_D && (
+          <AbsoluteFill style={{ clipPath: f >= WISCH ? halbebene(D, true) : undefined }}>
+            <AbsoluteFill style={{ transform: `translate(${NRM.x * mit}px, ${NRM.y * mit}px)` }}>
+              <Block f={f} von={T.erst} bis={99999}>
+                <div style={zeile(50)}><Wort f={f} t={T.erst} style={{}}>Erst</Wort><Wort f={f} t={T.alle} style={{}}>alle</Wort><Wort f={f} t={T.vier2} style={{}}>vier</Wort></div>
+                <Stempel f={f} t={T.zusammen} style={{ ...wortHell(118, 8), marginTop: 8 }}>Zusammen.</Stempel>
+              </Block>
+              <PlusPillen f={f} ohne={(j) => f >= PILLE_WEG[j]} />
+            </AbsoluteFill>
+          </AbsoluteFill>
+        )}
+        {/* neue Szene: hinter der Lichtlinie */}
+        {f >= WISCH && (
+        <AbsoluteFill style={{ clipPath: f < WISCH + WISCH_D ? halbebene(D, false) : undefined }}>
+        <Block f={f} von={WISCH} bis={T.folge - 4}>
+          <div style={zeile(50)}><Wort f={f} t={WISCH - 12} style={{}}>bringen</Wort></div>
+          <div style={{ ...wortHell(128, 9), marginTop: 8 }}>Anfragen.</div>
         </Block>
-        <Block f={f} von={T.anfragen - 4} bis={T.folge - 4}>
-          <div style={zeile(50)}><Wort f={f} t={T.bringen - 6} style={{}}>bringen</Wort></div>
-          <div style={{ ...wortHell(128, 9), marginTop: 8, opacity: klemm(flug * 3), transform: `translateZ(0) scale(${mix(2.6, 1, flugE)})`, transformOrigin: "30% 60%", filter: `blur(${(1 - flugE) * 14}px)` }}>Anfragen.</div>
-        </Block>
-        {/* Kapseln, die sich ins Handy falten */}
-        <div style={{ position: "absolute", inset: 0, transform: `translateY(${zuHandy * 260}px) scale(${1 - 0.7 * zuHandy})`, transformOrigin: "540px 1000px", opacity: 1 - zuHandy }}>
-          <PlusPillen f={f} />
-        </div>
-        {f >= T.anfragen - 2 && (
-          <div style={{ position: "absolute", left: 540 - 190, top: 640, transform: `translateY(${(1 - handy) * 600}px) rotate(${mix(-8, 0, handy)}deg)` }}>
+        {(
+          <div style={{ position: "absolute", left: 540 - 190, top: 640 }}>
             <Handy w={380}>
               <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, ${r02.tinte} 0 44%, #F6F5FC 44%)` }}>
                 <div style={{ position: "absolute", left: 26, top: 40, ...zeile(24, "#fff"), fontWeight: 900 }}>DEIN GYM<span style={{ color: "#B9A2FF" }}>.</span></div>
                 <div style={{ position: "absolute", left: 26, top: 110, ...zeile(40, "#fff"), fontWeight: 900, lineHeight: 1.05 }}>Krafttraining<br />in Olten.</div>
-                <div style={{ position: "absolute", left: 26, top: 240, padding: "12px 22px", borderRadius: 30, background: r02.violett, ...zeile(20, "#fff"), fontWeight: 800 }}>Probetraining buchen</div>
+                <div style={{ position: "absolute", left: 26, top: 240, padding: "12px 22px", borderRadius: 30, background: r02.violett, ...zeile(20, "#fff"), fontWeight: 800, transform: `scale(${1 + 0.08 * Math.min(1, tippen)})`, boxShadow: `0 0 ${30 * Math.min(1, tippen)}px rgba(169,139,255,.9)` }}>Probetraining buchen</div>
                 {[0, 1, 2].map((j) => <div key={j} style={{ position: "absolute", left: 26, right: 26, top: 400 + j * 76, height: 56, borderRadius: 14, background: "rgba(20,18,58,.08)" }} />)}
               </div>
             </Handy>
           </div>
         )}
-        {[{ x: 90, y: 760, d: -6, t: T.anfragen + 10 }, { x: 640, y: 960, d: 5, t: T.anfragen + 24 }, { x: 120, y: 1190, d: -3, t: T.anfragen + 38 }].map((c, j) => {
+        {[{ x: 90, y: 760, d: -6, t: ankunft[3] + 2 }, { x: 640, y: 960, d: 5, t: ankunft[3] + 12 }, { x: 120, y: 1190, d: -3, t: ankunft[3] + 22 }].map((c, j) => {
           const e = feder(f, c.t, 11, 170, 0.7);
           return f >= c.t ? <div key={j} style={{ position: "absolute", left: 0, top: 0, transform: `translate(0, ${(1 - e) * -40}px) scale(${e})`, transformOrigin: `${c.x + 150}px ${c.y + 30}px`, opacity: klemm(e * 2) }}><Chip text="+ Neue Anfrage" x={c.x} y={c.y} dreh={c.d} /></div> : null;
         })}
+        </AbsoluteFill>
+        )}
+        <PillenPunkte f={f} />
+        <Lichtwisch f={f} />
       </div>
       {/* Endkarte */}
       {f >= T.folge - 4 && (
@@ -1016,8 +1104,8 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ sti
           <Effekt nr="klick-02" bei={KLICKS[0]} vol={0.16} />
           <Effekt nr="swish-01" bei={KLICKS[1] + 2} vol={0.14} />
           <Effekt nr="pop-04" bei={KLICKS[3] + 3} vol={0.16} />
-          <Effekt nr="whoosh-02" bei={T.anfragen + 4} vor={2} vol={0.28} />
-          <Effekt nr="pop-04" bei={T.anfragen + 9} vol={0.16} />
+          <Effekt nr="whoosh-02" bei={WISCH + 7} vor={2} vol={0.26} />
+          <Effekt nr="pop-04" bei={PILLE_WEG[3] + 4 + PUNKT_FLUG} vol={0.16} />
           <Effekt nr="papier-02" bei={T.folge + 4} vol={0.25} />
           <Effekt nr="klick-02" bei={T.klick} vol={0.25} />
         </Sequence>
