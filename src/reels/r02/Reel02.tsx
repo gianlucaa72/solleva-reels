@@ -22,7 +22,7 @@ import { ARCHIVO } from "../r05/Look";
 import { Chip, GlasGlanz, Handy, KartenArt, Knopf3D, KreisDiagramm, LogoKachel, mono, r02, Stoppuhr, Welt, wortDunkel, wortHell, zeile } from "./Look";
 
 const FPS = 30;
-export const R02_DAUER = 1105; // v2: +1,8 s Pausen am Schluss
+export const R02_DAUER = 1115; // v2: +1,8 s Pausen am Schluss, +0,33 s damit «Folge ich ✓» 2 s steht
 
 // ---------- Takt (Wortzeiten Take B mit Pause, Frame = s · 30) ----------
 const T = {
@@ -47,11 +47,18 @@ const feder = (f: number, start: number, d = 13, s = 150, m = 0.8) => spring({ f
 // ======================================================================
 type Pose = { cx: number; cy: number; w: number; h: number; rot: number; rx: number; op: number; z: number; ry?: number };
 // v2 Fix 1: Rad zieht sich zu EINER Karte zusammen (Heavy, 0,7 s), sie fliegt ins Zentrum, dreht sich gerade und ist die Marke-Karte
-const KONV = T.schliessen - 2, KONV_D = 21, FLUG = KONV + KONV_D, FLUG_D = 18, LANDUNG = FLUG + FLUG_D, MARKE_AN = FLUG + FLUG_D / 2;
+const KONV = T.schliessen - 2, KONV_D = 21, FLUG = KONV + KONV_D, FLUG_D = 18, LANDUNG = FLUG + FLUG_D;
+// Drehung um die Y-Achse (Heavy, 0,6 s); ab der Kante zeigt die Karte ihre Rückseite = fertige MARKE-Karte
+const flugT = (f: number) => fortschritt(f, FLUG, FLUG_D, kurve.heavy);
+const MARKE_AN = (() => { let f = FLUG; while (flugT(f) < 0.5) f++; return f; })();
 // v2 Fix 2: Knopf-Stapel zieht sich zum Lichtpunkt zusammen (0,4 s), Punkt schiesst hoch, wird zum Spotlight, Glas fällt hinein
 const PUNKT = T.und + 12, SPOT = PUNKT + 6, GLAS_FALL = T.darunter - 15, ZURUECK = 794;
 // v2 Prompt 3: MARKE → Lichtlinie (0,3 s) → Pause → Linie reisst auf, Struktur im Spalt (0,5 s, Whip)
 const LINIE_ZU = T.fall1 - 6, LINIE = LINIE_ZU + 9, REISS = LINIE + 5, REISS_D = 15, LINIE_Y = 1000;
+// v2 Prompt 8.2: Struktur → Knopf ohne Kartentausch: Kacheln saugen sich zusammen (0,4 s), die Kachel morpht
+// zum Knopf, das Dunkel breitet sich vom Knopf über die Karte aus; «KNOPF.» kommt mit dem Knopf.
+const SAUG = T.fall2, SAUG_D = 12, KMORPH = SAUG + SAUG_D, KMORPH_D = 14, TINTE = SAUG + 4, TINTE_D = 14, KNOPF_AN = KMORPH + 1, TAUSCH = KMORPH + KMORPH_D + 1;
+const TINTE_MITTE = { x: 635, y: 515 }; // das Dunkel quillt aus der zusammengesaugten Kachel (Karten-Koordinaten)
 const VERSTECKT: Pose = { cx: 540, cy: -9999, w: 10, h: 10, rot: 0, rx: 0, op: 1, z: -999 };
 // Feste Lage im Fächer (wie ein echtes Deck): nichts springt beim Drehen durch eine andere Karte.
 // Karte 0 (VIER/Marke) zuoberst, Glas direkt darunter (liegt über Struktur), sonst nach Abstand zu Karte 0
@@ -78,9 +85,9 @@ const radPose = (platz: number, k: number, extraSpin = 0): Pose => {
 };
 
 // Stapel: Fortschritt (welche Karte vorne liegt) und Rücklauf
-const vorrueck = (f: number) => (f >= LINIE ? 1 : 0) + heavy(p(f, T.fall2 + 4, 26)); // 1. Schritt verdeckt (Lichtlinie)
+const vorrueck = (f: number) => (f >= LINIE ? 1 : 0) + fortschritt(f, SAUG, TAUSCH - SAUG, kurve.heavy); // beide Schritte verdeckt (Lichtlinie, Knopf-Morph)
 const fallT = (i: number, f: number) => {
-  const start = i === 1 ? T.fall2 : 99999;
+  const start = 99999; // keine Karte fällt mehr weg
   return easeIn(p(f, start, 14));
 };
 const stapelPose = (q: number): Pose => {
@@ -117,7 +124,7 @@ const lerpPose = (a: Pose, b: Pose, t: number): Pose => ({
 const KONV_ZIEL: Pose = { cx: 540, cy: 880, w: 800, h: 508, rot: -8, rx: 0, op: 1, z: 0 };
 const anker = (f: number): Pose => lerpPose(radPose(PLATZ.indexOf(0), radK(Math.min(f, FLUG))), KONV_ZIEL, heavy(p(f, KONV, KONV_D)));
 const flugPose = (f: number): Pose => {
-  const t = inOut(p(f, FLUG, FLUG_D));
+  const t = flugT(f);
   const ps = lerpPose(anker(FLUG), stapelPose(0), t);
   return { ...ps, ry: t < 0.5 ? 180 * t : 180 * t - 180 }; // halbe Drehung: Kante → Rückseite = Marke
 };
@@ -134,6 +141,7 @@ const einlaufPose = (platz: number, i: number | null, f: number): Pose => {
 const schichtKartePose = (i: number, f: number): Pose => {
   if (f >= T.und) return spaetPose(i, f);
   if (i === 0 && f >= LINIE) return VERSTECKT; // Marke ist zur Lichtlinie geworden
+  if (i === 1 && f >= TAUSCH) return VERSTECKT; // Struktur-Karte ist zur Knopf-Karte geworden (deckungsgleich getauscht)
   let ps = einlaufPose(PLATZ.indexOf(i), i, f);
   const fa = fallT(i, f);
   if (fa > 0) ps = { ...ps, cy: ps.cy + 1400 * fa, rot: ps.rot + (i ? -9 : 9) * fa, z: ps.z + 5 };
@@ -281,9 +289,9 @@ const FotoKarte: React.FC = () => (
 );
 
 const MarkeInhalt: React.FC<{ f: number }> = ({ f }) => {
-  const eins = p(f, MARKE_AN + 1, 8);
-  const stempel = feder(f, T.marke, 11, 180, 0.7);
-  const kachelEin = feder(f, MARKE_AN + 6, 13, 120, 1);
+  const eins = 1; // Rückseite ist sofort die fertige Marke-Karte
+  const stempel = 1;
+  const kachelEin = 1;
   const hin = easeIn(p(f, T.flip, T.farben - T.flip));
   const zurueck = heavy(p(f, T.farben, 8));
   const nachFlip = f >= T.farben;
@@ -338,6 +346,28 @@ const MarkeInhalt: React.FC<{ f: number }> = ({ f }) => {
 };
 
 const KACHELN = ["Training", "Kurse", "Preise", "Team", "Standort", "Kontakt"];
+const KACHEL_ZIEL = { x: 635 - 97.5, y: 515 - 65 }; // Mitte des Kachel-Rasters
+// die zusammengesaugte Kachel streckt sich zum Knopf «Probetraining buchen» (Geometrie wie KnopfMorph am Anfang)
+const KachelZuKnopf: React.FC<{ f: number }> = ({ f }) => {
+  const m = fortschritt(f, KMORPH, KMORPH_D, kurve.heavy);
+  const x = mix(KACHEL_ZIEL.x, KNOPF.x, m), y = mix(KACHEL_ZIEL.y, 290 + KNOPF.y, m);
+  const w = mix(195, KNOPF.w, m), h = mix(130, KNOPF.h, m), rad = mix(20, KNOPF.h / 2, m);
+  return (
+    <>
+      <div style={{ position: "absolute", left: x, top: y + 19.2 * m, width: w, height: h, borderRadius: rad, background: "#2E1680" }} />
+      <div style={{
+        position: "absolute", left: x, top: y, width: w, height: h, borderRadius: rad, overflow: "hidden",
+        background: `linear-gradient(${mix(150, 180, m)}deg, #8A62F2, ${r02.violett})`,
+        boxShadow: `inset 0 ${3 * m}px 0 rgba(255,255,255,.35), 0 ${mix(14, 30, m)}px ${mix(26, 50, m)}px rgba(${mix(20, 40, m)},${mix(18, 20, m)},${mix(58, 120, m)},${mix(0.16, 0.35, m)})`,
+      }}>
+        {/* «Training» rollt nach oben raus, «Probetraining buchen» rollt von unten rein */}
+        <div style={{ position: "absolute", left: 20, top: 16 - 120 * fortschritt(m, 0, 0.55, kurve.heavy), ...zeile(30, "#fff"), fontWeight: 800, whiteSpace: "nowrap" }}>Training</div>
+        <div style={{ position: "absolute", left: 20, bottom: 18 - 120 * fortschritt(m, 0, 0.55, kurve.heavy), width: 110, height: 10, borderRadius: 5, background: "rgba(255,255,255,.4)" }} />
+        <div style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0, display: "flex", alignItems: "center", justifyContent: "center", transform: `translateY(${(1 - fortschritt(m, 0.35, 1, kurve.heavy)) * 140}px)`, ...zeile(41.6, "#fff"), fontWeight: 800, whiteSpace: "nowrap" }}>Probetraining buchen</div>
+      </div>
+    </>
+  );
+};
 const StrukturInhalt: React.FC<{ f: number }> = ({ f }) => {
   const zwei = p(f, T.zwei, 8);
   const stempel = feder(f, T.struktur, 11, 180, 0.7);
@@ -349,9 +379,18 @@ const StrukturInhalt: React.FC<{ f: number }> = ({ f }) => {
       <div style={{ position: "absolute", left: 50, top: 300, transform: `scale(${0.7 + 0.3 * feder(f, T.zwei + 8, 14, 120, 1)})`, opacity: p(f, T.zwei + 6, 8) }}>
         <Stoppuhr d={330} sek={Math.min(5, Math.floor(uhr * 5.999))} anteil={uhr} />
       </div>
-      {KACHELN.map((k, j) => {
+      <div style={{ position: "absolute", left: 56, top: 790, ...zeile(40), opacity: p(f, T.fuenf, 8) }}>
+        In 5 Sekunden klar, was du anbietest.
+      </div>
+      {/* Übergang zum Knopf: Dunkel breitet sich vom Knopf aus, darüber schon die Knopf-Texte */}
+      {f >= TINTE && <div style={{ position: "absolute", inset: 0, background: KartenGrund.tinte, clipPath: `circle(${(860 * fortschritt(f, TINTE, TINTE_D, kurve.heavy)).toFixed(1)}px at ${TINTE_MITTE.x}px ${TINTE_MITTE.y}px)` }} />}
+      {f >= KNOPF_AN - 4 && <KnopfInhalt f={f} ohneKnopf={f < KMORPH + KMORPH_D} />}
+      {f >= KMORPH && f < KMORPH + KMORPH_D && <KachelZuKnopf f={f} />}
+      {f < KMORPH && [1, 2, 3, 4, 5, 0].map((j) => {
+        const k = KACHELN[j];
         const ord = feder(f, T.fuenf + 4 + j * 4, 13, 140, 0.9);
-        const zx = 430 + (j % 2) * 215, zy = 300 + Math.floor(j / 2) * 150;
+        const saug = fortschritt(f, SAUG, SAUG_D, kurve.heavy);
+        const zx = mix(430 + (j % 2) * 215, KACHEL_ZIEL.x, saug), zy = mix(300 + Math.floor(j / 2) * 150, KACHEL_ZIEL.y, saug);
         const ux = [500, 690, 420, 640, 520, 700][j], uy = [520, 300, 700, 600, 330, 450][j], ur = [-18, 12, 8, -10, 22, -6][j];
         const schweb = (1 - ord) * Math.sin(f / 11 + j) * 6;
         return (
@@ -366,9 +405,6 @@ const StrukturInhalt: React.FC<{ f: number }> = ({ f }) => {
           </div>
         );
       })}
-      <div style={{ position: "absolute", left: 56, top: 790, ...zeile(40), opacity: p(f, T.fuenf, 8) }}>
-        In 5 Sekunden klar, was du anbietest.
-      </div>
     </>
   );
 };
@@ -419,10 +455,10 @@ const KnopfMorph: React.FC<{ f: number; ein: number }> = ({ f, ein }) => {
   );
 };
 
-const KnopfInhalt: React.FC<{ f: number }> = ({ f }) => {
-  const drei = p(f, T.drei, 8);
-  const stempel = feder(f, T.knopf, 11, 180, 0.7);
-  const knopfEin = feder(f, T.drei + 6, 12, 130, 1);
+const KnopfInhalt: React.FC<{ f: number; ohneKnopf?: boolean }> = ({ f, ohneKnopf }) => {
+  const drei = p(f, KNOPF_AN - 2, 8);
+  const stempel = feder(f, KNOPF_AN, 11, 180, 0.7); // «KNOPF.» gleichzeitig mit dem Knopf
+  const knopfEin = 1; // der Knopf entsteht aus der Kachel (Struktur-Szene)
   const toast = overshoot(f, TOAST, 12, 1.06); // Land-Kurve mit leichtem Overshoot
   const woerter: [string, number][] = [["Anrufen,", T.anrufen], ["buchen,", T.buchen], ["fertig.", T.fertig]];
   return (
@@ -430,8 +466,8 @@ const KnopfInhalt: React.FC<{ f: number }> = ({ f }) => {
       <div style={{ position: "absolute", left: 56, top: 50, ...zeile(46, "rgba(255,255,255,.85)"), opacity: drei, transform: `translateY(${(1 - drei) * 16}px)` }}>Drei: ein</div>
       <div style={{ position: "absolute", left: 50, top: 110, ...wortDunkel(150, 8), opacity: klemm(stempel * 3), transform: `scale(${mix(1.25, 1, stempel)})`, transformOrigin: "0 50%", filter: `blur(${Math.max(0, (1 - stempel) * 8)}px)` }}>Knopf.</div>
       <div style={{ position: "absolute", left: 0, top: 290, width: 900, height: 480 }}>
-        <KnopfMorph f={f} ein={knopfEin} />
-        {f >= TOAST && (
+        {!ohneKnopf && <KnopfMorph f={f} ein={knopfEin} />}
+        {!ohneKnopf && f >= TOAST && (
           // ploppt aus der Knopf-Mitte (450, 217) an seinen Platz rechts neben dem Handy
           <div style={{ position: "absolute", left: 470, top: 150, transform: `translate(${(1 - toast) * -225}px, ${(1 - toast) * 29}px) scale(${mix(0.15, 1, toast)}) rotate(${mix(-8, 4, toast)}deg)`, transformOrigin: "205px 38px", opacity: klemm(toast * 5) }}>
             <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "18px 26px", borderRadius: 24, background: "#fff", boxShadow: "0 24px 40px rgba(10,5,40,.45)", ...zeile(32), fontWeight: 800, whiteSpace: "nowrap" }}>
@@ -470,7 +506,7 @@ const LABEL = ["Marke", "Struktur", "Knopf", "Fundament"];
 const SchichtInhalt: React.FC<{ i: number; f: number }> = ({ i, f }) => {
   const imStapel = f >= MARKE_AN ? 1 : 0; // Wechsel, während Karte 0 auf der Kante steht
   const q = Math.max(0, i - vorrueck(f));
-  const vorne = klemm(1 - q * 1.6); // Karte liegt vorne → volle Szene
+  const vorne = q <= 0.001 ? 1 : 0; // Karte liegt vorne → volle Szene (Wechsel immer verdeckt)
   const flach = f >= PUNKT ? 1 : 0; // ab dem Lichtpunkt nur noch flache Schichten
   const dunkel = i === 0 || i === 2;
   const streifen = imStapel * (1 - vorne) * (1 - flach);
@@ -631,7 +667,7 @@ const WEGE: Wegpunkt[] = [
   { f: 790, s: 1.12, cx: 540, cy: 940 },
   { f: 822, s: 0.98, cx: 540, cy: 900 },
   { f: 884, s: 1.04, cx: 540, cy: 960 },
-  { f: 1105, s: 1.06, cx: 540, cy: 960 },
+  { f: 1115, s: 1.06, cx: 540, cy: 960 },
 ];
 const KAMERA = flussKamera(WEGE, R02_DAUER, { glaettung: 9, drift: 0.008 });
 
@@ -696,14 +732,15 @@ const stapelStil = (f: number): React.CSSProperties | null => {
 };
 
 const Welten: React.FC<{ f: number; kam: { s: number; cx: number; cy: number; rot?: number } }> = ({ f, kam }) => {
-  const raster = 1 - p(f, T.fall2, 14);
+  const raster = 1;
   const th = ((kam.rot ?? 0) * Math.PI) / 180;
   const aufBild = (x: number, y: number): [number, number] => {
     const dx = (x - kam.cx) * kam.s, dy = (y - kam.cy) * kam.s;
     return [540 + dx * Math.cos(th) - dy * Math.sin(th), 960 + dx * Math.sin(th) + dy * Math.cos(th)];
   };
-  const rasterClip = f < REISS ? null : f < REISS + REISS_D ? spaltPolygon(f, aufBild) : undefined;
-  const baender = p(f, T.fall2, 14);
+  const rasterClip = f < REISS || f >= TINTE + TINTE_D + 4 ? null : f < REISS + REISS_D ? spaltPolygon(f, aufBild) : undefined;
+  const [kx, ky] = aufBild(90 + TINTE_MITTE.x, 600 + TINTE_MITTE.y); // Kachel-Mitte auf dem Bildschirm
+  const baenderClip = f < TINTE ? null : f < TINTE + TINTE_D + 4 ? `circle(${(2400 * fortschritt(f, TINTE, TINTE_D + 4, kurve.heavy)).toFixed(1)}px at ${kx.toFixed(1)}px ${ky.toFixed(1)}px)` : undefined;
   const spot = heavy(p(f, SPOT, 26));
   const voll = f >= SPOT + 26;
   const a = 30 + 900 * spot; // halbe Breite oben (Lichtquelle)
@@ -714,7 +751,7 @@ const Welten: React.FC<{ f: number; kam: { s: number; cx: number; cy: number; ro
     <>
       {!voll && <Welt ton="lavendel" licht={0.15 + 0.7 * (0.5 + 0.5 * Math.sin(f / 70))} />}
       {!voll && rasterClip !== null && <AbsoluteFill style={{ opacity: raster, clipPath: rasterClip }}><Welt ton="raster" licht={0.5 + 0.4 * Math.sin(f / 60)} phase={f / 30} /></AbsoluteFill>}
-      {!voll && <AbsoluteFill style={{ opacity: baender }}><Welt ton="baender" licht={0.4} phase={Math.sin((f - T.fall2) / 28) * 1.4} /></AbsoluteFill>}
+      {!voll && baenderClip !== null && <AbsoluteFill style={{ clipPath: baenderClip }}><Welt ton="baender" licht={0.4} phase={Math.sin((f - T.fall2) / 28) * 1.4} /></AbsoluteFill>}
       {f >= SPOT && (
         <AbsoluteFill style={{ clipPath: voll ? undefined : kegel(1) }}>
           <Welt ton="violett" licht={0.5 + 0.45 * Math.sin(f / 55)} />
@@ -928,14 +965,53 @@ const PillenPunkte: React.FC<{ f: number }> = ({ f }) => (
   </>
 );
 
+// v2 Fix 3: kein Crossfade Handy → Solleva. Der lila Knopf im Handy-Screen wächst zum «Folge für mehr»-Knopf,
+// das Handy fällt drumherum weg (11 Frames, schneller als der Einstieg), «Solleva» steigt darüber aus einer Maske.
+const ENDE = T.folge - 4, ENDE_D = 18;
+const PILLE_HANDY = { x: 389.3, y: 893.3, w: 260, h: 46.4 }; // «Probetraining buchen» im Handy (Bildschirm-Koordinaten)
+const END_KNOPF = { x: 270, y: 1000, w: 540, h: 130 };
+const EndKnopf: React.FC<{ f: number; druck: number; gefolgt: boolean }> = ({ f, druck, gefolgt }) => {
+  const m = fortschritt(f, ENDE, ENDE_D, kurve.heavy);
+  const roll = fortschritt(f, ENDE + 3, 12, kurve.heavy); // Beschriftung rollt: alt raus nach oben, neu von unten
+  const w = mix(PILLE_HANDY.w, END_KNOPF.w, m), h = mix(PILLE_HANDY.h, END_KNOPF.h, m);
+  const fs = mix(20, 54, m);
+  const label = (text: string, y: number, farbe: string) => (
+    <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", ...zeile(fs, farbe), fontWeight: 800, whiteSpace: "nowrap", transform: `translateY(${y}%)` }}>{text}</div>
+  );
+  return (
+    <div style={{
+      position: "absolute", left: mix(PILLE_HANDY.x, END_KNOPF.x, m), top: mix(PILLE_HANDY.y, END_KNOPF.y, m), width: w, height: h, borderRadius: h / 2,
+      boxSizing: "border-box", overflow: "hidden", transform: `scale(${1 - 0.06 * druck})`,
+      background: gefolgt ? "#fff" : `linear-gradient(180deg, ${m > 0.02 ? "#8A62F2" : r02.violett}, ${r02.violett})`, border: `${4 * m}px solid ${r02.violett}`,
+      boxShadow: `0 ${30 * m}px ${50 * m}px rgba(60,30,160,${0.3 * m})`,
+    }}>
+      {gefolgt ? label("Folge ich ✓", 0, r02.violett) : (
+        <>
+          {roll < 1 && label("Probetraining buchen", -100 * roll, "#fff")}
+          {roll > 0 && label("Folge für mehr", 100 * (1 - roll), "#fff")}
+        </>
+      )}
+    </div>
+  );
+};
+// steigt aus einer Maske (kein Einblenden)
+const Maske: React.FC<{ f: number; t: number; top: number; h: number; children: React.ReactNode }> = ({ f, t, top, h, children }) => {
+  if (f < t) return null;
+  const e = fortschritt(f, t, 14, kurve.land);
+  return (
+    <div style={{ position: "absolute", top, left: 0, right: 0, height: h, overflow: "hidden" }}>
+      <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", transform: `translateY(${(1 - e) * 105}%)` }}>{children}</div>
+    </div>
+  );
+};
+
 const WeissTeil: React.FC<{ f: number }> = ({ f }) => {
   if (f < T.schnitt) return null;
-  const ende = inOut(p(f, T.folge - 2, 14));
+  const raus = (d: number) => fortschritt(f, ENDE + d, 11, kurve.raus); // Handy, Kopf und Chips fallen weg
   const D = wischD(f);
   const mit = MITNAHME * wischE(f);
   const ankunft = PILLE_WEG.map((s0) => s0 + 4 + PUNKT_FLUG);
   const tippen = ankunft.reduce((m, a) => m + Math.max(0, 1 - Math.abs(f - a - 1) / 3), 0); // Handy-Knopf reagiert auf jeden Punkt
-  const endBtn = feder(f, T.folge + 6, 12, 160, 0.8);
   const k = f - T.klick;
   const druck = k >= 0 && k < 4 ? k / 4 : k >= 4 && k < 12 ? 1 - (k - 4) / 8 : 0;
   const gefolgt = k >= 4;
@@ -944,7 +1020,7 @@ const WeissTeil: React.FC<{ f: number }> = ({ f }) => {
       <Welt ton="weiss" />
       {/* langsamer Lichtschleier, damit das Weiss lebt */}
       <AbsoluteFill style={{ background: `radial-gradient(50% 30% at ${30 + 40 * (0.5 + 0.5 * Math.sin(f / 40))}% 20%, rgba(214,200,255,.45), transparent 70%)` }} />
-      <div style={{ opacity: 1 - ende }}>
+      <>
         {/* alte Szene: vor der Lichtlinie, wird mitgezogen */}
         {f < WISCH + WISCH_D && (
           <AbsoluteFill style={{ clipPath: f >= WISCH ? halbebene(D, true) : undefined }}>
@@ -960,17 +1036,21 @@ const WeissTeil: React.FC<{ f: number }> = ({ f }) => {
         {/* neue Szene: hinter der Lichtlinie */}
         {f >= WISCH && (
         <AbsoluteFill style={{ clipPath: f < WISCH + WISCH_D ? halbebene(D, false) : undefined }}>
-        <Block f={f} von={WISCH} bis={T.folge - 4}>
+        {raus(0) < 1 && (
+        <AbsoluteFill style={{ transform: `translateY(${-760 * raus(0)}px)` }}>
+        <Block f={f} von={WISCH} bis={99999}>
           <div style={zeile(50)}><Wort f={f} t={WISCH - 12} style={{}}>bringen</Wort></div>
           <div style={{ ...wortHell(128, 9), marginTop: 8 }}>Anfragen.</div>
         </Block>
-        {(
-          <div style={{ position: "absolute", left: 540 - 190, top: 640 }}>
+        </AbsoluteFill>
+        )}
+        {raus(1) < 1 && (
+          <div style={{ position: "absolute", left: 540 - 190, top: 640, transform: `translateY(${1500 * raus(1)}px) rotate(${8 * raus(1)}deg)`, transformOrigin: "50% 100%" }}>
             <Handy w={380}>
               <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, ${r02.tinte} 0 44%, #F6F5FC 44%)` }}>
                 <div style={{ position: "absolute", left: 26, top: 40, ...zeile(24, "#fff"), fontWeight: 900 }}>DEIN GYM<span style={{ color: "#B9A2FF" }}>.</span></div>
                 <div style={{ position: "absolute", left: 26, top: 110, ...zeile(40, "#fff"), fontWeight: 900, lineHeight: 1.05 }}>Krafttraining<br />in Olten.</div>
-                <div style={{ position: "absolute", left: 26, top: 240, padding: "12px 22px", borderRadius: 30, background: r02.violett, ...zeile(20, "#fff"), fontWeight: 800, transform: `scale(${1 + 0.08 * Math.min(1, tippen)})`, boxShadow: `0 0 ${30 * Math.min(1, tippen)}px rgba(169,139,255,.9)` }}>Probetraining buchen</div>
+                {f < ENDE && <div style={{ position: "absolute", left: 26, top: 240, width: PILLE_HANDY.w, height: PILLE_HANDY.h, borderRadius: PILLE_HANDY.h / 2, background: r02.violett, display: "flex", alignItems: "center", justifyContent: "center", ...zeile(20, "#fff"), fontWeight: 800, whiteSpace: "nowrap", transform: `scale(${1 + 0.08 * Math.min(1, tippen)})`, boxShadow: `0 0 ${30 * Math.min(1, tippen)}px rgba(169,139,255,.9)` }}>Probetraining buchen</div>}
                 {[0, 1, 2].map((j) => <div key={j} style={{ position: "absolute", left: 26, right: 26, top: 400 + j * 76, height: 56, borderRadius: 14, background: "rgba(20,18,58,.08)" }} />)}
               </div>
             </Handy>
@@ -978,29 +1058,25 @@ const WeissTeil: React.FC<{ f: number }> = ({ f }) => {
         )}
         {[{ x: 90, y: 760, d: -6, t: ankunft[3] + 2 }, { x: 640, y: 960, d: 5, t: ankunft[3] + 12 }, { x: 120, y: 1190, d: -3, t: ankunft[3] + 22 }].map((c, j) => {
           const e = feder(f, c.t, 11, 170, 0.7);
-          return f >= c.t ? <div key={j} style={{ position: "absolute", left: 0, top: 0, transform: `translate(0, ${(1 - e) * -40}px) scale(${e})`, transformOrigin: `${c.x + 150}px ${c.y + 30}px`, opacity: klemm(e * 2) }}><Chip text="+ Neue Anfrage" x={c.x} y={c.y} dreh={c.d} /></div> : null;
+          const weg = raus(j + 1);
+          return f >= c.t && weg < 1 ? <div key={j} style={{ position: "absolute", left: 0, top: 0, transform: `translate(0, ${(1 - e) * -40 + 1700 * weg}px) rotate(${c.d * 2 * weg}deg) scale(${e})`, transformOrigin: `${c.x + 150}px ${c.y + 30}px`, opacity: klemm(e * 2) }}><Chip text="+ Neue Anfrage" x={c.x} y={c.y} dreh={c.d} /></div> : null;
         })}
         </AbsoluteFill>
         )}
         <PillenPunkte f={f} />
         <Lichtwisch f={f} />
-      </div>
-      {/* Endkarte */}
-      {f >= T.folge - 4 && (
-        <div style={{ position: "absolute", inset: 0, opacity: ende }}>
-          <div style={{ position: "absolute", top: 760, left: 0, right: 0, textAlign: "center", fontFamily: "Instrument Serif", fontSize: 150, color: r02.tinte, transform: `translateY(${(1 - ende) * 30}px)` }}>Solleva</div>
-          <div style={{ position: "absolute", top: 1000, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
-            <div style={{
-              padding: "30px 70px", borderRadius: 70, background: gefolgt ? "#fff" : `linear-gradient(180deg, #8A62F2, ${r02.violett})`, border: `4px solid ${r02.violett}`,
-              ...zeile(54, gefolgt ? r02.violett : "#fff"), fontWeight: 800, transform: `scale(${endBtn * (1 - 0.06 * druck)})`, boxShadow: "0 30px 50px rgba(60,30,160,.3)",
-            }}>{gefolgt ? "Folge ich ✓" : "Folge für mehr"}</div>
-          </div>
+      </>
+      {/* Endkarte: Knopf wächst aus dem Handy, «Solleva» steigt darüber auf */}
+      {f >= ENDE && (
+        <>
+          <Maske f={f} t={ENDE + 9} top={770} h={200}><div style={{ fontFamily: "Instrument Serif", fontSize: 150, lineHeight: 1.2, color: r02.tinte }}>Solleva</div></Maske>
+          <EndKnopf f={f} druck={druck} gefolgt={gefolgt} />
           {/* Finger-Tipp auf den Knopf */}
           {k > -8 && k < 20 && (
             <div style={{ position: "absolute", left: 620, top: 1040, width: 90, height: 90, borderRadius: 45, background: "rgba(20,18,58,.18)", transform: `scale(${1 - 0.25 * druck})`, opacity: klemm((k + 8) / 5) * (1 - p(k, 8, 8)) }} />
           )}
-          <div style={{ position: "absolute", top: 1180, left: 0, right: 0, textAlign: "center", ...mono(30, "rgba(20,18,58,.55)"), opacity: p(f, T.folge + 14, 10) }}>@solleva.ch</div>
-        </div>
+          <Maske f={f} t={ENDE + 16} top={1170} h={60}><div style={{ ...mono(30, "rgba(20,18,58,.55)") }}>@solleva.ch</div></Maske>
+        </>
       )}
     </AbsoluteFill>
   );
@@ -1014,11 +1090,11 @@ const WeissTeil: React.FC<{ f: number }> = ({ f }) => {
 const UEBERGAENGE: { a: number; b: number }[] = [
   { a: KONV, b: LANDUNG }, // 1 Fächer → Marke
   { a: LINIE_ZU, b: REISS + REISS_D }, // 2 Riss Marke → Struktur
-  { a: T.fall2, b: T.fall2 + 26 }, // 3 Struktur → Knopf
+  { a: SAUG, b: TAUSCH }, // 3 Struktur → Knopf
   { a: T.und, b: SPOT + 26 }, // 4 Lichtpunkt → Spotlight
   { a: SCHWARZ, b: T.schnitt + 22 }, // 5 Fällt → Weiss
   { a: WISCH, b: WISCH + WISCH_D }, // 6 Lichtlinien-Wisch
-  { a: T.folge - 2, b: T.folge + 12 }, // 7 Endkarte
+  { a: ENDE, b: ENDE + ENDE_D }, // 7 Endkarte
 ];
 const PUSH = 0.03;
 const pushIn = (f: number) => {
@@ -1131,7 +1207,8 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ sti
           <Effekt nr="neu-paper-tearing-quickl-3" bei={REISS} vol={0.14} />
           <Effekt nr="neu-double-swoosh-two-f-3" bei={REISS + 3} vol={0.26} />
           <Effekt nr="papier-01" bei={T.fuenf + 10} vol={0.22} />
-          <Effekt nr="neu-paper-page-flip-qui-4" bei={T.fall2 + 6} vol={0.4} />
+          <Effekt nr="neu-quick-air-swoosh-li-1" bei={SAUG + 9} vol={0.26} />
+          <Effekt nr="papier-04" bei={KMORPH + KMORPH_D - 1} vol={0.24} />
           <Effekt nr="klick-01" bei={T.anrufen} vol={0.25} />
           <Effekt nr="swish-06" bei={MORPH + 6} vor={1} vol={0.28} />
           <Effekt nr="pop-04" bei={TOAST + 3} vol={0.2} />
@@ -1153,7 +1230,7 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ sti
           <Effekt nr="pop-04" bei={KLICKS[3] + 3} vol={0.16} />
           <Effekt nr="whoosh-02" bei={WISCH + 7} vor={2} vol={0.26} />
           <Effekt nr="pop-04" bei={PILLE_WEG[3] + 4 + PUNKT_FLUG} vol={0.16} />
-          <Effekt nr="papier-02" bei={T.folge + 4} vol={0.25} />
+          <Effekt nr="swish-06" bei={ENDE + 2} vol={0.2} />
           <Effekt nr="klick-02" bei={T.klick} vol={0.25} />
         </Sequence>
       )}
