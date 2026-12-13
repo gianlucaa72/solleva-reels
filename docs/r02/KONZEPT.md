@@ -118,3 +118,8 @@ Composition `R02Reel` (`src/reels/r02/Reel02.tsx`, 1050 Frames = 35 s, Stimme Ta
 - **Übergangs-Regeln** (Match-Cut Standard, Lichtlinie/Riss max. 2×, nie zwei Szenen halbtransparent übereinander) in `CLAUDE.md` und Skill eingetragen. Solleva fest, Kunden: Regel 3 immer, 1+2 als Option.
 - **Foto «echte Bilder»** freigegeben und generiert: Higgsfield `gpt_image_2_6`, 4:5, 2 Varianten, 2,5 Credits → `assets/r02/foto/trainerin-a.png`, `trainerin-b.png` (Vergleich `docs/r02/foto-varianten.jpg`).
 - Umbau v2: Gianluca schickt ca. 8 Prompts nacheinander, die einzeln umgesetzt werden. Musik wählt Gianluca über ElevenLabs.
+
+## v2, Prompt 1 (13.12.2026)
+- **Fix 1 (0:04–0:06):** Rad zieht sich in 0,7 s (Heavy) auf die «4»-Karte zusammen, diese fliegt ins Zentrum, richtet sich gerade aus und dreht sich halb um die Hochachse: Rückseite = MARKE-Karte. Wechsel auf der Kante, keine Blende. Struktur/Knopf/Glas gleiten nach der Landung hinter ihr hervor.
+- **Fix 2 (0:18–0:20):** Rücklauf und Doppel-«MARKE» entfernt. Knopf-Stapel zieht sich in 0,4 s zum hellen Lichtpunkt zusammen, Punkt schiesst hoch, Spotlight-Kegel öffnet die lila Bühne (Wischblende per Kegel, keine Überblendung). Glasplatte «04 Fundament» fällt flach ins Licht und landet auf «darunter». Schichten 1–3 kommen erst zum Sturz (Frame 794) von oben zurück.
+- Vorschau: `docs/r02/v2-vorschau-0m02-0m08.mp4`, `docs/r02/v2-vorschau-0m16-0m22.mp4`.

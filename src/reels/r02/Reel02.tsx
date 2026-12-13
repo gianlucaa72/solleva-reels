@@ -44,7 +44,12 @@ const feder = (f: number, start: number, d = 13, s = 150, m = 0.8) => spring({ f
 // ======================================================================
 // Karten: 4 Schichten (Stapel) + 7 Website-Karten, die nur im Rad sind
 // ======================================================================
-type Pose = { cx: number; cy: number; w: number; h: number; rot: number; rx: number; op: number; z: number };
+type Pose = { cx: number; cy: number; w: number; h: number; rot: number; rx: number; op: number; z: number; ry?: number };
+// v2 Fix 1: Rad zieht sich zu EINER Karte zusammen (Heavy, 0,7 s), sie fliegt ins Zentrum, dreht sich gerade und ist die Marke-Karte
+const KONV = T.schliessen - 2, KONV_D = 21, FLUG = KONV + KONV_D, FLUG_D = 18, LANDUNG = FLUG + FLUG_D, MARKE_AN = FLUG + FLUG_D / 2;
+// v2 Fix 2: Knopf-Stapel zieht sich zum Lichtpunkt zusammen (0,4 s), Punkt schiesst hoch, wird zum Spotlight, Glas fällt hinein
+const PUNKT = T.und + 12, SPOT = PUNKT + 6, GLAS_FALL = T.darunter - 15, ZURUECK = 794;
+const VERSTECKT: Pose = { cx: 540, cy: -9999, w: 10, h: 10, rot: 0, rx: 0, op: 1, z: -999 };
 const ARTEN: KartenArt[] = ["violett", "papier", "tinte", "glas"];
 const RAD = { px: -640, py: 980, r: 1200, w: 820, h: 520, schritt: 13, n: 11 };
 // Platz im Rad (oben → unten). Schicht-Karten: 0 VIER/Marke, 1 Struktur, 2 Knopf, 3 Glas. Extras: e0…e6
@@ -67,10 +72,10 @@ const radPose = (platz: number, k: number, extraSpin = 0): Pose => {
 };
 
 // Stapel: Fortschritt (welche Karte vorne liegt) und Rücklauf
-const vorrueck = (f: number) => heavy(p(f, T.fall1 + 4, 26)) + heavy(p(f, T.fall2 + 4, 26)) - 2 * inOut(p(f, T.und, 22));
+const vorrueck = (f: number) => heavy(p(f, T.fall1 + 4, 26)) + heavy(p(f, T.fall2 + 4, 26));
 const fallT = (i: number, f: number) => {
   const start = i === 0 ? T.fall1 : i === 1 ? T.fall2 : 99999;
-  return easeIn(p(f, start, 14)) * (1 - inOut(p(f, T.und, 22)));
+  return easeIn(p(f, start, 14));
 };
 const stapelPose = (q: number): Pose => {
   const s = 1 - q * 0.06;
@@ -79,9 +84,9 @@ const stapelPose = (q: number): Pose => {
 // Schichten flach (Ebenen-Diagramm): oben Marke, unten das Glas
 const SCHICHT_Y = [700, 820, 940, 1170];
 const schichtPose = (i: number, f: number): Pose => {
-  const heben = i < 3 ? inOut(p(f, T.schnell - 6, 28)) * (1 - inOut(p(f, 794, 22))) : 0; // für das Glas Platz machen
+  const oben = i < 3 ? 1 - inOut(p(f, ZURUECK, 22)) : 0; // Schichten 1–3 kommen erst zum Sturz von oben zurück
   const glasRaus = i === 3 ? easeIn(p(f, T.fehlt + 4, 20)) : 0;
-  let cy = SCHICHT_Y[i] - 980 * heben;
+  let cy = SCHICHT_Y[i] - 1300 * oben;
   let cx = 540 + 1350 * glasRaus;
   let rot = 0;
   let rx = 58;
@@ -94,31 +99,50 @@ const schichtPose = (i: number, f: number): Pose => {
     rx += 50 * t;
     cx += (i - 1) * 260 * t;
   }
-  return { cx, cy, w: 680, h: 680, rot, rx, op: i < 3 ? 1 - 0.85 * heben : 1, z: -SCHICHT_Y[i] };
+  return { cx, cy, w: 680, h: 680, rot, rx, op: 1, z: -SCHICHT_Y[i] };
 };
 
 const lerpPose = (a: Pose, b: Pose, t: number): Pose => ({
-  cx: mix(a.cx, b.cx, t), cy: mix(a.cy, b.cy, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t), rot: mix(a.rot, b.rot, t), rx: mix(a.rx, b.rx, t), op: mix(a.op, b.op, t), z: mix(a.z, b.z, t),
+  cx: mix(a.cx, b.cx, t), cy: mix(a.cy, b.cy, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t), rot: mix(a.rot, b.rot, t), rx: mix(a.rx, b.rx, t), op: mix(a.op, b.op, t), z: mix(a.z, b.z, t), ry: mix(a.ry ?? 0, b.ry ?? 0, t),
 });
 
-const schichtKartePose = (i: number, f: number): Pose => {
-  const platz = PLATZ.indexOf(i);
-  const rad = radPose(platz, radK(f));
-  const zu = inOut(p(f, T.schliessen + (3 - i) * 3, 30));
+// Karte 0 (VIER) ist der Anker: alle anderen ziehen sich auf sie zusammen
+const anker = (f: number): Pose => radPose(PLATZ.indexOf(0), radK(Math.min(f, FLUG)));
+const flugPose = (f: number): Pose => {
+  const t = inOut(p(f, FLUG, FLUG_D));
+  const ps = lerpPose(anker(FLUG), stapelPose(0), t);
+  return { ...ps, ry: t < 0.5 ? 180 * t : 180 * t - 180 }; // halbe Drehung: Kante → Rückseite = Marke
+};
+// Rad → zusammenziehen → Flug; Schichten 1–3 gleiten nach der Landung hinter der Marke hervor
+const einlaufPose = (platz: number, i: number | null, f: number): Pose => {
+  if (f < KONV) return radPose(platz, radK(f));
+  if (i === 0) return f < FLUG ? anker(f) : flugPose(f);
+  if (f < FLUG) return lerpPose(radPose(platz, radK(f)), anker(f), heavy(p(f, KONV, KONV_D)));
+  if (i === null) return flugPose(f);
   const q = Math.max(0, i - vorrueck(f));
-  let ps = zu <= 0 ? rad : lerpPose(rad, stapelPose(q), zu);
-  const fa = fallT(i, f);
-  if (fa > 0) ps = { ...ps, cy: ps.cy + 1400 * fa, rot: ps.rot + (i ? -9 : 9) * fa, z: ps.z + 5 };
-  const flach = inOut(p(f, T.liegt - 14, 34));
-  if (flach > 0) ps = lerpPose(ps, schichtPose(i, f), flach);
-  return ps;
+  return lerpPose(flugPose(f), stapelPose(q), heavy(p(f, LANDUNG + (i - 1) * 3, 16)));
 };
 
-const extraPose = (platz: number, f: number): Pose => {
-  const weg = easeIn(p(f, T.schliessen - 4, 26));
-  const ps = radPose(platz, radK(f), 5 * weg);
-  return { ...ps, op: 1 - p(f, T.schliessen + 10, 12) };
+const schichtKartePose = (i: number, f: number): Pose => {
+  if (f >= T.und) return spaetPose(i, f);
+  let ps = einlaufPose(PLATZ.indexOf(i), i, f);
+  const fa = fallT(i, f);
+  if (fa > 0) ps = { ...ps, cy: ps.cy + 1400 * fa, rot: ps.rot + (i ? -9 : 9) * fa, z: ps.z + 5 };
+  return ps;
 };
+// ab «Und»: Knopf-Stapel (Karte 2 + Glas) → Lichtpunkt; Glas fällt flach ins Spotlight; 1–3 kommen zum Sturz zurück
+const spaetPose = (i: number, f: number): Pose => {
+  if (f < PUNKT && i >= 2) {
+    const stapel = stapelPose(Math.max(0, i - vorrueck(f)));
+    return lerpPose(stapel, { cx: 540, cy: 1020, w: 30, h: 30, rot: 0, rx: 0, op: 1, z: stapel.z }, inOut(p(f, T.und, 10)));
+  }
+  if (i < 3) return f < ZURUECK ? VERSTECKT : schichtPose(i, f);
+  if (f < GLAS_FALL) return VERSTECKT;
+  const ps = schichtPose(3, f);
+  return { ...ps, cy: ps.cy - 1500 * (1 - heavy(p(f, GLAS_FALL, 15))) };
+};
+
+const extraPose = (platz: number, f: number): Pose => einlaufPose(platz, null, f);
 
 // ---------- Inhalte der Website-Karten im Rad ----------
 const Nav: React.FC<{ hell?: boolean }> = ({ hell }) => (
@@ -227,10 +251,9 @@ const EXTRA_ART: Record<string, React.CSSProperties> = {
 
 // ---------- Inhalte der Schicht-Karten ----------
 const VierInhalt: React.FC<{ f: number }> = ({ f }) => {
-  const weg = inOut(p(f, T.schliessen, 18));
   const puls = 1 + 0.05 * Math.max(0, 1 - Math.abs(f - T.vier - 2) / 7);
   return (
-    <div style={{ position: "absolute", left: 0, top: 0, width: 820, height: 520, opacity: 1 - weg }}>
+    <div style={{ position: "absolute", left: 0, top: 0, width: 820, height: 520 }}>
       <div style={{ position: "absolute", left: 44, top: 40, ...zeile(36, "rgba(255,255,255,.92)") }}>Jede gute Website hat</div>
       <div style={{ position: "absolute", right: 46, top: 6, ...wortDunkel(360, 9), transform: `scale(${puls})`, transformOrigin: "100% 30%" }}>4</div>
       <div style={{ position: "absolute", left: 40, bottom: 44, ...wortDunkel(84, 5) }}>Schichten.</div>
@@ -249,9 +272,9 @@ const FotoKarte: React.FC = () => (
 );
 
 const MarkeInhalt: React.FC<{ f: number }> = ({ f }) => {
-  const eins = p(f, T.eins, 8);
+  const eins = p(f, MARKE_AN + 1, 8);
   const stempel = feder(f, T.marke, 11, 180, 0.7);
-  const kachelEin = feder(f, T.eins + 10, 13, 120, 1);
+  const kachelEin = feder(f, MARKE_AN + 6, 13, 120, 1);
   const hin = easeIn(p(f, T.flip, T.farben - T.flip));
   const zurueck = heavy(p(f, T.farben, 8));
   const nachFlip = f >= T.farben;
@@ -401,10 +424,9 @@ const KnopfInhalt: React.FC<{ f: number }> = ({ f }) => {
 
 const NieInhalt: React.FC<{ f: number }> = ({ f }) => {
   const t = heavy(p(f, T.nie - 4, 12));
-  const weg = p(f, T.schliessen, 10);
   const woerter: [string, number][] = [["Die", T.wichtigste], ["wichtigste", T.wichtigste + 3], ["siehst", T.siehst], ["du", T.siehst + 9]];
   return (
-    <div style={{ position: "absolute", left: 0, top: 0, width: 820, height: 520, opacity: 1 - weg }}>
+    <div style={{ position: "absolute", left: 0, top: 0, width: 820, height: 520 }}>
       <div style={{ position: "absolute", left: 44, top: 40, ...zeile(36), display: "flex", gap: 11 }}>
         {woerter.map(([w, z]) => {
           const e = heavy(p(f, z, 9));
@@ -418,23 +440,23 @@ const NieInhalt: React.FC<{ f: number }> = ({ f }) => {
 
 const LABEL = ["Marke", "Struktur", "Knopf", "Fundament"];
 const SchichtInhalt: React.FC<{ i: number; f: number }> = ({ i, f }) => {
-  const imStapel = p(f, T.schliessen + 10, 20);
+  const imStapel = f >= MARKE_AN ? 1 : 0; // Wechsel, während Karte 0 auf der Kante steht
   const q = Math.max(0, i - vorrueck(f));
   const vorne = klemm(1 - q * 1.6); // Karte liegt vorne → volle Szene
-  const flach = p(f, T.liegt - 12, 14);
+  const flach = f >= PUNKT ? 1 : 0; // ab dem Lichtpunkt nur noch flache Schichten
   const dunkel = i === 0 || i === 2;
   const streifen = imStapel * (1 - vorne) * (1 - flach);
-  const glasLabel = i === 3 ? p(f, T.darunter, 10) * (1 - p(f, T.schnell + 8, 10) * (1 - p(f, 800, 12))) : 1;
+  const glasLabel = i === 3 ? 1 - p(f, T.schnell + 8, 10) * (1 - p(f, 800, 12)) : 1;
   return (
     <>
-      {i === 0 && <VierInhalt f={f} />}
-      {i === 3 && <NieInhalt f={f} />}
+      {i === 0 && f < MARKE_AN && <VierInhalt f={f} />}
+      {i === 3 && f < MARKE_AN && <NieInhalt f={f} />}
       {/* Rad-Inhalte der Schicht-Karten (fallen beim Schliessen weg) */}
       {i === 1 && <div style={{ position: "absolute", left: 0, top: 0, width: 820, height: 520, opacity: 1 - imStapel }}><Nav /><StrukturVorschau /></div>}
       {i === 2 && <div style={{ position: "absolute", left: 0, top: 0, width: 820, height: 520, opacity: 1 - imStapel }}><Nav hell /><div style={{ position: "absolute", left: 120, top: 180 }}><Knopf3D w={580} text="Probetraining buchen" /></div></div>}
       {/* Szene, wenn die Karte vorne liegt */}
       <div style={{ position: "absolute", inset: 0, opacity: vorne * imStapel * (1 - flach) }}>
-        {i === 0 && f >= T.eins - 2 && <MarkeInhalt f={f} />}
+        {i === 0 && f >= MARKE_AN && <MarkeInhalt f={f} />}
         {i === 1 && f >= T.zwei - 4 && <StrukturInhalt f={f} />}
         {i === 2 && f >= T.drei - 4 && <KnopfInhalt f={f} />}
       </div>
@@ -469,7 +491,7 @@ const KartenGrund: Record<KartenArt, string> = {
 const KartenRahmen: React.FC<{ ps: Pose; glas?: boolean; grund: string; f: number; dunkleWelt: number; children: React.ReactNode }> = ({ ps, glas, grund, f, dunkleWelt, children }) => (
   <div style={{
     position: "absolute", left: ps.cx - ps.w / 2, top: ps.cy - ps.h / 2, width: ps.w, height: ps.h, borderRadius: 34, overflow: "hidden", opacity: ps.op,
-    transform: `rotate(${ps.rot}deg) rotateX(${ps.rx}deg)`,
+    transform: `rotate(${ps.rot}deg) rotateY(${ps.ry ?? 0}deg) rotateX(${ps.rx}deg)`,
     boxShadow: glas
       ? `0 30px 60px rgba(40,42,60,.14), inset 0 0 0 2px rgba(255,255,255,.85), inset 0 2px 0 #fff, 0 0 ${120 * dunkleWelt}px rgba(214,200,255,${0.55 * dunkleWelt})`
       : "0 40px 70px rgba(40,42,60,.30), 0 8px 18px rgba(40,42,60,.18), inset 0 2px 0 rgba(255,255,255,.25)",
@@ -494,6 +516,25 @@ const Ebene: React.FC<{ f: number; start: number; y: number; label: string; chil
       <div style={{ ...mono(22, "rgba(20,18,58,.55)") }}>{label}</div>
       <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 18, ...zeile(44), fontWeight: 800 }}>{children}</div>
     </div>
+  );
+};
+
+// Knopf-Stapel → heller Punkt → schiesst nach oben (wird zum Spotlight)
+const Lichtpunkt: React.FC<{ f: number }> = ({ f }) => {
+  if (f < T.und + 3 || f >= PUNKT + 9) return null;
+  const zu = inOut(p(f, T.und, 12));
+  const an = p(f, T.und + 2, 5);
+  const schuss = easeIn(p(f, PUNKT, 8));
+  const d = mix(320, 66, zu);
+  const w = d * (1 - 0.45 * schuss);
+  const h = d + 300 * schuss; // Lichtspur beim Hochschiessen
+  const cy = 1020 - 1750 * schuss;
+  return (
+    <div style={{
+      position: "absolute", left: 540 - w / 2, top: cy - h / 2, width: w, height: h, borderRadius: 999, opacity: an,
+      background: "radial-gradient(closest-side, #fff 0%, #fff 45%, rgba(236,228,255,.85) 70%, rgba(236,228,255,0) 100%)",
+      boxShadow: `0 0 ${30 + 20 * zu}px ${8 + 8 * zu}px rgba(255,255,255,.9), 0 0 ${90 + 50 * zu}px ${24 + 20 * zu}px rgba(150,110,255,${0.45 + 0.4 * zu})`,
+    }} />
   );
 };
 
@@ -571,14 +612,25 @@ const KAMERA = flussKamera(WEGE, R02_DAUER, { glaettung: 9, drift: 0.008 });
 // ======================================================================
 const Welten: React.FC<{ f: number }> = ({ f }) => {
   const raster = p(f, T.fall1, 14) * (1 - p(f, T.fall2, 14));
-  const baender = p(f, T.fall2, 14) * (1 - p(f, T.und + 10, 20));
-  const violett = p(f, T.und + 10, 26);
+  const baender = p(f, T.fall2, 14);
+  const spot = heavy(p(f, SPOT, 26));
+  const voll = f >= SPOT + 26;
+  const a = 30 + 900 * spot; // halbe Breite oben (Lichtquelle)
+  const b = 160 + 1400 * spot; // halbe Breite unten
+  const kegel = (k: number) => `polygon(${540 - a * k}px -80px, ${540 + a * k}px -80px, ${540 + b * k}px 2000px, ${540 - b * k}px 2000px)`;
+  const strahl = f < SPOT ? 0 : mix(1, 0.18, p(f, SPOT + 22, 40));
   return (
     <>
-      <Welt ton="lavendel" licht={0.15 + 0.7 * (0.5 + 0.5 * Math.sin(f / 70))} />
-      <AbsoluteFill style={{ opacity: raster }}><Welt ton="raster" licht={0.5 + 0.4 * Math.sin(f / 60)} phase={f / 30} /></AbsoluteFill>
-      <AbsoluteFill style={{ opacity: baender }}><Welt ton="baender" licht={0.4} phase={Math.sin((f - T.fall2) / 28) * 1.4} /></AbsoluteFill>
-      <AbsoluteFill style={{ opacity: violett }}><Welt ton="violett" licht={0.5 + 0.45 * Math.sin(f / 55)} /></AbsoluteFill>
+      {!voll && <Welt ton="lavendel" licht={0.15 + 0.7 * (0.5 + 0.5 * Math.sin(f / 70))} />}
+      {!voll && <AbsoluteFill style={{ opacity: raster }}><Welt ton="raster" licht={0.5 + 0.4 * Math.sin(f / 60)} phase={f / 30} /></AbsoluteFill>}
+      {!voll && <AbsoluteFill style={{ opacity: baender }}><Welt ton="baender" licht={0.4} phase={Math.sin((f - T.fall2) / 28) * 1.4} /></AbsoluteFill>}
+      {f >= SPOT && (
+        <AbsoluteFill style={{ clipPath: voll ? undefined : kegel(1) }}>
+          <Welt ton="violett" licht={0.5 + 0.45 * Math.sin(f / 55)} />
+          {/* Lichtkegel des Spotlights */}
+          <AbsoluteFill style={{ clipPath: kegel(0.55), background: "linear-gradient(180deg, rgba(236,228,255,.5) 0%, rgba(236,228,255,.16) 45%, rgba(236,228,255,0) 80%)", opacity: strahl }} />
+        </AbsoluteFill>
+      )}
     </>
   );
 };
@@ -601,8 +653,8 @@ const KopfDunkel: React.FC<{ f: number }> = ({ f }) => {
   const z = zeile(50, "rgba(255,255,255,.92)");
   return (
     <>
-      <Block f={f} von={T.und} bis={T.schnell - 4}>
-        <div style={z}><Wort f={f} t={T.und} style={{}}>Und</Wort><Wort f={f} t={T.und + 7} style={{}}>vier?</Wort><Wort f={f} t={T.liegt} style={{}}>Liegt</Wort></div>
+      <Block f={f} von={SPOT + 4} bis={T.schnell - 4}>
+        <div style={z}><Wort f={f} t={SPOT + 4} style={{}}>Und</Wort><Wort f={f} t={SPOT + 10} style={{}}>vier?</Wort><Wort f={f} t={T.liegt + 1} style={{}}>Liegt</Wort></div>
         <Stempel f={f} t={T.darunter} style={{ ...wortDunkel(124, 8), marginTop: 8 }}>Darunter.</Stempel>
       </Block>
       <Block f={f} von={T.schnell} bis={T.laedt - 4}>
@@ -743,26 +795,32 @@ const WeissTeil: React.FC<{ f: number }> = ({ f }) => {
 export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ stimme = true, effekte = true }) => {
   const f = useCurrentFrame();
   const kam = KAMERA.bei(f);
-  const dunkleWelt = p(f, T.und + 10, 26);
+  const dunkleWelt = p(f, SPOT, 26);
 
   // alle Karten mit Pose sammeln und nach Tiefe zeichnen
   const karten: { key: string; ps: Pose; el: React.ReactNode }[] = [];
-  if (f < T.schliessen + 30) {
+  if (f < FLUG) {
+    // nach dem Zusammenziehen liegen die Extras deckungsgleich unter Karte 0 → nicht mehr gezeichnet
     PLATZ.forEach((id, platz) => {
       if (typeof id !== "string") return;
       const ps = extraPose(platz, f);
-      if (ps.op <= 0.01) return;
-      karten.push({ key: id, ps: { ...ps, z: ps.z - (f >= T.schliessen - 4 ? 200 : 0) }, el: <KartenRahmen ps={ps} grund={EXTRA_ART[id].background as string} f={f} dunkleWelt={0}><ExtraInhalt id={id} /></KartenRahmen> });
+      karten.push({ key: id, ps, el: <KartenRahmen ps={ps} grund={EXTRA_ART[id].background as string} f={f} dunkleWelt={0}><ExtraInhalt id={id} /></KartenRahmen> });
     });
   }
   [0, 1, 2, 3].forEach((i) => {
     const ps = schichtKartePose(i, f);
-    if (ps.cy > 3200) return;
+    if (ps.cy > 3200 || ps.cy < -3000) return;
     karten.push({ key: `s${i}`, ps, el: <KartenRahmen ps={ps} glas={i === 3} grund={KartenGrund[ARTEN[i]]} f={f} dunkleWelt={dunkleWelt}><SchichtInhalt i={i} f={f} /></KartenRahmen> });
   });
-  // Zeichenreihenfolge: im Rad nach Winkel (untere liegen oben); Glas liegt beim «NIE» oben; im Stapel vorne zuletzt
+  // Zeichenreihenfolge: im Rad nach Winkel (mittlere liegt oben); ab dem Zusammenziehen Karte 0 zuoberst;
+  // im Stapel vorne zuletzt; flach liegend nach Höhe
   const schichtZ = (k: string) => (k.startsWith("s") ? -Number(k.slice(1)) : -200);
-  karten.sort((a, b) => (f >= T.schliessen + 6 && f < T.liegt - 14 ? schichtZ(a.key) - schichtZ(b.key) : a.ps.z - b.ps.z));
+  const rang = (k: { key: string; ps: Pose }) => {
+    if (f < KONV || f >= T.liegt - 14) return k.ps.z;
+    if (k.key === "s0") return 1e6;
+    return f < FLUG ? k.ps.z : schichtZ(k.key);
+  };
+  karten.sort((a, b) => rang(a) - rang(b));
 
   return (
     <AbsoluteFill style={{ background: r02.studio }}>
@@ -773,10 +831,11 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ sti
           <Welten f={f} />
           <AbsoluteFill style={{ transform: kameraCss(kam), transformOrigin: "0 0" }}>
             {/* Bodenschatten des Stapels */}
-            <div style={{ position: "absolute", left: 150, top: 1470, width: 780, height: 90, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(40,42,60,.35), transparent)", filter: "blur(10px)", opacity: p(f, T.schliessen + 10, 20) * (1 - p(f, T.liegt - 10, 16)) }} />
+            <div style={{ position: "absolute", left: 150, top: 1470, width: 780, height: 90, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(40,42,60,.35), transparent)", filter: "blur(10px)", opacity: p(f, LANDUNG - 8, 12) * (1 - inOut(p(f, T.und, 12))) }} />
             <AbsoluteFill style={{ perspective: 2600 }}>
               {karten.map((k) => <React.Fragment key={k.key}>{k.el}</React.Fragment>)}
             </AbsoluteFill>
+            <Lichtpunkt f={f} />
             <GlasHeld f={f} />
           </AbsoluteFill>
           <KopfDunkel f={f} />
@@ -793,7 +852,9 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ sti
           <Effekt nr="papier-02" bei={T.vier} vol={0.35} />
           <Effekt nr="swish-06" bei={T.dreh + 14} vor={2} vol={0.26} />
           {/* Stapel + Marke (wie Stiltest) */}
-          <Effekt nr="papier-01" bei={T.schliessen + 28} vol={0.42} />
+          <Effekt nr="neu-quick-air-swoosh-li-2" bei={KONV + 8} vor={2} vol={0.3} />
+          <Effekt nr="swish-06" bei={MARKE_AN} vor={1} vol={0.22} />
+          <Effekt nr="papier-01" bei={LANDUNG} vol={0.42} />
           <Effekt nr="swish-06" bei={T.farben} vor={1} vol={0.35} />
           <Effekt nr="papier-05" bei={T.farben + 12} vol={0.35} />
           <Effekt nr="papier-04" bei={T.schriften + 6} vol={0.3} />
@@ -805,8 +866,10 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ sti
           <Effekt nr="klick-01" bei={T.anrufen} vol={0.25} />
           <Effekt nr="swish-06" bei={T.buchen + 4} vor={1} vol={0.3} />
           <Effekt nr="pop-04" bei={T.fertig} vol={0.18} />
-          {/* Rücklauf, Schichten legen sich, Glas */}
-          <Effekt nr="neu-quick-air-swoosh-li-1" bei={T.und + 10} vol={0.35} />
+          {/* Lichtpunkt → Spotlight, Glas fällt ins Licht */}
+          <Effekt nr="neu-quick-air-swoosh-li-1" bei={PUNKT - 2} vol={0.28} />
+          <Effekt nr="neu-fast-whoosh-transition" bei={PUNKT + 6} vor={2} vol={0.22} />
+          <Effekt nr="neu-heavy-studio-light-s-4" bei={SPOT + 1} vol={0.4} />
           <Effekt nr="neu-heavy-cloth-swoosh-1" bei={T.liegt + 6} vol={0.3} />
           <Effekt nr="neu-cloth-swish-jacket-2" bei={T.schnell + 4} vol={0.2} />
           <Effekt nr="swish-06" bei={T.laedt + 4} vor={1} vol={0.25} />
