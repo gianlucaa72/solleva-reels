@@ -52,7 +52,7 @@ const KONV = T.schliessen - 2, KONV_D = 21, FLUG = KONV + KONV_D, FLUG_D = 18, L
 const flugT = (f: number) => fortschritt(f, FLUG, FLUG_D, kurve.heavy);
 const MARKE_AN = (() => { let f = FLUG; while (flugT(f) < 0.5) f++; return f; })();
 // v2 Fix 2: Knopf-Stapel zieht sich zum Lichtpunkt zusammen (0,4 s), Punkt schiesst hoch, wird zum Spotlight, Glas fällt hinein
-const PUNKT = T.und + 12, SPOT = PUNKT + 6, GLAS_FALL = T.darunter - 15, ZURUECK = 794;
+const PUNKT = T.und + 8, SPOT = PUNKT + 5, SPOT_D = 11, GLAS_FALL = T.darunter - 15, ZURUECK = 794;
 // v2 Prompt 3: MARKE → Lichtlinie (0,3 s) → Pause → Linie reisst auf, Struktur im Spalt (0,5 s, Whip)
 const LINIE_ZU = T.fall1 - 6, LINIE = LINIE_ZU + 9, REISS = LINIE + 5, REISS_D = 15, LINIE_Y = 1000;
 // v2 Prompt 8.2: Struktur → Knopf ohne Kartentausch: Kacheln saugen sich zusammen (0,4 s), die Kachel morpht
@@ -151,7 +151,7 @@ const schichtKartePose = (i: number, f: number): Pose => {
 const spaetPose = (i: number, f: number): Pose => {
   if (f < PUNKT && i >= 2) {
     const stapel = stapelPose(Math.max(0, i - vorrueck(f)));
-    return lerpPose(stapel, { cx: 540, cy: 1020, w: 30, h: 30, rot: 0, rx: 0, op: 1, z: stapel.z }, inOut(p(f, T.und, 10)));
+    return lerpPose(stapel, { cx: 540, cy: 1020, w: 30, h: 30, rot: 0, rx: 0, op: 1, z: stapel.z }, inOut(p(f, T.und, PUNKT - T.und)));
   }
   if (i < 3) return f < ZURUECK ? VERSTECKT : schichtPose(i, f);
   if (f < GLAS_FALL) return VERSTECKT;
@@ -585,10 +585,10 @@ const Ebene: React.FC<{ f: number; start: number; y: number; label: string; chil
 
 // Knopf-Stapel → heller Punkt → schiesst nach oben (wird zum Spotlight)
 const Lichtpunkt: React.FC<{ f: number }> = ({ f }) => {
-  if (f < T.und + 3 || f >= PUNKT + 9) return null;
-  const zu = inOut(p(f, T.und, 12));
-  const an = p(f, T.und + 2, 5);
-  const schuss = easeIn(p(f, PUNKT, 8));
+  if (f < T.und + 2 || f >= SPOT + 1) return null;
+  const zu = inOut(p(f, T.und, PUNKT - T.und));
+  const an = p(f, T.und + 1, 4);
+  const schuss = easeIn(p(f, PUNKT, SPOT - PUNKT));
   const d = mix(320, 66, zu);
   const w = d * (1 - 0.45 * schuss);
   const h = d + 300 * schuss; // Lichtspur beim Hochschiessen
@@ -596,8 +596,8 @@ const Lichtpunkt: React.FC<{ f: number }> = ({ f }) => {
   return (
     <div style={{
       position: "absolute", left: 540 - w / 2, top: cy - h / 2, width: w, height: h, borderRadius: 999, opacity: an,
-      background: "radial-gradient(closest-side, #fff 0%, #fff 45%, rgba(236,228,255,.85) 70%, rgba(236,228,255,0) 100%)",
-      boxShadow: `0 0 ${30 + 20 * zu}px ${8 + 8 * zu}px rgba(255,255,255,.9), 0 0 ${90 + 50 * zu}px ${24 + 20 * zu}px rgba(150,110,255,${0.45 + 0.4 * zu})`,
+      background: "radial-gradient(closest-side, #FBF9FF 0%, #E6DCFF 38%, rgba(184,156,255,.9) 68%, rgba(184,156,255,0) 100%)",
+      boxShadow: `0 0 ${30 + 20 * zu}px ${8 + 8 * zu}px rgba(214,200,255,.85), 0 0 ${90 + 50 * zu}px ${24 + 20 * zu}px rgba(138,98,242,${0.5 + 0.4 * zu})`,
     }} />
   );
 };
@@ -741,8 +741,8 @@ const Welten: React.FC<{ f: number; kam: { s: number; cx: number; cy: number; ro
   const rasterClip = f < REISS || f >= TINTE + TINTE_D + 4 ? null : f < REISS + REISS_D ? spaltPolygon(f, aufBild) : undefined;
   const [kx, ky] = aufBild(90 + TINTE_MITTE.x, 600 + TINTE_MITTE.y); // Kachel-Mitte auf dem Bildschirm
   const baenderClip = f < TINTE ? null : f < TINTE + TINTE_D + 4 ? `circle(${(2400 * fortschritt(f, TINTE, TINTE_D + 4, kurve.heavy)).toFixed(1)}px at ${kx.toFixed(1)}px ${ky.toFixed(1)}px)` : undefined;
-  const spot = heavy(p(f, SPOT, 26));
-  const voll = f >= SPOT + 26;
+  const spot = heavy(p(f, SPOT, SPOT_D));
+  const voll = f >= SPOT + SPOT_D;
   const a = 30 + 900 * spot; // halbe Breite oben (Lichtquelle)
   const b = 160 + 1400 * spot; // halbe Breite unten
   const kegel = (k: number) => `polygon(${540 - a * k}px -80px, ${540 + a * k}px -80px, ${540 + b * k}px 2000px, ${540 - b * k}px 2000px)`;
@@ -751,7 +751,7 @@ const Welten: React.FC<{ f: number; kam: { s: number; cx: number; cy: number; ro
     <>
       {!voll && <Welt ton="lavendel" licht={0.15 + 0.7 * (0.5 + 0.5 * Math.sin(f / 70))} />}
       {!voll && rasterClip !== null && <AbsoluteFill style={{ opacity: raster, clipPath: rasterClip }}><Welt ton="raster" licht={0.5 + 0.4 * Math.sin(f / 60)} phase={f / 30} /></AbsoluteFill>}
-      {!voll && baenderClip !== null && <AbsoluteFill style={{ clipPath: baenderClip }}><Welt ton="baender" licht={0.4} phase={Math.sin((f - T.fall2) / 28) * 1.4} /></AbsoluteFill>}
+      {!voll && baenderClip !== null && <AbsoluteFill style={{ clipPath: baenderClip }}><Welt ton="nacht" licht={0.5 + 0.4 * Math.sin(f / 60)} /></AbsoluteFill>}
       {f >= SPOT && (
         <AbsoluteFill style={{ clipPath: voll ? undefined : kegel(1) }}>
           <Welt ton="violett" licht={0.5 + 0.45 * Math.sin(f / 55)} />
@@ -1091,7 +1091,7 @@ const UEBERGAENGE: { a: number; b: number }[] = [
   { a: KONV, b: LANDUNG }, // 1 Fächer → Marke
   { a: LINIE_ZU, b: REISS + REISS_D }, // 2 Riss Marke → Struktur
   { a: SAUG, b: TAUSCH }, // 3 Struktur → Knopf
-  { a: T.und, b: SPOT + 26 }, // 4 Lichtpunkt → Spotlight
+  { a: T.und, b: SPOT + SPOT_D }, // 4 Lichtpunkt → Spotlight
   { a: SCHWARZ, b: T.schnitt + 22 }, // 5 Fällt → Weiss
   { a: WISCH, b: WISCH + WISCH_D }, // 6 Lichtlinien-Wisch
   { a: ENDE, b: ENDE + ENDE_D }, // 7 Endkarte
@@ -1111,7 +1111,7 @@ const fahrt = (f: number) => {
   // Riss: Linie öffnet sich vertikal → Kamera neigt sich leicht nach hinten und fährt hinein
   const riss = glocke(f, LINIE_ZU, REISS + REISS_D + 6);
   // Spotlight: Punkt schiesst hoch → Kamera neigt sich nach oben und folgt
-  const spot = glocke(f, T.und - 2, SPOT + 22);
+  const spot = glocke(f, T.und - 2, SPOT + SPOT_D + 6);
   // Weiss: Kamera kommt nach dem Schnitt geneigt an und setzt sich (Land-Kurve)
   const weiss = f >= T.schnitt ? 1 - fortschritt(f, T.schnitt, 24, kurve.land) : 0;
   const rx = 3.2 * riss - 3.5 * spot + 4 * weiss;
@@ -1214,7 +1214,7 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ sti
           <Effekt nr="pop-04" bei={TOAST + 3} vol={0.2} />
           {/* Lichtpunkt → Spotlight, Glas fällt ins Licht */}
           <Effekt nr="neu-quick-air-swoosh-li-1" bei={PUNKT - 2} vol={0.28} />
-          <Effekt nr="neu-fast-whoosh-transition" bei={PUNKT + 6} vor={2} vol={0.22} />
+          <Effekt nr="neu-fast-whoosh-transition" bei={PUNKT + 3} vor={2} vol={0.22} />
           <Effekt nr="neu-heavy-studio-light-s-4" bei={SPOT + 1} vol={0.4} />
           <Effekt nr="neu-heavy-cloth-swoosh-1" bei={T.liegt + 6} vol={0.3} />
           <Effekt nr="neu-cloth-swish-jacket-2" bei={T.schnell + 4} vol={0.2} />
