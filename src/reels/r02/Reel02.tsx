@@ -789,17 +789,25 @@ const Faellt: React.FC<{ f: number }> = ({ f }) => {
 // ======================================================================
 // Weiss (Ref. C): Punkt → Kapseln, «ZUSAMMEN», «ANFRAGEN.» → Handy, Endkarte
 // ======================================================================
-const KAPSELN: { text: string; t: number }[] = [
-  { text: "Marke", t: T.erst + 2 }, { text: "Struktur", t: T.alle + 1 }, { text: "Knopf", t: T.vier2 + 2 }, { text: "Fundament", t: T.zusammen + 2 },
-];
-const KapselR02: React.FC<{ text: string; y: number; f: number; t: number }> = ({ text, y, f, t }) => {
-  const punkt = feder(f, t - 6, 12, 200, 0.6);
-  const zieh = inOut(p(f, t, 10));
+// v2 Prompt 4: Aufprall → Kamera-Ruck → 3 Frames fast Schwarz → hart Weiss: lila Punkt pulsiert,
+// wird zum Plus-Knopf; jeder Klick (95 %, federt zurück) schiebt eine Pille heraus, die älteren rücken hoch.
+const AUFPRALL = T.faellt - 2 + Math.round(Math.sqrt((2 * (1250 + 260)) / 5200) * FPS); // «Fällt.» schlägt auf
+const SCHWARZ = T.schnitt - 3;
+const PLUS = T.schnitt + 4; // Punkt wird zum Plus-Knopf
+const KLICKS = [T.schnitt + 13, T.schnitt + 19, T.vier2 + 2, T.zusammen + 2];
+const PILLEN = ["Marke", "Struktur", "Knopf", "Fundament"];
+const KNOPF_Y = 1250, PILLE_0 = KNOPF_Y - 60 - 36 - 55, PILLE_ABSTAND = 140;
+const ruck = (f: number) => {
+  const r: Record<number, [number, number, number]> = { 0: [0, 22, 0.5], 1: [-6, -12, -0.3], 2: [3, 5, 0.1] };
+  const z = r[f - AUFPRALL];
+  return z ? `translate(${z[0]}px, ${z[1]}px) rotate(${z[2]}deg) scale(1.03)` : undefined;
+};
+const KapselR02: React.FC<{ text: string; cy: number; s: number; zieh: number; f: number; t: number }> = ({ text, cy, s, zieh, f, t }) => {
   const textE = p(f, t + 6, 8);
   const w = mix(110, 640, zieh);
   return (
     <div style={{
-      position: "absolute", left: (1080 - w) / 2, top: y, width: w, height: 110, borderRadius: 55, transform: `scale(${punkt})`,
+      position: "absolute", left: (1080 - w) / 2, top: cy - 55, width: w, height: 110, borderRadius: 55, transform: `scale(${s})`,
       background: zieh < 0.5 ? r02.violett : "#fff", border: `3px solid ${r02.violett}`, overflow: "hidden",
       boxShadow: "0 24px 40px rgba(40,30,90,.16), 0 0 0 10px rgba(169,139,255,.14)", display: "flex", alignItems: "center", justifyContent: "center", gap: 20,
     }}>
@@ -810,6 +818,36 @@ const KapselR02: React.FC<{ text: string; y: number; f: number; t: number }> = (
         </>
       )}
     </div>
+  );
+};
+const PlusPillen: React.FC<{ f: number }> = ({ f }) => {
+  const wird = fortschritt(f, PLUS, 8, kurve.heavy);
+  const puls = 1 + 0.6 * Math.sin(Math.PI * p(f, T.schnitt + 1, 6)) * (1 - wird);
+  const by = mix(960, KNOPF_Y, wird);
+  const d = mix(46, 130, wird);
+  let druck = 1;
+  KLICKS.forEach((c) => {
+    const tc = f - c;
+    if (tc >= 0 && tc < 2) druck = mix(1, 0.95, (tc + 1) / 2);
+    else if (tc >= 2 && tc < 16) druck = 0.95 + 0.05 * feder(f, c + 2, 9, 260, 0.6);
+  });
+  return (
+    <>
+      {KLICKS.map((c, j) => {
+        if (f < c) return null;
+        const raus = fortschritt(f, c, 9, kurve.land);
+        const hoch = KLICKS.slice(j + 1).reduce((sum, m) => sum + fortschritt(f, m, 8, kurve.heavy), 0);
+        return <KapselR02 key={j} text={PILLEN[j]} cy={mix(by, PILLE_0, raus) - PILLE_ABSTAND * hoch} s={mix(0.4, 1, raus)} zieh={fortschritt(f, c + 3, 10, kurve.land)} f={f} t={c + 3} />;
+      })}
+      <div style={{
+        position: "absolute", left: 540 - d / 2, top: by - d / 2, width: d, height: d, borderRadius: d / 2, transform: `scale(${puls * druck})`,
+        background: `linear-gradient(180deg, #8A62F2, ${r02.violett})`, boxShadow: `0 ${20 * wird}px ${40 * wird}px rgba(60,30,160,.35), inset 0 3px 0 rgba(255,255,255,${0.35 * wird})`,
+      }}>
+        {/* Plus wächst aus der Mitte */}
+        <div style={{ position: "absolute", left: d / 2 - 22 * wird, top: d / 2 - 4 * wird, width: 44 * wird, height: 8 * wird, borderRadius: 4, background: "#fff" }} />
+        <div style={{ position: "absolute", left: d / 2 - 4 * wird, top: d / 2 - 22 * wird, width: 8 * wird, height: 44 * wird, borderRadius: 4, background: "#fff" }} />
+      </div>
+    </>
   );
 };
 
@@ -840,7 +878,7 @@ const WeissTeil: React.FC<{ f: number }> = ({ f }) => {
         </Block>
         {/* Kapseln, die sich ins Handy falten */}
         <div style={{ position: "absolute", inset: 0, transform: `translateY(${zuHandy * 260}px) scale(${1 - 0.7 * zuHandy})`, transformOrigin: "540px 1000px", opacity: 1 - zuHandy }}>
-          {KAPSELN.map((c, j) => <KapselR02 key={c.text} text={c.text} y={680 + j * 150} f={f} t={c.t} />)}
+          <PlusPillen f={f} />
         </div>
         {f >= T.anfragen - 2 && (
           <div style={{ position: "absolute", left: 540 - 190, top: 640, transform: `translateY(${(1 - handy) * 600}px) rotate(${mix(-8, 0, handy)}deg)` }}>
@@ -917,7 +955,7 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ sti
       <Schriften />
       <SchriftenR04 />
       {f < T.schnitt && (
-        <>
+        <AbsoluteFill style={{ transform: ruck(f) }}>
           <Welten f={f} kam={kam} />
           <AbsoluteFill style={{ transform: kameraCss(kam), transformOrigin: "0 0" }}>
             {stapelStil(f) !== null && <AbsoluteFill style={stapelStil(f)!}>
@@ -933,8 +971,9 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ sti
           </AbsoluteFill>
           <KopfDunkel f={f} />
           <Faellt f={f} />
-        </>
+        </AbsoluteFill>
       )}
+      {f >= SCHWARZ && f < T.schnitt && <AbsoluteFill style={{ background: "#07060F" }} />}
       <WeissTeil f={f} />
       <Filmlook vignette={f < T.schnitt ? 0.18 : 0.08} />
       {stimme && <Audio src={staticFile("assets/r02/stimme/take-b-pause.mp3")} />}
@@ -971,9 +1010,12 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ sti
           {/* Glas gleitet raus, Sturz */}
           <Effekt nr="whoosh-01" bei={T.fehlt + 16} vol={0.3} />
           <Effekt nr="papier-05" bei={T.faellt + 6} vol={0.5} />
-          <Effekt nr="neu-soft-cinematic-boom-1" bei={T.faellt + 13} vol={0.3} />
+          <Effekt nr="neu-soft-cinematic-boom-1" bei={AUFPRALL} vol={0.34} />
           {/* Weiss */}
-          <Effekt nr="swish-01" bei={T.erst} vol={0.18} />
+          <Effekt nr="pop-04" bei={T.schnitt + 1} vol={0.14} />
+          <Effekt nr="klick-02" bei={KLICKS[0]} vol={0.16} />
+          <Effekt nr="swish-01" bei={KLICKS[1] + 2} vol={0.14} />
+          <Effekt nr="pop-04" bei={KLICKS[3] + 3} vol={0.16} />
           <Effekt nr="whoosh-02" bei={T.anfragen + 4} vor={2} vol={0.28} />
           <Effekt nr="pop-04" bei={T.anfragen + 9} vol={0.16} />
           <Effekt nr="papier-02" bei={T.folge + 4} vol={0.25} />
