@@ -11,7 +11,7 @@
 //  29,5 s  harter Schnitt ins Weiss (Ref. C): Punkt → 4 Kapseln, «ZUSAMMEN»; «ANFRAGEN.» → Handy mit Anfragen
 //  32,2 s  Endkarte «Folge für mehr» → «Folge ich ✓»
 import React from "react";
-import { AbsoluteFill, Audio, Sequence, spring, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Img, Sequence, spring, staticFile, useCurrentFrame } from "remotion";
 import { Schriften } from "../../components/Basis";
 import { Filmlook } from "../../kamera/welt";
 import { Ton as Effekt } from "../../lib/kamera";
@@ -239,16 +239,12 @@ const VierInhalt: React.FC<{ f: number }> = ({ f }) => {
 };
 
 const FotoKarte: React.FC = () => (
-  // Platz für das echte Foto (Higgsfield, nach Freigabe); bis dahin warmes Studiolicht
+  // echtes Foto (Higgsfield, freigegeben 13.12.2026, Variante A)
   <div style={{ width: 300, height: 360, borderRadius: 18, background: "#fff", padding: 14, boxShadow: "0 30px 50px rgba(20,10,60,.45)" }}>
-    <div style={{ position: "relative", width: "100%", height: 270, borderRadius: 10, overflow: "hidden", background: "radial-gradient(70% 60% at 65% 35%, #F3C98B, #9A5A1E 55%, #2E1708)" }}>
-      <svg width={272} height={270} style={{ position: "absolute", inset: 0 }}>
-        <rect x={40} y={150} width={192} height={10} rx={5} fill="#1b120a" />
-        <rect x={28} y={128} width={18} height={54} rx={6} fill="#1b120a" /><rect x={226} y={128} width={18} height={54} rx={6} fill="#1b120a" />
-        <rect x={14} y={136} width={14} height={38} rx={5} fill="#1b120a" /><rect x={244} y={136} width={14} height={38} rx={5} fill="#1b120a" />
-      </svg>
+    <div style={{ position: "relative", width: "100%", height: 270, borderRadius: 10, overflow: "hidden", background: "#2E1708" }}>
+      <Img src={staticFile("assets/r02/foto/trainerin-a.png")} style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "45% 40%" }} />
     </div>
-    <div style={{ ...mono(20, "rgba(20,18,58,.6)"), marginTop: 18 }}>ECHTES FOTO · KEIN STOCK</div>
+    <div style={{ ...mono(20, "rgba(20,18,58,.6)"), marginTop: 18 }}>ECHTES FOTO</div>
   </div>
 );
 
