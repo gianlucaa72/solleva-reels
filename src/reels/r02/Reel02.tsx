@@ -19,7 +19,7 @@ import { fortschritt, kurve, overshoot } from "../../lib/bewegung";
 import { flussKamera, kameraCss, Wegpunkt } from "../../lib/flussKamera";
 import { SchriftenR04 } from "../r04/Look";
 import { ARCHIVO } from "../r05/Look";
-import { Chip, GlasGlanz, Handy, KartenArt, Knopf3D, KreisDiagramm, LogoKachel, mono, r02, Stoppuhr, Welt, wortDunkel, wortHell, zeile } from "./Look";
+import { Chip, GlasGlanz, Handy, Icon, KartenArt, Knopf3D, KreisDiagramm, LogoKachel, mono, r02, Sterne, Stoppuhr, Welt, wortDunkel, wortHell, zeile } from "./Look";
 
 const FPS = 30;
 export const R02_DAUER = 962; // v3: Take D (schneller gesprochen) + 0,5 s vor «Erst» + 0,6 s vor «Folge», «Folge ich ✓» 1,5 s
@@ -41,6 +41,8 @@ const heavy = (t: number) => 1 - Math.pow(1 - t, 3);
 const inOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const easeIn = (t: number) => t * t * t;
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+const hexRgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mischFarbe = (a: string, b: string, t: number) => { const x = hexRgb(a), y = hexRgb(b); return `rgb(${x.map((v, i) => Math.round(mix(v, y[i], t))).join(",")})`; };
 const feder = (f: number, start: number, d = 13, s = 150, m = 0.8) => spring({ frame: f - start, fps: FPS, config: { damping: d, stiffness: s, mass: m } });
 
 // ======================================================================
@@ -191,18 +193,17 @@ const ExtraInhalt: React.FC<{ id: string }> = ({ id }) => {
     case "e1": // Hero
       return (
         <>
-          <div style={{ position: "absolute", inset: 0, background: "radial-gradient(60% 70% at 78% 40%, rgba(138,98,242,.55), transparent 70%)" }} />
           <Nav hell />
           <div style={{ position: "absolute", left: 40, top: 130, ...wortDunkel(74, 3), lineHeight: 1 }}>Krafttraining<br />in Olten.</div>
           <div style={{ position: "absolute", left: 40, top: 340, padding: "18px 34px", borderRadius: 40, background: r02.violett, ...zeile(26, "#fff"), fontWeight: 800 }}>Probetraining buchen</div>
-          <div style={{ position: "absolute", left: 420, top: 352, ...zeile(24, "rgba(255,255,255,.7)") }}>★★★★★ 4,9 · 212 Bewertungen</div>
+          <div style={{ position: "absolute", left: 40, top: 432, display: "flex", alignItems: "center", gap: 14, ...zeile(24, "rgba(255,255,255,.7)") }}><Sterne farbe="#fff" /> 4,9 · 212 Bewertungen</div>
         </>
       );
     case "e2": // Farben + Schrift
       return (
         <>
           <div style={{ position: "absolute", left: 40, top: 34, ...mono(22, "rgba(20,18,58,.55)") }}>STYLEGUIDE</div>
-          {[r02.tinte, r02.violett, "#B9A2FF", r02.gold].map((c, j) => (
+          {[r02.tinte, r02.violett, "#B9A2FF", "#D6D6DC"].map((c, j) => (
             <div key={c} style={{ position: "absolute", left: 40 + j * 130, top: 90, width: 110, height: 110, borderRadius: 55, background: c, boxShadow: "0 10px 20px rgba(20,18,58,.18)" }} />
           ))}
           <div style={{ position: "absolute", left: 40, top: 240, ...wortHell(150, 0), textShadow: "none", textTransform: "none" }}>Aa</div>
@@ -214,20 +215,20 @@ const ExtraInhalt: React.FC<{ id: string }> = ({ id }) => {
         <>
           <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(255,255,255,.07) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.07) 2px, transparent 2px)", backgroundSize: "52px 52px" }} />
           <svg width={820} height={520} style={{ position: "absolute", inset: 0 }}>
-            <path d="M -20 380 C 200 300, 380 420, 840 250" stroke="rgba(185,162,255,.5)" strokeWidth={22} fill="none" />
+            <path d="M -20 380 C 200 300, 380 420, 840 250" stroke="rgba(255,255,255,.22)" strokeWidth={22} fill="none" />
             <path d="M 300 -20 C 330 200, 260 380, 330 560" stroke="rgba(255,255,255,.18)" strokeWidth={14} fill="none" />
           </svg>
-          <div style={{ position: "absolute", left: 300, top: 120, width: 90, height: 90, borderRadius: "50% 50% 50% 0", transform: "rotate(-45deg)", background: r02.violett, boxShadow: "0 0 0 14px rgba(108,63,212,.3)" }} />
+          <div style={{ position: "absolute", left: 300, top: 120, width: 90, height: 90, borderRadius: "50% 50% 50% 0", transform: "rotate(-45deg)", background: r02.violett }} />
           <div style={{ position: "absolute", left: 420, top: 120, padding: "18px 26px", borderRadius: 20, background: "#fff" }}>
-            <div style={{ ...zeile(32), fontWeight: 900 }}>Dein Gym · Olten</div>
-            <div style={{ color: r02.gold, fontSize: 30 }}>★★★★★ <span style={{ ...mono(22) }}>4,9</span></div>
+            <div style={{ ...zeile(32), fontWeight: 900, whiteSpace: "nowrap" }}>Dein Gym · Olten</div>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 6 }}><Sterne farbe={r02.violett} /><span style={{ ...mono(28) }}>4,9</span></div>
           </div>
         </>
       );
     case "e4": // Bewertung
       return (
         <>
-          <div style={{ position: "absolute", left: 40, top: 40, color: r02.gold, fontSize: 52, letterSpacing: 6 }}>★★★★★</div>
+          <div style={{ position: "absolute", left: 40, top: 48 }}><Sterne farbe={r02.violett} /></div>
           <div style={{ position: "absolute", left: 40, top: 130, right: 40, fontFamily: "Instrument Serif", fontSize: 76, lineHeight: 1.02, color: r02.tinte }}>«Endlich ein Gym, das sich Zeit nimmt.»</div>
           <div style={{ position: "absolute", left: 40, bottom: 40, ...mono(24, "rgba(20,18,58,.6)") }}>LEA M. · GOOGLE</div>
         </>
@@ -250,7 +251,7 @@ const ExtraInhalt: React.FC<{ id: string }> = ({ id }) => {
         <>
           <div style={{ position: "absolute", left: 40, top: 40, ...wortHell(60, 0), textShadow: "none" }}>Dein Team</div>
           {[0, 1, 2].map((j) => (
-            <div key={j} style={{ position: "absolute", left: 40 + j * 250, top: 140, width: 230, height: 330, borderRadius: 24, background: `linear-gradient(170deg, ${["#C9B8FF", "#F2D7A6", "#BFD9F2"][j]}, #fff)`, overflow: "hidden" }}>
+            <div key={j} style={{ position: "absolute", left: 40 + j * 250, top: 140, width: 230, height: 330, borderRadius: 24, background: `linear-gradient(170deg, ${["#E2E2E7", "#D8D8DE", "#E9E9ED"][j]}, #fff)`, overflow: "hidden" }}>
               <div style={{ position: "absolute", left: 65, top: 50, width: 100, height: 100, borderRadius: 50, background: "rgba(20,18,58,.18)" }} />
               <div style={{ position: "absolute", left: 25, top: 170, width: 180, height: 200, borderRadius: "90px 90px 0 0", background: "rgba(20,18,58,.14)" }} />
             </div>
@@ -260,23 +261,26 @@ const ExtraInhalt: React.FC<{ id: string }> = ({ id }) => {
   }
 };
 const EXTRA_ART: Record<string, React.CSSProperties> = {
-  e0: { background: "linear-gradient(160deg, #F4F1FF, #E4DDFB)" },
+  e0: { background: "linear-gradient(160deg, #F6F6F8, #E9E9ED)" },
   e1: { background: `linear-gradient(160deg, #24204F 0%, ${r02.tinte} 60%, #0B0A24 100%)` },
   e2: { background: "linear-gradient(160deg, #FFFFFF, #EFEDF7)" },
-  e3: { background: "linear-gradient(160deg, #2A2460, #14123A)" },
-  e4: { background: "linear-gradient(160deg, #FFF9EC, #F4EBD6)" },
-  e5: { background: `linear-gradient(160deg, #3B1F9A, ${r02.violettTief} 60%, #26115F)` },
+  e3: { background: "linear-gradient(160deg, #26252E, #16151C)" },
+  e4: { background: "linear-gradient(160deg, #FFFFFF, #EDEDF0)" },
+  e5: { background: "linear-gradient(160deg, #26252E, #1D1C24 60%, #141319)" },
   e6: { background: "linear-gradient(160deg, #FFFFFF, #ECEAF5)" },
 };
 
 // ---------- Inhalte der Schicht-Karten ----------
+// Text-Kante auf der Karte pro Szene: die Kamera zoomt verschieden stark (Marke bis 1,23, Struktur 1,27, Knopf 1,30),
+// gemessen mit r02BildX: Texte stehen auf dem Bildschirm immer zwischen ca. 86 und 150 px (Aussenrand ≥ 80 px)
+const KANTE_MARKE = 80, KANTE_STRUKTUR = 94, KANTE_KNOPF = 104;
 const VierInhalt: React.FC<{ f: number }> = ({ f }) => {
   const puls = 1 + 0.05 * Math.max(0, 1 - Math.abs(f - T.vier - 2) / 7);
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 820, height: 520 }}>
       <div style={{ position: "absolute", left: 44, top: 40, ...zeile(36, "rgba(255,255,255,.92)") }}>Jede gute Website hat</div>
       <div style={{ position: "absolute", right: 46, top: 6, ...wortDunkel(360, 9), transform: `scale(${puls})`, transformOrigin: "100% 30%" }}>4</div>
-      <div style={{ position: "absolute", left: 40, bottom: 44, ...wortDunkel(84, 5) }}>Schichten.</div>
+      <div style={{ position: "absolute", left: 44, bottom: 44, ...wortDunkel(84, 5) }}>Schichten.</div>
     </div>
   );
 };
@@ -308,9 +312,9 @@ const MarkeInhalt: React.FC<{ f: number }> = ({ f }) => {
   ];
   return (
     <>
-      <div style={{ position: "absolute", left: 56, top: 50, ...zeile(46, "rgba(255,255,255,.85)"), opacity: eins, transform: `translateY(${(1 - eins) * 16}px)` }}>Eins: die</div>
-      <div style={{ position: "absolute", left: 50, top: 110, ...wortDunkel(150, 8), opacity: klemm(stempel * 3), transform: `scale(${mix(1.25, 1, stempel)})`, transformOrigin: "0 50%", filter: `blur(${Math.max(0, (1 - stempel) * 8)}px)` }}>Marke.</div>
-      <div style={{ position: "absolute", left: 56, top: 270, ...zeile(40, "rgba(255,255,255,.9)"), opacity: p(f, T.farben, 6) }}>
+      <div style={{ position: "absolute", left: KANTE_MARKE, top: 50, ...zeile(46, "rgba(255,255,255,.85)"), opacity: eins, transform: `translateY(${(1 - eins) * 16}px)` }}>Eins: die</div>
+      <div style={{ position: "absolute", left: KANTE_MARKE, top: 110, ...wortDunkel(150, 8), opacity: klemm(stempel * 3), transform: `scale(${mix(1.25, 1, stempel)})`, transformOrigin: "0 50%", filter: `blur(${Math.max(0, (1 - stempel) * 8)}px)` }}>Marke.</div>
+      <div style={{ position: "absolute", left: KANTE_MARKE, top: 270, ...zeile(40, "rgba(255,255,255,.9)"), opacity: p(f, T.farben, 6) }}>
         Zwei Farben,<span style={{ opacity: p(f, T.schriften, 6) }}> zwei Schriften,</span>
         <br /><span style={{ opacity: p(f, T.echte, 6) }}>echte Bilder.</span>
       </div>
@@ -377,12 +381,12 @@ const StrukturInhalt: React.FC<{ f: number }> = ({ f }) => {
   const uhr = inOut(p(f, T.fuenf, T.anbietest - T.fuenf));
   return (
     <>
-      <div style={{ position: "absolute", left: 56, top: 50, ...zeile(46), opacity: zwei, transform: `translateY(${(1 - zwei) * 16}px)` }}>Zwei:</div>
-      <div style={{ position: "absolute", left: 50, top: 110, ...wortHell(112, 7), opacity: klemm(stempel * 3), transform: `scale(${mix(1.25, 1, stempel)})`, transformOrigin: "0 50%", filter: `blur(${Math.max(0, (1 - stempel) * 8)}px)` }}>Struktur.</div>
+      <div style={{ position: "absolute", left: KANTE_STRUKTUR, top: 50, ...zeile(46), opacity: zwei, transform: `translateY(${(1 - zwei) * 16}px)` }}>Zwei:</div>
+      <div style={{ position: "absolute", left: KANTE_STRUKTUR, top: 110, ...wortHell(98, 7), opacity: klemm(stempel * 3), transform: `scale(${mix(1.25, 1, stempel)})`, transformOrigin: "0 50%", filter: `blur(${Math.max(0, (1 - stempel) * 8)}px)` }}>Struktur.</div>
       <div style={{ position: "absolute", left: 50, top: 300, transform: `scale(${0.7 + 0.3 * feder(f, T.zwei + 8, 14, 120, 1)})`, opacity: p(f, T.zwei + 6, 8) }}>
         <Stoppuhr d={330} sek={Math.min(5, Math.floor(uhr * 5.999))} anteil={uhr} />
       </div>
-      <div style={{ position: "absolute", left: 56, top: 790, ...zeile(40), opacity: p(f, T.fuenf, 8) }}>
+      <div style={{ position: "absolute", left: KANTE_STRUKTUR, top: 790, ...zeile(40), opacity: p(f, T.fuenf, 8) }}>
         In 5 Sekunden klar, was du anbietest.
       </div>
       {/* Übergang zum Knopf: Dunkel breitet sich vom Knopf aus, darüber schon die Knopf-Texte */}
@@ -417,6 +421,7 @@ const StrukturInhalt: React.FC<{ f: number }> = ({ f }) => {
 const KLICK = T.anrufen, MORPH = T.buchen - 2, MORPH_D = 15, TOAST = T.fertig - 6;
 const KNOPF = { x: 130, y: 150, w: 640, h: 134.4 }; // Knopf-Fläche (Box-Koordinaten)
 const HANDY = { x: 335, y: -30, w: 230, h: 471.5, rand: 8 }; // Handy (wie bisher)
+const HANDY_ZEILEN = ["7 Tage gratis testen.", "Mo–So · 6–22 Uhr"];
 const KnopfMorph: React.FC<{ f: number; ein: number }> = ({ f, ein }) => {
   const tipp = f - KLICK;
   const druck = tipp < 0 ? 1 : tipp < 3 ? mix(1, 0.96, kurve.land(tipp / 3)) : 0.96 + 0.04 * feder(f, KLICK + 3, 9, 240, 0.6);
@@ -439,14 +444,18 @@ const KnopfMorph: React.FC<{ f: number; ein: number }> = ({ f, ein }) => {
       <div style={{ position: "absolute", left: x, top: y + 19.2 * (1 - t), width: w, height: h, borderRadius: rad, background: "#2E1680" }} />
       <div style={{ position: "absolute", left: x, top: y, width: w, height: h, borderRadius: rad, background: "#0B0A1E", padding: rand, boxShadow: `0 ${30 + 20 * t}px ${50 + 30 * t}px rgba(40,20,120,.35), inset 0 0 0 2px rgba(255,255,255,${0.18 * t})` }}>
         <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: Math.max(0, rad - rand), overflow: "hidden", background: "#F6F5FC" }}>
-          <div style={{ position: "absolute", left: 0, top: 0, right: 0, height: `${kopf}%`, background: `linear-gradient(180deg, #8A62F2, ${r02.violett})`, boxShadow: `inset 0 ${3 * (1 - t)}px 0 rgba(255,255,255,.35)` }}>
+          <div style={{ position: "absolute", left: 0, top: 0, right: 0, height: `${kopf}%`, background: `linear-gradient(180deg, ${mischFarbe("#8A62F2", r02.tinte, t)}, ${mischFarbe(r02.violett, r02.tinte, t)})`, boxShadow: `inset 0 ${3 * (1 - t)}px 0 rgba(255,255,255,.35)` }}>
             <div style={{ position: "absolute", left: 16, top: 26, ...zeile(15, "#fff"), fontWeight: 900, transform: `translateY(${(1 - inhalt(0)) * -40}px)` }}>DEIN GYM<span style={{ color: "#D9CCFF" }}>.</span></div>
             <div style={{ position: "absolute", left: 16, top: 70, ...zeile(24, "#fff"), fontWeight: 900, lineHeight: 1.05, transform: `translateX(${(1 - inhalt(2)) * -230}px)` }}>Krafttraining<br />in Olten.</div>
           </div>
-          {[0, 1, 2].map((j) => <div key={j} style={{ position: "absolute", left: 16, right: 16, top: 250 + j * 50, height: 36, borderRadius: 10, background: "rgba(20,18,58,.08)", transform: `translateY(${(1 - inhalt(3 + j * 2)) * 260}px)` }} />)}
+          {/* Website-Ausschnitt statt Platzhalter: Bild + zwei Textzeilen */}
+          <div style={{ position: "absolute", left: 16, right: 16, top: 214, height: 118, borderRadius: 12, overflow: "hidden", background: "#2E1708", transform: `translateY(${(1 - inhalt(3)) * 260}px)` }}>
+            <Img src={staticFile("assets/r02/foto/trainerin-a.png")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "45% 35%" }} />
+          </div>
+          {HANDY_ZEILEN.map((z, j) => <div key={z} style={{ position: "absolute", left: 16, top: 346 + j * 22, ...zeile(13, j ? "rgba(20,18,58,.6)" : r02.tinte), fontWeight: j ? 500 : 700, whiteSpace: "nowrap", transform: `translateY(${(1 - inhalt(5 + j * 2)) * 260}px)` }}>{z}</div>)}
         </div>
       </div>
-      <div style={{ position: "absolute", left: lx, top: ly, transform: "translate(-50%, -50%)", padding: `${8 * t}px ${14 * t}px`, borderRadius: 20, background: `rgba(255,255,255,${0.22 * t})`, ...zeile(lf, "#fff"), fontWeight: 800, whiteSpace: "nowrap" }}>Probetraining buchen</div>
+      <div style={{ position: "absolute", left: lx, top: ly, transform: "translate(-50%, -50%)", padding: `${8 * t}px ${14 * t}px`, borderRadius: 20, background: `rgba(108,63,212,${t})`, ...zeile(lf, "#fff"), fontWeight: 800, whiteSpace: "nowrap" }}>Probetraining buchen</div>
       {/* Finger-Tipp: Kreis drückt, Ring läuft aus */}
       {tipp > -10 && tipp < 20 && (
         <>
@@ -466,20 +475,20 @@ const KnopfInhalt: React.FC<{ f: number; ohneKnopf?: boolean }> = ({ f, ohneKnop
   const woerter: [string, number][] = [["Anrufen,", T.anrufen], ["buchen,", T.buchen], ["fertig.", T.fertig]];
   return (
     <>
-      <div style={{ position: "absolute", left: 56, top: 50, ...zeile(46, "rgba(255,255,255,.85)"), opacity: drei, transform: `translateY(${(1 - drei) * 16}px)` }}>Drei: ein</div>
-      <div style={{ position: "absolute", left: 50, top: 110, ...wortDunkel(150, 8), opacity: klemm(stempel * 3), transform: `scale(${mix(1.25, 1, stempel)})`, transformOrigin: "0 50%", filter: `blur(${Math.max(0, (1 - stempel) * 8)}px)` }}>Knopf.</div>
+      <div style={{ position: "absolute", left: KANTE_KNOPF, top: 50, ...zeile(46, "rgba(255,255,255,.85)"), opacity: drei, transform: `translateY(${(1 - drei) * 16}px)` }}>Drei: ein</div>
+      <div style={{ position: "absolute", left: KANTE_KNOPF, top: 110, ...wortDunkel(150, 8), opacity: klemm(stempel * 3), transform: `scale(${mix(1.25, 1, stempel)})`, transformOrigin: "0 50%", filter: `blur(${Math.max(0, (1 - stempel) * 8)}px)` }}>Knopf.</div>
       <div style={{ position: "absolute", left: 0, top: 290, width: 900, height: 480 }}>
         {!ohneKnopf && <KnopfMorph f={f} ein={knopfEin} />}
         {!ohneKnopf && f >= TOAST && (
-          // ploppt aus der Knopf-Mitte (450, 217) an seinen Platz rechts neben dem Handy
-          <div style={{ position: "absolute", left: 470, top: 150, transform: `translate(${(1 - toast) * -225}px, ${(1 - toast) * 29}px) scale(${mix(0.15, 1, toast)}) rotate(${mix(-8, 4, toast)}deg)`, transformOrigin: "205px 38px", opacity: klemm(toast * 5) }}>
+          // ploppt aus der Knopf-Mitte (450, 217) an seinen Platz unter dem Knopf (Knopf bleibt frei, rechter Rand ≥ 80 px)
+          <div style={{ position: "absolute", left: 400, top: 250, transform: `translate(${(1 - toast) * -155}px, ${(1 - toast) * -71}px) scale(${mix(0.15, 1, toast)}) rotate(${mix(-8, 4, toast)}deg)`, transformOrigin: "205px 38px", opacity: klemm(toast * 5) }}>
             <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "18px 26px", borderRadius: 24, background: "#fff", boxShadow: "0 24px 40px rgba(10,5,40,.45)", ...zeile(32), fontWeight: 800, whiteSpace: "nowrap" }}>
-              <div style={{ width: 40, height: 40, borderRadius: 20, background: r02.gruen, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26 }}>✓</div>Termin angefragt
+              <Icon name="hakenKreis" farbe={r02.violett} />Termin angefragt
             </div>
           </div>
         )}
       </div>
-      <div style={{ position: "absolute", left: 56, top: 790, ...zeile(46, "#fff"), display: "flex", gap: 16 }}>
+      <div style={{ position: "absolute", left: KANTE_KNOPF, top: 790, ...zeile(46, "#fff"), display: "flex", gap: 16 }}>
         {woerter.map(([w, t]) => {
           const e = heavy(p(f, t, 8));
           return <span key={w} style={{ opacity: e, transform: `translateY(${(1 - e) * 20}px)`, display: "inline-block" }}>{w}</span>;
@@ -500,7 +509,7 @@ const NieInhalt: React.FC<{ f: number }> = ({ f }) => {
           return <span key={w} style={{ display: "inline-block", opacity: e, transform: `translateY(${(1 - e) * 16}px)`, filter: `blur(${(1 - e) * 6}px)` }}>{w}</span>;
         })}
       </div>
-      <div style={{ position: "absolute", left: 40, top: 150, ...wortHell(300, 0), color: `rgba(255,255,255,${0.62 * t})`, textShadow: `0 0 2px rgba(255,255,255,${0.9 * t}), 0 3px 0 rgba(20,18,58,${0.16 * t}), 0 10px 30px rgba(40,30,90,${0.18 * t})`, filter: `blur(${(1 - t) * 10}px)` }}>Nie.</div>
+      <div style={{ position: "absolute", left: 40, top: 150, ...wortHell(300, 0), color: `rgba(255,255,255,${0.92 * t})`, filter: `blur(${(1 - t) * 10}px)` }}>Nie.</div>
     </div>
   );
 };
@@ -528,11 +537,11 @@ const SchichtInhalt: React.FC<{ i: number; f: number }> = ({ i, f }) => {
         {i === 2 && f >= T.drei - 4 && <KnopfInhalt f={f} />}
       </div>
       {/* Streifen-Beschriftung hinten im Stapel */}
-      <div style={{ position: "absolute", left: 36, top: 14, ...(i === 3 ? mono(26) : dunkel ? wortDunkel(40, 2) : wortHell(40, 2)), opacity: i === 3 ? 0.55 * streifen : streifen }}>{i === 3 ? "04 · ???" : LABEL[i]}</div>
+      {i < 3 && <div style={{ position: "absolute", left: 44, top: 14, ...(dunkel ? wortDunkel(40, 2) : wortHell(40, 2)), opacity: streifen }}>{LABEL[i]}</div>}
       {/* flach liegend: Schicht-Name gross */}
-      <div style={{ position: "absolute", left: 0, top: 0, width: 680, paddingTop: 230, textAlign: "center", opacity: flach * glasLabel }}>
+      <div style={{ position: "absolute", left: 0, top: 0, width: 680, paddingTop: 230, paddingLeft: 60, textAlign: "left", opacity: flach * glasLabel }}>
         <div style={{ ...mono(40, i === 1 ? "rgba(20,18,58,.6)" : "rgba(255,255,255,.75)") }}>0{i + 1}</div>
-        <div style={{ ...(i === 1 ? wortHell(96, 5) : wortDunkel(96, 5)), fontSize: i === 3 ? 82 : 96, ...(i === 3 ? { color: "rgba(255,255,255,.9)", textShadow: "0 0 30px rgba(214,200,255,.9)" } : {}) }}>{LABEL[i]}</div>
+        <div style={{ ...(i === 1 ? wortHell(96, 5) : wortDunkel(96, 5)), fontSize: i === 3 ? 70 : 96, whiteSpace: "nowrap", ...(i === 3 ? { color: "rgba(255,255,255,.92)" } : {}) }}>{LABEL[i]}</div>
       </div>
     </>
   );
@@ -549,7 +558,7 @@ const StrukturVorschau: React.FC = () => (
 );
 
 const KartenGrund: Record<KartenArt, string> = {
-  violett: `linear-gradient(160deg, #7B50E6 0%, ${r02.violett} 45%, ${r02.violettTief} 100%)`,
+  violett: `linear-gradient(160deg, #27262F 0%, ${r02.graphit} 55%, #141319 100%)`, // Design-Durchgang: neutral dunkel (Name bleibt)
   papier: `linear-gradient(160deg, #FFFFFF 0%, ${r02.papier} 60%, #E9E7F4 100%)`,
   tinte: `linear-gradient(160deg, #24204F 0%, ${r02.tinte} 55%, #0B0A24 100%)`,
   glas: "linear-gradient(135deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.10) 38%, rgba(255,255,255,.04) 60%, rgba(255,255,255,.30) 100%)",
@@ -560,7 +569,7 @@ const KartenRahmen: React.FC<{ ps: Pose; glas?: boolean; grund: string; f: numbe
     position: "absolute", left: ps.cx - ps.w / 2, top: ps.cy - ps.h / 2, width: ps.w, height: ps.h, borderRadius: 34, overflow: "hidden", opacity: ps.op,
     transform: `rotate(${ps.rot}deg) rotateY(${ps.ry ?? 0}deg) rotateX(${ps.rx}deg)`,
     boxShadow: glas
-      ? `0 30px 60px rgba(40,42,60,.14), inset 0 0 0 2px rgba(255,255,255,.85), inset 0 2px 0 #fff, 0 0 ${120 * dunkleWelt}px rgba(214,200,255,${0.55 * dunkleWelt})`
+      ? `0 30px 60px rgba(40,42,60,.14), inset 0 0 0 2px rgba(255,255,255,.85), inset 0 2px 0 #fff`
       : "0 40px 70px rgba(40,42,60,.30), 0 8px 18px rgba(40,42,60,.18), inset 0 2px 0 rgba(255,255,255,.25)",
     background: glas ? `linear-gradient(135deg, rgba(255,255,255,${0.42 + 0.2 * dunkleWelt}) 0%, rgba(255,255,255,${0.1 + 0.12 * dunkleWelt}) 38%, rgba(255,255,255,${0.04 + 0.1 * dunkleWelt}) 60%, rgba(255,255,255,.30) 100%)` : grund,
     backdropFilter: glas ? "blur(5px) saturate(1.2)" : undefined,
@@ -574,14 +583,16 @@ const KartenRahmen: React.FC<{ ps: Pose; glas?: boolean; grund: string; f: numbe
 // Glas als Held: Lichtebenen steigen aus dem Glas, Ladezeit → Kreis 53 %
 // ======================================================================
 const HELLGLAS: React.CSSProperties = {
-  background: "linear-gradient(135deg, rgba(255,255,255,.92), rgba(232,226,255,.78))", boxShadow: "0 0 60px rgba(214,200,255,.45), 0 30px 50px rgba(20,8,70,.35), inset 0 2px 0 #fff", borderRadius: 30,
+  background: "linear-gradient(135deg, rgba(255,255,255,.96), rgba(240,240,244,.9))", boxShadow: "0 16px 32px rgba(10,5,40,.28), inset 0 2px 0 #fff", borderRadius: 30,
 };
+// Ebenen und Ladezeit-Karte liegen innerhalb der Glaskanten (Glas oben ca. x 234–846)
+const EBENE_X = 250, EBENE_W = 580;
 const Ebene: React.FC<{ f: number; start: number; y: number; label: string; children: React.ReactNode; aus: number }> = ({ f, start, y, label, children, aus }) => {
   const e = feder(f, start, 14, 120, 1);
   return (
-    <div style={{ position: "absolute", left: 200, top: mix(1180, y, e), width: 680, height: 150, transform: `perspective(1400px) rotateX(${(1 - e) * 80}deg) scale(${mix(0.7, 1, e) * (1 - 0.3 * aus)})`, opacity: klemm(e * 3) * (1 - aus), padding: "20px 30px", ...HELLGLAS }}>
-      <div style={{ ...mono(22, "rgba(20,18,58,.55)") }}>{label}</div>
-      <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 18, ...zeile(44), fontWeight: 800 }}>{children}</div>
+    <div style={{ position: "absolute", left: EBENE_X, top: mix(1180, y, e), width: EBENE_W, height: 150, boxSizing: "border-box", transform: `perspective(1400px) rotateX(${(1 - e) * 80}deg) scale(${mix(0.7, 1, e) * (1 - 0.3 * aus)})`, opacity: klemm(e * 3) * (1 - aus), padding: "20px 30px", ...HELLGLAS }}>
+      <div style={{ ...mono(28, "rgba(20,18,58,.55)") }}>{label}</div>
+      <div style={{ marginTop: 8, display: "flex", alignItems: "center", gap: 14, ...zeile(38), fontWeight: 800, whiteSpace: "nowrap" }}>{children}</div>
     </div>
   );
 };
@@ -623,26 +634,26 @@ const GlasHeld: React.FC<{ f: number }> = ({ f }) => {
         </Ebene>
       )}
       <Ebene f={f} start={T.schnell + 8} y={830} label="LOKAL GEFUNDEN" aus={andereAus}>
-        <span style={{ fontSize: 42 }}>📍</span> Dein Gym · Olten <span style={{ color: r02.gold, fontSize: 36 }}>★★★★★</span>
+        <Icon name="pin" /> <span style={{ flex: 1 }}>Dein Gym · Olten</span> <Icon name="stern" farbe={r02.violett} gefuellt /><span style={{ ...mono(28), fontWeight: 700 }}>4,9</span>
       </Ebene>
       <Ebene f={f} start={T.schnell + 14} y={1010} label="DATENSCHUTZ" aus={andereAus}>
-        <span style={{ fontSize: 42 }}>🔒</span> revDSG <span style={{ width: 46, height: 46, borderRadius: 23, background: r02.gruen, color: "#fff", display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 28 }}>✓</span>
+        <Icon name="schloss" /> <span>revDSG</span> <Icon name="hakenKreis" farbe={r02.violett} />
       </Ebene>
       {/* Ladezeit gross: Balken läuft über 3 s, wird rot; Kreis 53 % */}
       {f >= T.laedt && (
-        <div style={{ position: "absolute", left: 150, top: 600, width: 780, height: 640, padding: "34px 40px", ...HELLGLAS, transform: `perspective(1400px) rotateY(${(1 - gross) * -70}deg) scale(${0.85 + 0.15 * gross})`, opacity: klemm(gross * 2.5) }}>
-          <div style={{ display: "flex", justifyContent: "space-between", ...mono(24, "rgba(20,18,58,.55)") }}><span>LADEZEIT · HANDY</span><span style={{ ...mono(40, sek > 3 ? r02.rot : r02.tinte), fontWeight: 700 }}>{sek.toFixed(1).replace(".", ",")} s</span></div>
+        <div style={{ position: "absolute", left: EBENE_X, top: 600, width: EBENE_W, height: 640, boxSizing: "border-box", padding: "34px 40px", ...HELLGLAS, transform: `perspective(1400px) rotateY(${(1 - gross) * -70}deg) scale(${0.85 + 0.15 * gross})`, opacity: klemm(gross * 2.5) }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", ...mono(28, "rgba(20,18,58,.55)") }}><span>LADEZEIT · HANDY</span><span style={{ ...mono(40, sek > 3 ? r02.rot : r02.tinte), fontWeight: 700 }}>{sek.toFixed(1).replace(".", ",")} s</span></div>
           <div style={{ position: "relative", marginTop: 18, height: 22, borderRadius: 11, background: "rgba(20,18,58,.1)" }}>
             <div style={{ position: "absolute", left: 0, top: 0, height: 22, borderRadius: 11, width: `${balken(Math.min(sek, 3)) * 100}%`, background: r02.gruen }} />
             {sek > 3 && <div style={{ position: "absolute", left: "75%", top: 0, height: 22, borderRadius: "0 11px 11px 0", width: `${(balken(sek) - 0.75) * 100}%`, background: r02.rot }} />}
             <div style={{ position: "absolute", left: "75%", top: -14, width: 4, height: 50, background: r02.tinte, opacity: 0.6 }} />
-            <div style={{ position: "absolute", left: "75%", top: 42, transform: "translateX(-50%)", ...mono(22) }}>3 s</div>
+            <div style={{ position: "absolute", left: "75%", top: 42, transform: "translateX(-50%)", ...mono(28), whiteSpace: "nowrap" }}>3 s</div>
           </div>
-          <div style={{ position: "absolute", left: 230, top: 150, opacity: p(f, T.mehr - 4, 8) }}>
-            <KreisDiagramm d={320} anteil={0.53 * kreis} text={`${Math.round(53 * kreis)} %`} />
+          <div style={{ position: "absolute", left: 40, top: 140, opacity: p(f, T.mehr - 4, 8) }}>
+            <KreisDiagramm d={280} anteil={0.53 * kreis} text={`${Math.round(53 * kreis)} %`} />
           </div>
-          <div style={{ position: "absolute", left: 40, right: 40, top: 500, textAlign: "center", ...zeile(36), opacity: p(f, T.laedt + 10, 8) }}>springen ab, wenn die Seite über 3 s lädt.</div>
-          <div style={{ position: "absolute", left: 40, right: 40, top: 560, textAlign: "center", ...mono(22, "rgba(20,18,58,.5)"), opacity: p(f, T.laedt + 14, 8) }}>Quelle: Google, 2016</div>
+          <div style={{ position: "absolute", left: 40, right: 40, top: 446, textAlign: "left", ...zeile(34), opacity: p(f, T.laedt + 10, 8) }}>springen ab, wenn die Seite über 3 s lädt.</div>
+          <div style={{ position: "absolute", left: 40, right: 40, top: 552, textAlign: "left", ...mono(28, "rgba(20,18,58,.5)"), opacity: p(f, T.laedt + 14, 8) }}>Quelle: Google, 2016</div>
         </div>
       )}
     </div>
@@ -749,7 +760,6 @@ const Welten: React.FC<{ f: number; kam: { s: number; cx: number; cy: number; ro
   const a = 30 + 900 * spot; // halbe Breite oben (Lichtquelle)
   const b = 160 + 1400 * spot; // halbe Breite unten
   const kegel = (k: number) => `polygon(${540 - a * k}px -80px, ${540 + a * k}px -80px, ${540 + b * k}px 2000px, ${540 - b * k}px 2000px)`;
-  const strahl = f < SPOT ? 0 : mix(1, 0.18, p(f, SPOT + 22, 40));
   return (
     <>
       {!voll && <Welt ton="lavendel" licht={0.15 + 0.7 * (0.5 + 0.5 * Math.sin(f / 70))} />}
@@ -758,8 +768,6 @@ const Welten: React.FC<{ f: number; kam: { s: number; cx: number; cy: number; ro
       {f >= SPOT && (
         <AbsoluteFill style={{ clipPath: voll ? undefined : kegel(1) }}>
           <Welt ton="violett" licht={0.5 + 0.45 * Math.sin(f / 55)} />
-          {/* Lichtkegel des Spotlights */}
-          <AbsoluteFill style={{ clipPath: kegel(0.55), background: "linear-gradient(180deg, rgba(236,228,255,.5) 0%, rgba(236,228,255,.16) 45%, rgba(236,228,255,0) 80%)", opacity: strahl }} />
         </AbsoluteFill>
       )}
     </>
@@ -775,10 +783,11 @@ const Stempel: React.FC<{ f: number; t: number; children: React.ReactNode; style
   const s = feder(f, t, 11, 180, 0.7);
   return <div style={{ ...style, opacity: klemm(s * 3), transform: `scale(${mix(1.25, 1, s)})`, transformOrigin: "0 50%", filter: `blur(${Math.max(0, (1 - s) * 8)}px)` }}>{children}</div>;
 };
+const KANTE = 108; // gemeinsame linke Kante aller Texte auf Bildschirm-Ebene (mit Kamera-Zoom ≥ 88 px)
 const Block: React.FC<{ f: number; von: number; bis: number; children: React.ReactNode }> = ({ f, von, bis, children }) => {
   if (f < von - 1 || f > bis + 10) return null;
   const aus = inOut(p(f, bis, 9));
-  return <div style={{ position: "absolute", top: 280, left: 95, width: 890, opacity: 1 - aus, filter: `blur(${aus * 10}px)`, transform: `translateY(${-24 * aus}px)` }}>{children}</div>;
+  return <div style={{ position: "absolute", top: 280, left: KANTE, width: 1080 - KANTE - 96, opacity: 1 - aus, filter: `blur(${aus * 10}px)`, transform: `translateY(${-24 * aus}px)` }}>{children}</div>;
 };
 const KopfDunkel: React.FC<{ f: number }> = ({ f }) => {
   const z = zeile(50, "rgba(255,255,255,.92)");
@@ -792,13 +801,13 @@ const KopfDunkel: React.FC<{ f: number }> = ({ f }) => {
         <div style={zeile(44, "rgba(255,255,255,.92)")}>
           <Wort f={f} t={T.schnell} style={{}}>Schnell</Wort><Wort f={f} t={T.laden} style={{}}>laden.</Wort><Wort f={f} t={T.lokal} style={{}}>Lokal</Wort><Wort f={f} t={T.gefunden} style={{}}>gefunden</Wort><Wort f={f} t={T.werden} style={{}}>werden.</Wort>
         </div>
-        <Stempel f={f} t={T.daten} style={{ ...wortDunkel(92, 7), marginTop: 10 }}>Datenschutz.</Stempel>
+        <Stempel f={f} t={T.daten} style={{ ...wortDunkel(86, 7), marginTop: 10 }}>Datenschutz.</Stempel>
       </Block>
       <Block f={f} von={T.laedt} bis={T.fehlt - 6}>
         <div style={zeile(44, "rgba(255,255,255,.92)")}>
           <Wort f={f} t={T.laedt} style={{}}>Lädt</Wort><Wort f={f} t={T.sie} style={{}}>sie</Wort><Wort f={f} t={T.laenger} style={{}}>länger</Wort><Wort f={f} t={T.als} style={{}}>als</Wort><Wort f={f} t={T.drei3} style={{}}>drei</Wort><Wort f={f} t={T.sekunden} style={{}}>Sekunden,</Wort>
         </div>
-        <Stempel f={f} t={T.haelfte} style={{ ...wortDunkel(96, 8), marginTop: 10, whiteSpace: "nowrap" }}>Hälfte weg.</Stempel>
+        <Stempel f={f} t={T.haelfte} style={{ ...wortDunkel(84, 8), marginTop: 10, whiteSpace: "nowrap" }}>Hälfte weg.</Stempel>
       </Block>
       <Block f={f} von={T.fehlt} bis={T.schnitt - 2}>
         <div style={zeile(54, "rgba(255,255,255,.92)")}><Wort f={f} t={T.fehlt} style={{}}>Fehlt</Wort><Wort f={f} t={T.sie2} style={{}}>sie …</Wort></div>
@@ -822,7 +831,7 @@ const Faellt: React.FC<{ f: number }> = ({ f }) => {
     rot = -9 + 3 * Math.exp(-u * 8) * Math.cos(u * 18);
   }
   return (
-    <div style={{ position: "absolute", left: 120, top: y, ...wortDunkel(230, 10), transform: `rotate(${rot}deg)`, transformOrigin: "30% 100%" }}>Fällt.</div>
+    <div style={{ position: "absolute", left: KANTE, top: y, ...wortDunkel(230, 10), transform: `rotate(${rot}deg)`, transformOrigin: "30% 100%" }}>Fällt.</div>
   );
 };
 
@@ -848,12 +857,12 @@ const KapselR02: React.FC<{ text: string; cy: number; s: number; zieh: number; f
   return (
     <div style={{
       position: "absolute", left: (1080 - w) / 2, top: cy - 55, width: w, height: 110, borderRadius: 55, transform: `scale(${s})`,
-      background: zieh < 0.5 ? r02.violett : "#fff", border: `3px solid ${r02.violett}`, overflow: "hidden",
-      boxShadow: "0 24px 40px rgba(40,30,90,.16), 0 0 0 10px rgba(169,139,255,.14)", display: "flex", alignItems: "center", justifyContent: "center", gap: 20,
+      background: zieh < 0.5 ? r02.violett : "#fff", border: `2px solid ${zieh < 0.5 ? r02.violett : r02.linie}`, overflow: "hidden", boxSizing: "border-box",
+      boxShadow: "0 14px 28px rgba(20,18,58,.10)", display: "flex", alignItems: "center", justifyContent: "flex-start", paddingLeft: 34, gap: 20,
     }}>
       {zieh >= 0.5 && (
         <>
-          <div style={{ width: 54, height: 54, borderRadius: 27, background: r02.violett, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 32, fontWeight: 900, transform: `scale(${feder(f, t + 8, 10, 200, 0.6)})` }}>✓</div>
+          <Icon name="hakenKreis" farbe={r02.violett} style={{ transform: `scale(${feder(f, t + 8, 10, 200, 0.6)})` }} />
           <div style={{ fontFamily: ARCHIVO, fontWeight: 800, fontSize: 52, color: r02.tinte, whiteSpace: "nowrap", opacity: textE, letterSpacing: `${(1 - textE) * 0.2}em` }}>{text}</div>
         </>
       )}
@@ -952,13 +961,13 @@ const PillenPunkte: React.FC<{ f: number }> = ({ f }) => (
       const weiss = 1 - klein;
       return (
         <div key={j} style={{ position: "absolute", left: x - w / 2, top: y - h / 2, width: w, height: h, borderRadius: h / 2, transform: `scale(${sinkt})`, overflow: "hidden",
-          background: `rgb(${mix(255, 108, klein)},${mix(255, 62, klein)},${mix(255, 228, klein)})`, border: `3px solid ${r02.violett}`,
-          boxShadow: `0 0 ${24 * klein}px ${6 * klein}px rgba(169,139,255,.7), 0 24px 40px rgba(40,30,90,${0.16 * weiss})`,
-          display: "flex", alignItems: "center", justifyContent: "center", gap: 20 }}>
+          background: `rgb(${mix(255, 108, klein)},${mix(255, 62, klein)},${mix(255, 228, klein)})`, border: `2px solid ${mischFarbe(r02.linie, r02.violett, klein)}`, boxSizing: "border-box",
+          boxShadow: `0 0 ${24 * klein}px ${6 * klein}px rgba(169,139,255,.7), 0 14px 28px rgba(20,18,58,${0.1 * weiss})`,
+          display: "flex", alignItems: "center", justifyContent: "flex-start", paddingLeft: 34 * (1 - klein), gap: 20 }}>
           {/* Inhalt bleibt drin und wird beim Zusammenziehen abgeschnitten */}
           {klein < 0.9 && (
             <>
-              <div style={{ flexShrink: 0, width: 54, height: 54, borderRadius: 27, background: r02.violett, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 32, fontWeight: 900 }}>✓</div>
+              <Icon name="hakenKreis" farbe={r02.violett} />
               <div style={{ flexShrink: 0, fontFamily: ARCHIVO, fontWeight: 800, fontSize: 52, color: r02.tinte, whiteSpace: "nowrap" }}>{PILLEN[j]}</div>
             </>
           )}
@@ -972,7 +981,7 @@ const PillenPunkte: React.FC<{ f: number }> = ({ f }) => (
 // das Handy fällt drumherum weg (11 Frames, schneller als der Einstieg), «Solleva» steigt darüber aus einer Maske.
 const ENDE = T.folge - 4, ENDE_D = 18;
 const PILLE_HANDY = { x: 389.3, y: 893.3, w: 260, h: 46.4 }; // «Probetraining buchen» im Handy (Bildschirm-Koordinaten)
-const END_KNOPF = { x: 270, y: 1000, w: 540, h: 130 };
+const END_KNOPF = { x: 100, y: 1000, w: 540, h: 130 }; // linksbündig an der gemeinsamen Kante
 const EndKnopf: React.FC<{ f: number; druck: number; gefolgt: boolean }> = ({ f, druck, gefolgt }) => {
   const m = fortschritt(f, ENDE, ENDE_D, kurve.heavy);
   const roll = fortschritt(f, ENDE + 3, 12, kurve.heavy); // Beschriftung rollt: alt raus nach oben, neu von unten
@@ -986,7 +995,7 @@ const EndKnopf: React.FC<{ f: number; druck: number; gefolgt: boolean }> = ({ f,
       position: "absolute", left: mix(PILLE_HANDY.x, END_KNOPF.x, m), top: mix(PILLE_HANDY.y, END_KNOPF.y, m), width: w, height: h, borderRadius: h / 2,
       boxSizing: "border-box", overflow: "hidden", transform: `scale(${1 - 0.06 * druck})`,
       background: gefolgt ? "#fff" : `linear-gradient(180deg, ${m > 0.02 ? "#8A62F2" : r02.violett}, ${r02.violett})`, border: `${4 * m}px solid ${r02.violett}`,
-      boxShadow: `0 ${30 * m}px ${50 * m}px rgba(60,30,160,${0.3 * m})`,
+      boxShadow: `0 ${16 * m}px ${32 * m}px rgba(20,18,58,${0.16 * m})`,
     }}>
       {gefolgt ? label("Folge ich ✓", 0, r02.violett) : (
         <>
@@ -999,11 +1008,12 @@ const EndKnopf: React.FC<{ f: number; druck: number; gefolgt: boolean }> = ({ f,
 };
 // steigt aus einer Maske (kein Einblenden)
 const Maske: React.FC<{ f: number; t: number; top: number; h: number; children: React.ReactNode }> = ({ f, t, top, h, children }) => {
+  // linksbündig an der gemeinsamen Kante
   if (f < t) return null;
   const e = fortschritt(f, t, 14, kurve.land);
   return (
     <div style={{ position: "absolute", top, left: 0, right: 0, height: h, overflow: "hidden" }}>
-      <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", transform: `translateY(${(1 - e) * 105}%)` }}>{children}</div>
+      <div style={{ position: "absolute", inset: 0, paddingLeft: KANTE, display: "flex", alignItems: "center", justifyContent: "flex-start", transform: `translateY(${(1 - e) * 105}%)` }}>{children}</div>
     </div>
   );
 };
@@ -1022,7 +1032,7 @@ const WeissTeil: React.FC<{ f: number }> = ({ f }) => {
     <AbsoluteFill>
       <Welt ton="weiss" />
       {/* langsamer Lichtschleier, damit das Weiss lebt */}
-      <AbsoluteFill style={{ background: `radial-gradient(50% 30% at ${30 + 40 * (0.5 + 0.5 * Math.sin(f / 40))}% 20%, rgba(214,200,255,.45), transparent 70%)` }} />
+      <AbsoluteFill style={{ background: `radial-gradient(50% 30% at ${30 + 40 * (0.5 + 0.5 * Math.sin(f / 40))}% 20%, rgba(226,226,232,.55), transparent 70%)` }} />
       <>
         {/* alte Szene: vor der Lichtlinie, wird mitgezogen */}
         {f < WISCH + WISCH_D && (
@@ -1043,7 +1053,7 @@ const WeissTeil: React.FC<{ f: number }> = ({ f }) => {
         <AbsoluteFill style={{ transform: `translateY(${-760 * raus(0)}px)` }}>
         <Block f={f} von={WISCH} bis={99999}>
           <div style={zeile(50)}><Wort f={f} t={WISCH - 4} style={{}}>bringen</Wort></div>
-          <div style={{ ...wortHell(128, 9), marginTop: 8 }}>Anfragen.</div>
+          <div style={{ ...wortHell(116, 9), marginTop: 8 }}>Anfragen.</div>
         </Block>
         </AbsoluteFill>
         )}
@@ -1054,7 +1064,10 @@ const WeissTeil: React.FC<{ f: number }> = ({ f }) => {
                 <div style={{ position: "absolute", left: 26, top: 40, ...zeile(24, "#fff"), fontWeight: 900 }}>DEIN GYM<span style={{ color: "#B9A2FF" }}>.</span></div>
                 <div style={{ position: "absolute", left: 26, top: 110, ...zeile(40, "#fff"), fontWeight: 900, lineHeight: 1.05 }}>Krafttraining<br />in Olten.</div>
                 {f < ENDE && <div style={{ position: "absolute", left: 26, top: 240, width: PILLE_HANDY.w, height: PILLE_HANDY.h, borderRadius: PILLE_HANDY.h / 2, background: r02.violett, display: "flex", alignItems: "center", justifyContent: "center", ...zeile(20, "#fff"), fontWeight: 800, whiteSpace: "nowrap", transform: `scale(${1 + 0.08 * Math.min(1, tippen)})`, boxShadow: `0 0 ${30 * Math.min(1, tippen)}px rgba(169,139,255,.9)` }}>Probetraining buchen</div>}
-                {[0, 1, 2].map((j) => <div key={j} style={{ position: "absolute", left: 26, right: 26, top: 400 + j * 76, height: 56, borderRadius: 14, background: "rgba(20,18,58,.08)" }} />)}
+                <div style={{ position: "absolute", left: 26, right: 26, top: 356, height: 226, borderRadius: 18, overflow: "hidden", background: "#2E1708" }}>
+                  <Img src={staticFile("assets/r02/foto/trainerin-a.png")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "45% 35%" }} />
+                </div>
+                {HANDY_ZEILEN.map((z, j) => <div key={z} style={{ position: "absolute", left: 26, top: 604 + j * 32, ...zeile(21, j ? "rgba(20,18,58,.6)" : r02.tinte), fontWeight: j ? 500 : 700, whiteSpace: "nowrap" }}>{z}</div>)}
               </div>
             </Handy>
           </div>
@@ -1076,7 +1089,7 @@ const WeissTeil: React.FC<{ f: number }> = ({ f }) => {
           <EndKnopf f={f} druck={druck} gefolgt={gefolgt} />
           {/* Finger-Tipp auf den Knopf */}
           {k > -8 && k < 20 && (
-            <div style={{ position: "absolute", left: 620, top: 1040, width: 90, height: 90, borderRadius: 45, background: "rgba(20,18,58,.18)", transform: `scale(${1 - 0.25 * druck})`, opacity: klemm((k + 8) / 5) * (1 - p(k, 8, 8)) }} />
+            <div style={{ position: "absolute", left: END_KNOPF.x + 350, top: 1040, width: 90, height: 90, borderRadius: 45, background: "rgba(20,18,58,.18)", transform: `scale(${1 - 0.25 * druck})`, opacity: klemm((k + 8) / 5) * (1 - p(k, 8, 8)) }} />
           )}
           <Maske f={f} t={ENDE + 16} top={1170} h={60}><div style={{ ...mono(30, "rgba(20,18,58,.55)") }}>@solleva.ch</div></Maske>
         </>
@@ -1130,10 +1143,11 @@ const gesamtKamera = (f: number) => {
   return `perspective(2000px) translate(${dx.toFixed(2)}px, ${(dy + k.ty).toFixed(2)}px) rotateX(${k.rx.toFixed(3)}deg) rotateY(${k.ry.toFixed(3)}deg) scale(${(1.006 * pushIn(f) * k.deck).toFixed(4)})`;
 };
 
+const KORN = 0.25; // Overlay-Rauschen: Abweichung pro Pixel meist < 3 % (gemessen: p95 ≈ 6–8 von 255)
 // ======================================================================
 // Reel
 // ======================================================================
-export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ stimme = true, effekte = true }) => {
+export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean; korn?: number }> = ({ stimme = true, effekte = true, korn = KORN }) => {
   const f = useCurrentFrame();
   const kam = KAMERA.bei(f);
   const dunkleWelt = p(f, SPOT, 26);
@@ -1189,7 +1203,8 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ sti
       {f >= SCHWARZ && f < T.schnitt && <AbsoluteFill style={{ background: "#07060F" }} />}
       <WeissTeil f={f} />
       </AbsoluteFill>
-      <Filmlook vignette={f < T.schnitt ? 0.18 : 0.08} />
+      {/* Design-Durchgang: ganz leichtes Filmkorn (Abweichung ca. 2–3 %), leise Vignette, kein Flackern */}
+      <Filmlook vignette={0.06} korn={korn} flackern={false} />
       {stimme && <Audio src={staticFile("assets/r02/stimme/take-d-pause.mp3")} />}
       {effekte && (
         <Sequence layout="none">
@@ -1239,4 +1254,11 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ sti
       )}
     </AbsoluteFill>
   );
+};
+
+/** Prüfhilfe (Design-Durchgang): Welt-x → Bildschirm-x (Kamera K06 + Gesamt-Kamera, Neigung vernachlässigt) */
+export const r02BildX = (f: number, x: number) => {
+  const k = KAMERA.bei(f);
+  const s = 1.006 * pushIn(f) * fahrt(f).deck;
+  return 540 + (540 + (x - k.cx) * k.s - 540) * s;
 };

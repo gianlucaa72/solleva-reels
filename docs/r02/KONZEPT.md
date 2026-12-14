@@ -146,3 +146,14 @@ Composition `R02Reel` (`src/reels/r02/Reel02.tsx`, 1050 Frames = 35 s, Stimme Ta
 - Fundament ca. 6,3 s («Schnell» bis «Hälfte weg»): Zeilen 0 / 0,27 / 0,47 s, 53 % steht ca. 1 s, Bildunterschrift erscheint mit der Ladezeit-Karte (steht 2,9 s).
 - Plus-Klicks alle 0,2 s, Lichtlinien-Wisch ab «bringen», Chips 0 / 0,17 / 0,33 s nach dem letzten Punkt, «Folge ich ✓» 1,5 s.
 - Abgabe `docs/r02/reel02-v3.mp4`: **32,1 s** (962 Frames), −14 LUFS.
+
+## Design-Durchgang (14.12.2026, Ref. 15: drei Pinterest-Videos, nur Look)
+Animationen und Timing unverändert. Standbilder: `docs/r02/design-durchgang/`.
+1. Titel flach: `wortHell`/`wortDunkel` ohne Prägung/Schatten, Laufweite −1,5 % (`TITEL_LAUFWEITE`).
+2. Lila-Bühne: fast flaches Dunkel-Lila `#2A1B5C` → Rand `#241653` (ΔL* 2,7), kein Spot, kein Lichtkegel, kein Glas-Glow. Ebenen und Ladezeit-Karte x 250–830, innerhalb der Glaskante.
+3. Linien-Icons (`Icon` in `Look.tsx`, 24er-Raster, Strich 1,5, alle 36 px): Pin, Schloss, Stern, Haken. Sterne Lila auf Hell, Weiss auf Dunkel; kein Gelb.
+4. Lila nur für Knopf, aktive Kachel, Haken, aktiven Preis. Marke-Karte und Rad-Karten neutral (Graphit, Weiss, Hellgrau); Knopf-Welt neutral dunkel; Stoppuhr-Ring Tinte.
+5. Texte linksbündig: Bildschirm-Kante `KANTE = 108`, auf den Karten je Szene (`KANTE_MARKE/STRUKTUR/KNOPF`), mit `r02BildX` gegen den Kamera-Zoom geprüft (≥ 86 px). Endkarte linksbündig.
+6. «04 · ???» entfernt, «Dein Gym · Olten» einzeilig, Mono-Labels mind. 28 px (in `mono()` erzwungen).
+7. Handy-Screens: dunkler Kopf mit Headline + lila Knopf, Foto (trainerin-a), 2 Textzeilen.
+8. Filmkorn: `Filmlook korn={0.25}` (Overlay-Rauschen, Abweichung pro Pixel meist < 3 %), Vignette 0,06, kein Flackern.

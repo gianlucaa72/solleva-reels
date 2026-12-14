@@ -90,7 +90,7 @@ export const Bewegungsunschaerfe: React.FC<{ f: number; tempo: number; render: (
 
 /** Feste Ebene über allem (nicht von der Kamera bewegt): Filmkorn, Vignette, 1–2 % Flackern. */
 /** vignette: Stärke des Randabfalls (Standard 0,42; auf hellen Flächen kleiner) */
-export const Filmlook: React.FC<{ vignette?: number }> = ({ vignette = 0.42 }) => {
+export const Filmlook: React.FC<{ vignette?: number; korn?: number; flackern?: boolean }> = ({ vignette = 0.42, korn = 0.22, flackern: mitFlackern = true }) => {
   const f = useCurrentFrame();
   const zufall = (n: number) => {
     const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
@@ -100,7 +100,7 @@ export const Filmlook: React.FC<{ vignette?: number }> = ({ vignette = 0.42 }) =
   const seed = f % 12;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <AbsoluteFill style={{ mixBlendMode: "overlay", opacity: 0.22 }}>
+      <AbsoluteFill style={{ mixBlendMode: "overlay", opacity: korn }}>
         <svg width="100%" height="100%">
           <filter id={`korn${seed}`}>
             <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" seed={seed} stitchTiles="stitch" />
@@ -110,7 +110,7 @@ export const Filmlook: React.FC<{ vignette?: number }> = ({ vignette = 0.42 }) =
         </svg>
       </AbsoluteFill>
       <AbsoluteFill style={{ background: `radial-gradient(ellipse 78% 62% at 50% 48%, transparent 58%, rgba(20,10,5,${vignette}) 100%)` }} />
-      <AbsoluteFill style={{ background: "#000", opacity: flackern }} />
+      {mitFlackern && <AbsoluteFill style={{ background: "#000", opacity: flackern }} />}
     </AbsoluteFill>
   );
 };

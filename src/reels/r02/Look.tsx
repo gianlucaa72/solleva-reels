@@ -2,7 +2,7 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { farben } from "../../brand/solleva";
-import { ARCHIVO, praegung } from "../r05/Look";
+import { ARCHIVO } from "../r05/Look";
 
 export const W = 1080;
 export const H = 1920;
@@ -19,6 +19,11 @@ export const r02 = {
   grau: farben.grau,
   gold: farben.gold,
   gruen: "#3FBF7F", // Ladebalken «schnell»
+  graphit: "#1D1C24", // neutrale dunkle Fläche (Design-Durchgang: Lila nur noch für Aktives)
+  hellgrau: "#EDEDF0",
+  linie: "#DCDCE2",
+  buehne: "#2A1B5C", // Lila-Bühne: fast flach (Rand #241653, ΔL* 2,7)
+  buehneRand: "#241653",
   rot: "#E5484D", // Ladebalken «zu langsam»
 };
 
@@ -42,6 +47,11 @@ const SATT: Record<string, { oben: string; mitte: string; unten: string; spot: s
   bernstein: { oben: "#E2A452", mitte: "#9A5A1E", unten: "#2E1708", spot: "255,240,210", kante: "255,214,150" },
 };
 export const SattesStudio: React.FC<{ ton: string; licht?: number }> = ({ ton, licht = 0.5 }) => {
+  if (ton === "violett") {
+    // Design-Durchgang: ruhiges, fast flaches Dunkel-Lila, kein Spot, kein Glow (Helligkeitsunterschied ΔL* < 3 %).
+    // Der Verlauf wandert ganz langsam, damit der Hintergrund lebt.
+    return <AbsoluteFill style={{ background: `radial-gradient(130% 90% at ${40 + licht * 20}% 35%, ${r02.buehne} 0%, ${r02.buehneRand} 100%)` }} />;
+  }
   const c = SATT[ton];
   return (
     <AbsoluteFill style={{ background: `radial-gradient(120% 75% at 50% 18%, ${c.oben} 0%, ${c.mitte} 48%, ${c.unten} 100%)` }}>
@@ -71,14 +81,8 @@ export const Baender: React.FC<{ phase?: number; staerke?: number }> = ({ phase 
 export const Welt: React.FC<{ ton: Ton; licht?: number; phase?: number }> = ({ ton, licht = 0.5, phase = 0 }) => {
   if (ton === "nacht") {
     return (
-      <AbsoluteFill style={{ background: `radial-gradient(80% 55% at 50% 40%, #1A1450 0%, ${farben.nacht} 75%)` }}>
-        {/* Bodenlinie mit violettem Schein, Staub im Licht */}
-        <div style={{ position: "absolute", left: 0, top: 1480, width: W, height: 3, background: "linear-gradient(90deg, transparent, rgba(169,139,255,.8), transparent)", boxShadow: "0 0 40px 8px rgba(108,63,212,.5)" }} />
-        <AbsoluteFill style={{ background: `radial-gradient(30% 40% at ${40 + licht * 20}% 0%, rgba(169,139,255,.28), transparent 70%)` }} />
-        {Array.from({ length: 26 }, (_, i) => (
-          <div key={i} style={{ position: "absolute", left: (i * 397) % W, top: 300 + ((i * 613) % 1100), width: 4, height: 4, borderRadius: 2, background: "rgba(246,245,252,.35)" }} />
-        ))}
-      </AbsoluteFill>
+      // Design-Durchgang: neutrales Dunkel, ohne lila Bodenlinie und Schein; nur ein leiser, wandernder Lichtfleck
+      <AbsoluteFill style={{ background: `radial-gradient(90% 60% at ${40 + licht * 20}% 38%, #22212B 0%, #15141B 100%)` }} />
     );
   }
   if (ton === "violett" || ton === "graphit" || ton === "bernstein") return <SattesStudio ton={ton} licht={licht} />;
@@ -86,7 +90,7 @@ export const Welt: React.FC<{ ton: Ton; licht?: number; phase?: number }> = ({ t
   return (
     <AbsoluteFill>
       <Studio licht={licht} />
-      {ton === "lavendel" && <AbsoluteFill style={{ background: `radial-gradient(70% 50% at 50% 35%, rgba(236,230,255,.9), rgba(236,230,255,.25) 70%, transparent)` }} />}
+      {ton === "lavendel" && <AbsoluteFill style={{ background: `radial-gradient(70% 50% at 50% 35%, rgba(250,250,252,.85), rgba(250,250,252,.2) 70%, transparent)` }} />}
       {ton === "raster" && (
         <AbsoluteFill style={{
           backgroundImage: "linear-gradient(rgba(20,18,58,.07) 2px, transparent 2px), linear-gradient(90deg, rgba(20,18,58,.07) 2px, transparent 2px)",
@@ -121,23 +125,24 @@ export const Kapsel: React.FC<{ text: string; y: number; stufe: number; haken?: 
 
 // ---------- Schrift ----------
 /** Schlüsselwort auf hellem Grund / Papier: Tinte mit violetter Prägung */
-export const wortHell = (size: number, tiefe = 6): React.CSSProperties => ({
+// Design-Durchgang (Ref. 15): Titel flach, ohne Prägung/Schatten, Laufweite −1,5 %. «tiefe» bleibt nur als Signatur.
+export const TITEL_LAUFWEITE = "-0.015em";
+export const wortHell = (size: number, _tiefe = 6): React.CSSProperties => ({
   fontFamily: ARCHIVO, fontWeight: 900, fontStretch: "112%", fontSize: size, lineHeight: 0.95,
-  textTransform: "uppercase", letterSpacing: "-0.01em", color: r02.tinte,
-  textShadow: [...praegung(tiefe, "#9a7cf0", "#3a1f96"), `0 ${tiefe + 12}px 26px rgba(40,30,90,.25)`].join(","),
+  textTransform: "uppercase", letterSpacing: TITEL_LAUFWEITE, color: r02.tinte,
 });
 /** Schlüsselwort auf Violett / Tinte: Weiss mit tiefer Prägung */
-export const wortDunkel = (size: number, tiefe = 6): React.CSSProperties => ({
+export const wortDunkel = (size: number, _tiefe = 6): React.CSSProperties => ({
   fontFamily: ARCHIVO, fontWeight: 900, fontStretch: "112%", fontSize: size, lineHeight: 0.95,
-  textTransform: "uppercase", letterSpacing: "-0.01em", color: "#fff",
-  textShadow: [...praegung(tiefe, "#3a1f96", "#120a40"), `0 ${tiefe + 12}px 26px rgba(10,5,40,.4)`].join(","),
+  textTransform: "uppercase", letterSpacing: TITEL_LAUFWEITE, color: "#fff",
 });
 /** ruhige Zeile (gesprochener Satzteil) */
 export const zeile = (size: number, farbe: string = r02.tinte): React.CSSProperties => ({
   fontFamily: ARCHIVO, fontWeight: 700, fontStretch: "100%", fontSize: size, lineHeight: 1.12, color: farbe,
 });
+/** Mono-Label: mind. 28 px auf 1080 px Breite (Design-Durchgang) */
 export const mono = (size: number, farbe: string = r02.tinte): React.CSSProperties => ({
-  fontFamily: "JetBrains Mono", fontWeight: 500, fontSize: size, color: farbe, letterSpacing: "0.02em",
+  fontFamily: "JetBrains Mono", fontWeight: 500, fontSize: Math.max(28, size), color: farbe, letterSpacing: "0.02em",
 });
 
 // ---------- Karte ----------
@@ -211,7 +216,7 @@ export const GymSeite: React.FC<{ w: number; h: number; dunkel?: boolean }> = ({
         <div style={{ width: w * 0.28, height: h * 0.2, borderRadius: w * 0.02, background: "linear-gradient(160deg,#7a6a5c,#3a302a)" }} />
         <div style={{ flex: 1 }}>
           {[0.9, 0.7, 0.5].map((b, i) => <div key={i} style={{ width: `${b * 100}%`, height: h * 0.018, borderRadius: 8, background: leise, marginBottom: h * 0.02 }} />)}
-          <div style={{ color: r02.gold, fontSize: w * 0.04 }}>★★★★★</div>
+          <Sterne farbe={r02.violett} />
         </div>
       </div>
     </div>
@@ -228,7 +233,7 @@ export const Stoppuhr: React.FC<{ d: number; sek: number; anteil: number }> = ({
       <div style={{ position: "absolute", left: 0, top: d * 0.1, width: d, height: d, borderRadius: "50%", background: "linear-gradient(160deg,#fff,#E6E4F0)", boxShadow: "0 40px 70px rgba(40,42,60,.30), inset 0 -10px 24px rgba(20,18,58,.08)" }}>
         <svg width={d} height={d} style={{ position: "absolute", inset: 0 }}>
           <circle cx={d / 2} cy={d / 2} r={r} stroke="rgba(20,18,58,.10)" strokeWidth={d * 0.06} fill="none" />
-          <circle cx={d / 2} cy={d / 2} r={r} stroke={r02.violett} strokeWidth={d * 0.06} fill="none" strokeLinecap="round"
+          <circle cx={d / 2} cy={d / 2} r={r} stroke={r02.tinte} strokeWidth={d * 0.06} fill="none" strokeLinecap="round"
             strokeDasharray={`${u * anteil} ${u}`} transform={`rotate(-90 ${d / 2} ${d / 2})`} />
         </svg>
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", ...mono(d * 0.2), fontWeight: 700 }}>0:0{sek}</div>
@@ -311,4 +316,25 @@ export const Bahn: React.FC<{ d: string; farbe?: string }> = ({ d, farbe = "rgba
   <svg width={W} height={H} style={{ position: "absolute", inset: 0, overflow: "visible", pointerEvents: "none" }}>
     <path d={d} stroke={farbe} strokeWidth={4} strokeDasharray="2 16" strokeLinecap="round" fill="none" />
   </svg>
+);
+
+// ---------- Linien-Icons (Design-Durchgang, ersetzen Emojis und gelbe Sterne) ----------
+// Alle im 24er-Raster mit 1,5 Strich, eine Farbe, alle gleich gross (ICON px).
+export const ICON = 36;
+export type IconName = "pin" | "schloss" | "stern" | "haken" | "hakenKreis";
+const ICON_PFADE: Record<IconName, React.ReactNode> = {
+  pin: <><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.4" /></>,
+  schloss: <><rect x="5" y="10.5" width="14" height="10" rx="2.2" /><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7" /><path d="M12 14.6v2.2" /></>,
+  stern: <path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8z" />,
+  haken: <path d="M5 12.5l4.4 4.3L19 7.4" />,
+  hakenKreis: <><circle cx="12" cy="12" r="9" /><path d="M7.8 12.3l2.9 2.9 5.6-5.7" /></>,
+};
+export const Icon: React.FC<{ name: IconName; farbe?: string; gefuellt?: boolean; style?: React.CSSProperties }> = ({ name, farbe = r02.tinte, gefuellt, style }) => (
+  <svg width={ICON} height={ICON} viewBox="0 0 24 24" fill={gefuellt ? farbe : "none"} stroke={farbe} strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, display: "block", ...style }}>
+    {ICON_PFADE[name]}
+  </svg>
+);
+/** Bewertung: fünf Sterne (Weiss auf Dunkel, Lila auf Hell), gleiche Grösse wie alle Icons */
+export const Sterne: React.FC<{ farbe: string; anzahl?: number }> = ({ farbe, anzahl = 5 }) => (
+  <div style={{ display: "flex", gap: 2, flexShrink: 0 }}>{Array.from({ length: anzahl }, (_, i) => <Icon key={i} name="stern" farbe={farbe} gefuellt />)}</div>
 );
