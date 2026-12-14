@@ -73,6 +73,6 @@ Referenzen des Nutzers sind die Vorlage, so nah wie möglich daran bauen. Text m
 
 ## Offen
 - Ratsche erledigt: Favoriten ratsche-18 (rollt aus) und ratsche-19 (gleichmässig).
-- Musik (basslastiger Beat ohne Gesang): Reel 2 hat drei Vorschläge (docs/r02/KONZEPT.md, v5), Wahl offen.
+- Musik Reel 2: «New Bass 01» (Mixkit 720, Lily J), basslastig ohne Gesang, gewählt 14.12.2026.
 - Tiefere Stimme bei Higgsfield testen (kostet Credits, nur mit Freigabe).
 - Collage-Foto-Objekte (Hände, Geräte) via Higgsfield erst nach Freigabe.

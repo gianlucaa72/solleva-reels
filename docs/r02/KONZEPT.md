@@ -168,3 +168,5 @@ Animationen und Timing unverändert. Standbilder: `docs/r02/design-durchgang/`.
   - B «New Bass 01» (Lily J, 123 BPM), ab 19,99 s: Bass setzt bei 2,4 s ein, Hi-Hats kommen beim Schnitt ins Weiss (25,8 s).
   - C «Uplifting Bass» (Lily J, 89 BPM), ab 53,47 s: voller Groove, das Song-Ende liegt auf der Endkarte («Folge», 29,2 s).
 - Ohne Musik: `reel02-v5-ohne-musik.mp4` (für den Fall, dass die Musik in Instagram dazukommt).
+- **Gewählt (Gianluca): B «New Bass 01»** → Abgabe `docs/r02/reel02-v5.mp4` (32,1 s, −14,2 LUFS, Spitze −1,3 dBFS). A und C entfernt.
+  Neu mischen: `python3 -I tools/r02_mix.py docs/r02/reel02-v4.mp4 <ton.wav> assets/r02/musik/new-bass-01-mixkit-720.mp3 19.99 docs/r02/reel02-vN.mp4`
