@@ -14,7 +14,18 @@ type Fleck = { farbe: string; op: number; x: number; y: number; d: number; ax: n
 // ---------- 2. Lichteinfall ----------
 // Ein weicher Schein vom Rand (oben ODER unten), keine Kanten, pulsiert ± 5 % über 4 s.
 type Einfall = { von: "oben" | "unten"; farbe: string; op: number };
-export type Stimmung = { flecken: Fleck[]; einfall: Einfall };
+// ---------- 4. Feines Raster (nur helle Szenen) ----------
+// Linien 1 px, Deckkraft 8 %, zum Rand weich ausgeblendet; die Lichtflecken wandern darüber.
+export type Stimmung = { flecken: Fleck[]; einfall: Einfall; raster?: boolean };
+const RASTER = 54; // Zellgrösse in px
+const FeinRaster: React.FC = () => (
+  <AbsoluteFill style={{
+    backgroundImage: "linear-gradient(rgba(20,18,58,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(20,18,58,.08) 1px, transparent 1px)",
+    backgroundSize: `${RASTER}px ${RASTER}px`, backgroundPosition: `${540 % RASTER}px ${960 % RASTER}px`,
+    maskImage: "radial-gradient(68% 52% at 50% 48%, #000 30%, rgba(0,0,0,.5) 60%, transparent 100%)",
+    WebkitMaskImage: "radial-gradient(68% 52% at 50% 48%, #000 30%, rgba(0,0,0,.5) 60%, transparent 100%)",
+  }} />
+);
 
 const S = 30; // Frames pro Sekunde
 export const STIMMUNGEN = {
@@ -26,6 +37,7 @@ export const STIMMUNGEN = {
       { farbe: "#F6F2FF", op: 0.1, x: 620, y: 1750, d: 1000, ax: 190, ay: 90, px: 10 * S, py: 14 * S, phase: 4.2 },
     ],
     einfall: { von: "oben", farbe: "236,230,255", op: 0.5 },
+    raster: true,
   },
   // Struktur (Raster): hell, Licht von oben (wie das Oberlicht im Studio)
   struktur: {
@@ -60,6 +72,7 @@ export const STIMMUNGEN = {
       { farbe: "#E4DBFF", op: 0.08, x: 760, y: 1750, d: 1000, ax: 180, ay: 100, px: 10 * S, py: 13 * S, phase: 5.1 },
     ],
     einfall: { von: "oben", farbe: "228,219,255", op: 0.4 },
+    raster: true,
   },
 } satisfies Record<string, Stimmung>;
 
@@ -69,6 +82,7 @@ export const Atmosphaere: React.FC<{ f: number; s: Stimmung }> = ({ f, s }) => {
   const y = e.von === "oben" ? "-8%" : "108%";
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
+      {s.raster && <FeinRaster />}
       {/* Lichteinfall: elliptischer Schein, läuft ohne Kante aus */}
       <AbsoluteFill style={{
         opacity: e.op * puls,

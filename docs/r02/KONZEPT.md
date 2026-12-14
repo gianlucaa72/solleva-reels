@@ -187,3 +187,12 @@ Inhalt, Animationen und Timing unverändert. Code: `src/reels/r02/Atmosphaere.ts
 5. Vignette 8 %, Filmkorn unverändert (2–3 %).
 6. Licht-Sweep (1,2 s, max. 10 %, diagonal) einmal bei Riss, Fundament (Spotlight) und Schnitt ins Weiss, jeweils in der neuen Welt (hinter dem Inhalt).
 - Prüfung: `docs/r02/hintergrund/` (Standbilder 7 s, 23 s, 31,5 s) und `docs/r02/hintergrund-ausschnitt-0020-0025.mp4`.
+
+## Float-Kurve für Schwebendes (14.12.2026, Ref. 16 Blatt-Video, nur Bewegungsprinzip, Entwurf)
+- `src/lib/float.ts`: Weg-Rest `0,85·e^(−t/0,42) + 0,15·e^(−t/1,3)` (0,6 s → 70 % geschafft, 3 s → 1,6 %, 4 s → 0,7 %), Rotation gleiche Form 1/0,75-mal langsamer (läuft ca. 1 s länger), Restdrift 1,5/1,2 px und ±0,3° (Perioden 6/7,4/8,6 s), `schwebSchatten` (26 px nach unten auf dem Bildschirm, Blur 50, 18–24 %).
+- Rad (Opener): Anlauf mit Float, Ziel 4,38 (die «4» liegt auf «vier» in der Mitte), Überschuss beim Weiterdrehen abgezogen; jede Karte startet 8° verdreht, Restdrift; Schwebe-Schatten blendet bis zur Landung in den Stapel-Schatten über.
+- MARKE: Farbchips fächern mit Float (Start ±7–9° versetzt), Aa-Karten aus gegenüberliegenden Ecken (oben rechts / unten links, diagonal gespiegelt), Foto fällt aus 420 px (statt 700, damit es vor dem Riss fast liegt), Start 9° versetzt.
+- STRUKTUR: Kacheln schweben paarweise diagonal gespiegelt herein (oben rechts / unten links, kurzer Weg neben dem Titel), sortieren sich mit Float, Rotation läuft nach; beim Zusammensaugen exakt gerade auf der Knopf-Position (Morph unverändert).
+- Helle Szenen (Rad/Marke, Weiss): feines Raster 1 px, 8 %, Zelle 54 px, weich ausgeblendet, Lichtflecken darüber. Struktur behält ihr eigenes Raster (2 px, wandert).
+- Unverändert: Klicks, Knopf-Morphs, Riss, Lichtlinien, Lichtwisch.
+- Ausschnitte: `docs/r02/float-opener-0000-0004.mp4`, `docs/r02/float-marke-0430-0830.mp4`.

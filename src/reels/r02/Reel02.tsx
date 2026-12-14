@@ -16,6 +16,7 @@ import { Schriften } from "../../components/Basis";
 import { Filmlook } from "../../kamera/welt";
 import { Ton as Effekt } from "../../lib/kamera";
 import { Atmosphaere, Kontaktschatten, LichtSweep, STIMMUNGEN } from "./Atmosphaere";
+import { floatDrehRest, floatDrift, floatRestS, floatWeg, schwebSchatten } from "../../lib/float";
 import { fortschritt, kurve, overshoot } from "../../lib/bewegung";
 import { flussKamera, kameraCss, Wegpunkt } from "../../lib/flussKamera";
 import { SchriftenR04 } from "../r04/Look";
@@ -76,9 +77,11 @@ const PLATZ: (number | string)[] = ["e0", "e1", 2, "e2", 0, 1, 3, "e3", "e4", "e
 
 // Rad-Stellung k (welcher Platz in der Mitte liegt)
 const radK = (f: number) => {
-  const anlauf = 4 - 6.5 * Math.pow(1 - p(f, 0, 46), 3); // dreht ab Frame 0 schnell an und bremst auf «vier»
+  // Float-Kurve (Ref. 16): 70 % des Weges in 0,6 s, dann langer Ausklang. Ziel 4,38, damit die «4» genau auf «vier»
+  // in der Mitte liegt (Rest 6 % + Drift); der Überschuss wird beim Weiterdrehen abgezogen (Endstellung wie bisher).
+  const anlauf = 4.38 - 6.88 * floatRestS(f / FPS);
   const drift = 0.006 * Math.max(0, f - 40); // danach langsam weiter (Ref. B)
-  const dreh = 1.75 * inOut(p(f, T.dreh, 30)); // Glaskarte in die Mitte
+  const dreh = 1.37 * inOut(p(f, T.dreh, 30)); // Glaskarte in die Mitte
   return anlauf + drift + dreh;
 };
 const radPose = (platz: number, k: number, extraSpin = 0): Pose => {
@@ -90,6 +93,12 @@ const radPose = (platz: number, k: number, extraSpin = 0): Pose => {
   return { cx: RAD.px + RAD.r * Math.cos(a), cy: RAD.py + RAD.r * Math.sin(a), w: RAD.w * sk, h: RAD.h * sk, rot: winkel, rx: 0, op: 1, z: -Math.abs(winkel) };
 };
 
+// Rad-Karte mit Float: Rotation startet 8° versetzt und dreht langsamer aus als das Rad, Restdrift je Karte
+const radPoseF = (platz: number, f: number): Pose => {
+  const ps = radPose(platz, radK(f));
+  const d = floatDrift(f, platz);
+  return { ...ps, cx: ps.cx + d.x, cy: ps.cy + d.y, rot: ps.rot + 8 * floatDrehRest(f) + d.r };
+};
 // Stapel: Fortschritt (welche Karte vorne liegt) und Rücklauf
 const vorrueck = (f: number) => (f >= LINIE ? 1 : 0) + fortschritt(f, SAUG, TAUSCH - SAUG, kurve.heavy); // beide Schritte verdeckt (Lichtlinie, Knopf-Morph)
 const fallT = (i: number, f: number) => {
@@ -129,7 +138,7 @@ const lerpPose = (a: Pose, b: Pose, t: number): Pose => ({
 // Karte 0 (VIER) ist der Anker: alle anderen ziehen sich auf sie zusammen
 // Karte 0 zieht dabei in die Bildmitte (nicht oben links aus dem Bild)
 const KONV_ZIEL: Pose = { cx: 540, cy: 880, w: 800, h: 508, rot: -8, rx: 0, op: 1, z: 0 };
-const anker = (f: number): Pose => lerpPose(radPose(PLATZ.indexOf(0), radK(Math.min(f, FLUG))), KONV_ZIEL, heavy(p(f, KONV, KONV_D)));
+const anker = (f: number): Pose => lerpPose(radPoseF(PLATZ.indexOf(0), Math.min(f, FLUG)), KONV_ZIEL, heavy(p(f, KONV, KONV_D)));
 const flugPose = (f: number): Pose => {
   const t = flugT(f);
   const ps = lerpPose(anker(FLUG), stapelPose(0), t);
@@ -137,9 +146,9 @@ const flugPose = (f: number): Pose => {
 };
 // Rad → zusammenziehen → Flug; Schichten 1–3 gleiten nach der Landung hinter der Marke hervor
 const einlaufPose = (platz: number, i: number | null, f: number): Pose => {
-  if (f < KONV) return radPose(platz, radK(f));
+  if (f < KONV) return radPoseF(platz, f);
   if (i === 0) return f < FLUG ? anker(f) : flugPose(f);
-  if (f < FLUG) return lerpPose(radPose(platz, radK(f)), anker(f), heavy(p(f, KONV, KONV_D)));
+  if (f < FLUG) return lerpPose(radPoseF(platz, f), anker(f), heavy(p(f, KONV, KONV_D)));
   if (i === null) return flugPose(f);
   const q = Math.max(0, i - vorrueck(f));
   return lerpPose(flugPose(f), stapelPose(q), heavy(p(f, LANDUNG + (i - 1) * 3, 16)));
@@ -287,9 +296,9 @@ const VierInhalt: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-const FotoKarte: React.FC = () => (
+const FotoKarte: React.FC<{ schatten?: string }> = ({ schatten = "0 30px 50px rgba(20,10,60,.45)" }) => (
   // echtes Foto (Higgsfield, freigegeben 13.12.2026, Variante A)
-  <div style={{ width: 300, height: 360, borderRadius: 18, background: "#fff", padding: 14, boxShadow: "0 30px 50px rgba(20,10,60,.45)" }}>
+  <div style={{ width: 300, height: 360, borderRadius: 18, background: "#fff", padding: 14, boxShadow: schatten }}>
     <div style={{ position: "relative", width: "100%", height: 270, borderRadius: 10, overflow: "hidden", background: "#2E1708" }}>
       <Img src={staticFile("assets/r02/foto/trainerin-a.png")} style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "45% 40%" }} />
     </div>
@@ -304,13 +313,17 @@ const MarkeInhalt: React.FC<{ f: number }> = ({ f }) => {
   const hin = easeIn(p(f, T.flip, T.farben - T.flip));
   const zurueck = heavy(p(f, T.farben, 8));
   const nachFlip = f >= T.farben;
-  const faecher = feder(f, T.farben + 4, 12, 140, 0.9);
-  const aa = feder(f, T.schriften, 14, 150, 1);
-  const foto = feder(f, T.echte + 2, 10, 120, 1);
+  // Float-Kurve (Ref. 16): Fächer, Verschieben und Foto schnell rein, langer Ausklang, Rotation läuft nach
+  const faecher = floatWeg(f - (T.farben + 4));
+  const faecherDreh = floatDrehRest(f - (T.farben + 4));
+  const aa = floatWeg(f - T.schriften);
+  const foto = floatWeg(f - (T.echte + 2));
+  const fotoDreh = floatDrehRest(f - (T.echte + 2));
+  const fotoDrift = floatDrift(f, 7);
   const farbKarten = [
-    { c: r02.tinte, t: "60 %", r: -14, x: -150 },
-    { c: "#F6F5FC", t: "30 %", r: -3, x: 0 },
-    { c: "#8A62F2", t: "10 %", r: 9, x: 150 },
+    { c: r02.tinte, t: "60 %", r: -14, x: -150, v: -8 },
+    { c: "#F6F5FC", t: "30 %", r: -3, x: 0, v: 7 },
+    { c: "#8A62F2", t: "10 %", r: 9, x: 150, v: -9 },
   ];
   return (
     <>
@@ -328,25 +341,37 @@ const MarkeInhalt: React.FC<{ f: number }> = ({ f }) => {
         )}
         {nachFlip && (
           <div style={{ position: "absolute", left: 340, top: 60, width: 220, height: 300, transform: `rotateY(${-90 * (1 - zurueck)}deg)` }}>
-            {farbKarten.map((k, j) => (
-              <div key={k.t} style={{
-                position: "absolute", left: 0, top: 0, width: 220, height: 300, borderRadius: 22, background: k.c,
-                transform: `translateX(${k.x * faecher - aa * 120}px) translateY(${(1 - faecher) * -8 * j}px) rotate(${k.r * faecher}deg)`,
-                boxShadow: "0 24px 40px rgba(20,10,60,.4)", padding: 22, ...wortHell(56, 0), color: k.c === "#F6F5FC" ? r02.tinte : "#fff", textShadow: "none", zIndex: j,
-              }}>{k.t}</div>
-            ))}
+            {farbKarten.map((k, j) => {
+              const d = floatDrift(f, j + 1);
+              const rot = k.r * (1 - faecherDreh) + k.v * faecherDreh + d.r; // startet versetzt, dreht langsamer aus
+              return (
+                <div key={k.t} style={{
+                  position: "absolute", left: 0, top: 0, width: 220, height: 300, borderRadius: 22, background: k.c,
+                  transform: `translateX(${k.x * faecher - aa * 120 + d.x}px) translateY(${(1 - faecher) * -8 * j + d.y}px) rotate(${rot}deg)`,
+                  boxShadow: schwebSchatten(rot, 0.22, 26, 50, "20,10,60"), padding: 22, ...wortHell(56, 0), color: k.c === "#F6F5FC" ? r02.tinte : "#fff", textShadow: "none", zIndex: j,
+                }}>{k.t}</div>
+              );
+            })}
           </div>
         )}
-        {[{ y: 70, s: { ...wortHell(80, 0), textTransform: "none" as const, textShadow: "none" } }, { y: 230, s: { fontFamily: "Instrument Serif", fontStyle: "italic" as const, fontSize: 92, color: r02.violett } }].map((a, j) => (
-          <div key={j} style={{
-            position: "absolute", left: 640, top: a.y, width: 220, height: 140, borderRadius: 22, background: "#fff", padding: "14px 24px",
-            boxShadow: "0 24px 40px rgba(20,10,60,.4)", transform: `translateX(${(1 - feder(f, T.schriften + j * 4, 14, 150, 1)) * 500}px) rotate(${j ? 4 : -3}deg)`, ...a.s,
-          }}>Aa</div>
-        ))}
+        {/* zwei Aa-Karten kommen gleichzeitig: aus gegenüberliegenden Ecken (oben rechts / unten links), diagonal gespiegelt */}
+        {[{ y: 70, s: { ...wortHell(80, 0), textTransform: "none" as const, textShadow: "none" } }, { y: 230, s: { fontFamily: "Instrument Serif", fontStyle: "italic" as const, fontSize: 92, color: r02.violett } }].map((a, j) => {
+          const start = T.schriften + j * 4;
+          const rest = 1 - floatWeg(f - start);
+          const vz = j ? -1 : 1; // Karte 0 von oben rechts, Karte 1 von unten links
+          const d = floatDrift(f, j + 4);
+          const rot = (j ? 4 : -3) + vz * 9 * floatDrehRest(f - start) + d.r;
+          return (
+            <div key={j} style={{
+              position: "absolute", left: 640, top: a.y, width: 220, height: 140, borderRadius: 22, background: "#fff", padding: "14px 24px",
+              boxShadow: schwebSchatten(rot, 0.22, 26, 50, "20,10,60"), transform: `translate(${vz * 700 * rest + d.x}px, ${-vz * 480 * rest + d.y}px) rotate(${rot}deg)`, ...a.s,
+            }}>Aa</div>
+          );
+        })}
         {/* echte Bilder: Foto fällt von oben auf das Moodboard und landet mit Gewicht */}
         {f >= T.echte && (
-          <div style={{ position: "absolute", left: 470, top: 120, transform: `translateY(${(1 - foto) * -700}px) rotate(${mix(-20, 7, foto)}deg)`, zIndex: 5 }}>
-            <FotoKarte />
+          <div style={{ position: "absolute", left: 470, top: 120, transform: `translate(${fotoDrift.x}px, ${(1 - foto) * -420 + fotoDrift.y}px) rotate(${7 - 9 * fotoDreh + fotoDrift.r}deg)`, zIndex: 5 }}>
+            <FotoKarte schatten={schwebSchatten(7 - 9 * fotoDreh, 0.24, 28, 54, "20,10,60")} />
           </div>
         )}
       </div>
@@ -397,17 +422,27 @@ const StrukturInhalt: React.FC<{ f: number }> = ({ f }) => {
       {f >= KMORPH && f < KMORPH + KMORPH_D && <KachelZuKnopf f={f} />}
       {f < KMORPH && [1, 2, 3, 4, 5, 0].map((j) => {
         const k = KACHELN[j];
-        const ord = feder(f, T.fuenf + 4 + j * 4, 13, 140, 0.9);
+        // Float-Kurve (Ref. 16): Kacheln schweben herein (je zwei gleichzeitig aus gegenüberliegenden Ecken, diagonal
+        // gespiegelt), sortieren sich mit Float ins Raster, Rotation läuft nach, Restdrift bis zum Zusammensaugen
+        const ein = T.zwei + 10 + j * 2, sort = T.fuenf + 4 + j * 4;
+        const einRest = 1 - floatWeg(f - ein);
+        const ord = floatWeg(f - sort);
         const saug = fortschritt(f, SAUG, SAUG_D, kurve.heavy);
-        const zx = mix(430 + (j % 2) * 215, KACHEL_ZIEL.x, saug), zy = mix(300 + Math.floor(j / 2) * 150, KACHEL_ZIEL.y, saug);
+        const gx = 430 + (j % 2) * 215, gy = 300 + Math.floor(j / 2) * 150; // Platz im Raster
         const ux = [500, 690, 420, 640, 520, 700][j], uy = [520, 300, 700, 600, 330, 450][j], ur = [-18, 12, 8, -10, 22, -6][j];
-        const schweb = (1 - ord) * Math.sin(f / 11 + j) * 6;
+        // gerade von oben rechts, ungerade von unten links (diagonal gespiegelt); kurzer Weg, damit keine Kachel
+        // über «Struktur.» oder die Stoppuhr fliegt
+        const vz = j % 2 ? -1 : 1;
+        const d = floatDrift(f, j + 10);
+        const ruhe = 1 - saug; // beim Zusammensaugen keine Restdrift (Morph bleibt knackig)
+        const rotEin = ur + vz * 8 * floatDrehRest(f - ein);
+        const rot = (mix(rotEin, 0, 1 - floatDrehRest(f - sort)) + d.r) * ruhe; // beim Saugen gerade, wie der Knopf-Morph erwartet
         return (
           <div key={k} style={{
-            position: "absolute", left: mix(ux, zx, ord), top: mix(uy, zy, ord) + schweb, width: 195, height: 130, borderRadius: 20,
-            background: j === 0 ? `linear-gradient(150deg, #8A62F2, ${r02.violett})` : "#fff", boxShadow: "0 14px 26px rgba(20,18,58,.16)",
-            transform: `rotate(${mix(ur, 0, ord)}deg)`, padding: "16px 20px", ...zeile(30, j === 0 ? "#fff" : r02.tinte), fontWeight: 800,
-            opacity: p(f, T.zwei + 10 + j * 2, 6),
+            position: "absolute", left: mix(mix(ux + vz * 140 * einRest, gx, ord) + d.x, KACHEL_ZIEL.x, saug), top: mix(mix(uy - vz * 100 * einRest, gy, ord) + d.y, KACHEL_ZIEL.y, saug), width: 195, height: 130, borderRadius: 20,
+            background: j === 0 ? `linear-gradient(150deg, #8A62F2, ${r02.violett})` : "#fff", boxShadow: schwebSchatten(rot, 0.18, 24, 46, "20,18,58"),
+            transform: `rotate(${rot}deg)`, padding: "16px 20px", ...zeile(30, j === 0 ? "#fff" : r02.tinte), fontWeight: 800,
+            opacity: p(f, ein, 6),
           }}>
             {k}
             <div style={{ position: "absolute", left: 20, bottom: 18, width: 110, height: 10, borderRadius: 5, background: j === 0 ? "rgba(255,255,255,.4)" : "rgba(20,18,58,.12)" }} />
@@ -572,7 +607,10 @@ const KartenRahmen: React.FC<{ ps: Pose; glas?: boolean; grund: string; f: numbe
     transform: `rotate(${ps.rot}deg) rotateY(${ps.ry ?? 0}deg) rotateX(${ps.rx}deg)`,
     boxShadow: glas
       ? `0 30px 60px rgba(40,42,60,.14), inset 0 0 0 2px rgba(255,255,255,.85), inset 0 2px 0 #fff`
-      : "0 40px 70px rgba(40,42,60,.30), 0 8px 18px rgba(40,42,60,.18), inset 0 2px 0 rgba(255,255,255,.25)",
+      : (() => {
+          const st = p(f, FLUG, LANDUNG - FLUG); // 0 = schwebt im Rad, 1 = steht im Stapel
+          return `${schwebSchatten(ps.rot, 0.2 * (1 - st))}, 0 40px 70px rgba(40,42,60,${(0.3 * st).toFixed(3)}), 0 8px 18px rgba(40,42,60,${(0.18 * st).toFixed(3)}), inset 0 2px 0 rgba(255,255,255,.25)`;
+        })(),
     background: glas ? `linear-gradient(135deg, rgba(255,255,255,${0.42 + 0.2 * dunkleWelt}) 0%, rgba(255,255,255,${0.1 + 0.12 * dunkleWelt}) 38%, rgba(255,255,255,${0.04 + 0.1 * dunkleWelt}) 60%, rgba(255,255,255,.30) 100%)` : grund,
     backdropFilter: glas ? "blur(5px) saturate(1.2)" : undefined,
   }}>
