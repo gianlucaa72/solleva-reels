@@ -170,3 +170,10 @@ Animationen und Timing unverändert. Standbilder: `docs/r02/design-durchgang/`.
 - Ohne Musik: `reel02-v5-ohne-musik.mp4` (für den Fall, dass die Musik in Instagram dazukommt).
 - **Gewählt (Gianluca): B «New Bass 01»** → Abgabe `docs/r02/reel02-v5.mp4` (32,1 s, −14,2 LUFS, Spitze −1,3 dBFS). A und C entfernt.
   Neu mischen: `python3 -I tools/r02_mix.py docs/r02/reel02-v4.mp4 <ton.wav> assets/r02/musik/new-bass-01-mixkit-720.mp3 19.99 docs/r02/reel02-vN.mp4`
+
+## v6 (14.12.2026): Sounds der 4. Schicht
+- Feedback Gianluca: die ersten zwei Sounds der 4. Schicht passten nicht (zwei Whooshes + schwerer Studio-Licht-Schlag); beim Hochgehen der Ebenen «praktisch gar kein Ton».
+- Stapel zieht sich zum Lichtpunkt zusammen: ein tiefer, weicher Luftsog (whoosh-06, Mixkit 2604) statt whoosh-03 + Fast-Whoosh.
+- Spotlight geht an: echter Zugschalter-Klack (schalter-01, Mixkit 1891, nur der zweite Klack) statt «heavy studio light».
+- Ebenen steigen aus dem Glas: jede ploppt beim Ankommen (pop-02, Mixkit 3005), Tonhöhe steigt 1 → 1,12 → 1,26 (neue Ton-Eigenschaft `ton` = `toneFrequency`). Pegel etwa 8 dB unter der Stimme, statt glas-04 (rund 20 dB darunter).
+- Rest unverändert. Abgabe `docs/r02/reel02-v6.mp4` (32,1 s, −14,1 LUFS, Spitze −0,6 dBTP); Hörausschnitt `docs/r02/reel02-v6-schicht4.mp4` (15,5–19,5 s).

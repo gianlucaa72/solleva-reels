@@ -835,5 +835,23 @@
   "dauer": 11.7,
   "einsatz": 0.1,
   "hit": 6.12
+ },
+ {
+  "datei": "whoosh-06-deep-air-woosh.mp3",
+  "kategorie": "whoosh",
+  "titel": "Deep air woosh: tiefer Luftsog (Reel 2, Lichtpunkt)",
+  "quelle": "https://assets.mixkit.co/active_storage/sfx/2604/2604-preview.mp3",
+  "dauer": 2.98,
+  "einsatz": 0.01,
+  "hit": 0.49
+ },
+ {
+  "datei": "schalter-01-light-pull-switch.mp3",
+  "kategorie": "schalter",
+  "titel": "Light pull switch: Zugschalter, zwei Klacks (0,14 s / 0,42 s) (Reel 2, Spotlight)",
+  "quelle": "https://assets.mixkit.co/active_storage/sfx/1891/1891-preview.mp3",
+  "dauer": 1.22,
+  "einsatz": 0.12,
+  "hit": 0.42
  }
 ]

@@ -30,4 +30,4 @@ Status: **wird vom Nutzer angehört**; Favoriten und Ergänzungen folgen.
 - **ratsche-19** (Knopf, lang, gleichmässig): für Zähler, Kalender, längere Drehbewegungen
 
 ## Erweiterung Reel 2 (14.12.2026)
-Neu aus Mixkit: karte-01…04 (3175, 2002, 2001, 1994), papier-06 (2386), glas-03…06 (2836, 2936, 2183, 1527), ui-01…05 (2573, 2568, 3124, 2580, 2867), klick-06 (2585), pop-06 (2356), uhr-01 (1059). Grund: swish-06 lief 6× durchs Reel, auch dort, wo Karten sich zusammenfächern.
+Neu aus Mixkit: karte-01…04 (3175, 2002, 2001, 1994), papier-06 (2386), glas-03…06 (2836, 2936, 2183, 1527), ui-01…05 (2573, 2568, 3124, 2580, 2867), klick-06 (2585), pop-06 (2356), uhr-01 (1059), whoosh-06 tiefer Luftsog (2604), schalter-01 Zugschalter (1891). Grund: swish-06 lief 6× durchs Reel, auch dort, wo Karten sich zusammenfächern.

@@ -1238,12 +1238,15 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean; korn?: num
           <Effekt nr="neu-soft-wind-swoosh-lo-3" bei={MORPH + 6} vor={1} vol={0.32} />
           <Effekt nr="pop-06" bei={TOAST + 3} vol={0.11} />
           {/* Lichtpunkt → Spotlight, Glas fällt ins Licht und setzt auf */}
-          <Effekt nr="whoosh-03" bei={PUNKT - 2} vol={0.14} />
-          <Effekt nr="neu-fast-whoosh-transition" bei={PUNKT + 3} vor={2} vol={0.22} />
-          <Effekt nr="neu-heavy-studio-light-s-4" bei={SPOT + 1} vol={0.4} />
+          {/* v6: ein tiefer Luftsog statt zwei Whooshes, Spotlight = echter Zugschalter (nur der zweite Klack) */}
+          <Effekt nr="whoosh-06" bei={PUNKT} vol={0.09} />
+          <Effekt nr="schalter-01" bei={SPOT} ab={0.38} max={0.8} vol={0.33} />
           <Effekt nr="glas-05" bei={GLAS_FALL + 15} vol={0.25} />
           {/* Ebenen steigen aus dem Glas, Ladezeit-Karte dreht, Zähler läuft auf 53 % */}
-          <Effekt nr="glas-04" bei={T.schnell + 6} vol={0.1} />
+          {/* v6: jede Ebene «ploppt» beim Ankommen hörbar, Tonhöhe steigt mit jeder Ebene */}
+          <Effekt nr="pop-02" bei={T.schnell + 7} vol={0.16} />
+          <Effekt nr="pop-02" bei={T.schnell + 15} vol={0.16} ton={1.12} />
+          <Effekt nr="pop-02" bei={T.schnell + 21} vol={0.17} ton={1.26} />
           <Effekt nr="neu-soft-wind-swoosh-lo-4" bei={T.laedt + 4} vor={1} vol={0.15} />
           <Effekt nr="ratsche-19" bei={T.mehr - 2} ab={0} max={1} vol={0.39} />
           {/* Glas gleitet raus, Sturz */}

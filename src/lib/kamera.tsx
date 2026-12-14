@@ -42,14 +42,16 @@ export const soundNr = (nr: string) => {
   return s;
 };
 
-/** nr z. B. "swish-02"; bei = Frame, auf dem der Hit liegen soll; vor = Frames, die der Hit VOR dem Ereignis liegt (Swish 1–3). */
-export const Ton: React.FC<{ nr: string; bei: number; vol?: number; vor?: number; max?: number; ab?: number }> = ({
+/** nr z. B. "swish-02"; bei = Frame, auf dem der Hit liegen soll; vor = Frames, die der Hit VOR dem Ereignis liegt (Swish 1–3).
+ *  ton = Tonhöhe (1 = Original, 1.12 = etwas höher; wirkt nur im Render). */
+export const Ton: React.FC<{ nr: string; bei: number; vol?: number; vor?: number; max?: number; ab?: number; ton?: number }> = ({
   nr,
   bei,
   vol = 0.6,
   vor = 0,
   max,
   ab,
+  ton,
 }) => {
   const s = soundNr(nr);
   if (ab !== undefined) {
@@ -57,7 +59,7 @@ export const Ton: React.FC<{ nr: string; bei: number; vol?: number; vor?: number
     const len = Math.round((max ?? s.dauer - ab) * 30);
     return (
       <Sequence from={Math.max(0, bei - vor)} durationInFrames={Math.max(1, len)} layout="none">
-        <Audio src={staticFile(pfad(s.datei))} startFrom={Math.round(ab * 30)} volume={vol} />
+        <Audio src={staticFile(pfad(s.datei))} startFrom={Math.round(ab * 30)} volume={vol} toneFrequency={ton} />
       </Sequence>
     );
   }
@@ -67,7 +69,7 @@ export const Ton: React.FC<{ nr: string; bei: number; vol?: number; vor?: number
   const len = Math.round((max ?? s.dauer) * 30);
   return (
     <Sequence from={Math.max(0, from)} durationInFrames={Math.max(1, len - start)} layout="none">
-      <Audio src={staticFile(pfad(s.datei))} startFrom={start} volume={vol} />
+      <Audio src={staticFile(pfad(s.datei))} startFrom={start} volume={vol} toneFrequency={ton} />
     </Sequence>
   );
 };
