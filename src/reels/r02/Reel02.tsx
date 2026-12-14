@@ -981,7 +981,7 @@ const PillenPunkte: React.FC<{ f: number }> = ({ f }) => (
 // das Handy fällt drumherum weg (11 Frames, schneller als der Einstieg), «Solleva» steigt darüber aus einer Maske.
 const ENDE = T.folge - 4, ENDE_D = 18;
 const PILLE_HANDY = { x: 389.3, y: 893.3, w: 260, h: 46.4 }; // «Probetraining buchen» im Handy (Bildschirm-Koordinaten)
-const END_KNOPF = { x: 100, y: 1000, w: 540, h: 130 }; // linksbündig an der gemeinsamen Kante
+const END_KNOPF = { x: 270, y: 1000, w: 540, h: 130 }; // Endkarte zentriert (Wunsch Gianluca)
 const EndKnopf: React.FC<{ f: number; druck: number; gefolgt: boolean }> = ({ f, druck, gefolgt }) => {
   const m = fortschritt(f, ENDE, ENDE_D, kurve.heavy);
   const roll = fortschritt(f, ENDE + 3, 12, kurve.heavy); // Beschriftung rollt: alt raus nach oben, neu von unten
@@ -1008,12 +1008,11 @@ const EndKnopf: React.FC<{ f: number; druck: number; gefolgt: boolean }> = ({ f,
 };
 // steigt aus einer Maske (kein Einblenden)
 const Maske: React.FC<{ f: number; t: number; top: number; h: number; children: React.ReactNode }> = ({ f, t, top, h, children }) => {
-  // linksbündig an der gemeinsamen Kante
   if (f < t) return null;
   const e = fortschritt(f, t, 14, kurve.land);
   return (
     <div style={{ position: "absolute", top, left: 0, right: 0, height: h, overflow: "hidden" }}>
-      <div style={{ position: "absolute", inset: 0, paddingLeft: KANTE, display: "flex", alignItems: "center", justifyContent: "flex-start", transform: `translateY(${(1 - e) * 105}%)` }}>{children}</div>
+      <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", transform: `translateY(${(1 - e) * 105}%)` }}>{children}</div>
     </div>
   );
 };
@@ -1085,7 +1084,8 @@ const WeissTeil: React.FC<{ f: number }> = ({ f }) => {
       {/* Endkarte: Knopf wächst aus dem Handy, «Solleva» steigt darüber auf */}
       {f >= ENDE && (
         <>
-          <Maske f={f} t={ENDE + 9} top={770} h={200}><div style={{ fontFamily: "Instrument Serif", fontSize: 150, lineHeight: 1.2, color: r02.tinte }}>Solleva</div></Maske>
+          {/* Logo (Signet + Wortmarke) steigt aus der Maske über dem Knopf auf */}
+          <Maske f={f} t={ENDE + 9} top={680} h={300}><Img src={staticFile("assets/brand/solleva-logo-fuer-hell.png")} style={{ width: 620, height: "auto", display: "block" }} /></Maske>
           <EndKnopf f={f} druck={druck} gefolgt={gefolgt} />
           {/* Finger-Tipp auf den Knopf */}
           {k > -8 && k < 20 && (

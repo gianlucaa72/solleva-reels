@@ -157,3 +157,4 @@ Animationen und Timing unverändert. Standbilder: `docs/r02/design-durchgang/`.
 6. «04 · ???» entfernt, «Dein Gym · Olten» einzeilig, Mono-Labels mind. 28 px (in `mono()` erzwungen).
 7. Handy-Screens: dunkler Kopf mit Headline + lila Knopf, Foto (trainerin-a), 2 Textzeilen.
 8. Filmkorn: `Filmlook korn={0.25}` (Overlay-Rauschen, Abweichung pro Pixel meist < 3 %), Vignette 0,06, kein Flackern.
+- Nachtrag (Gianluca): Endkarte wieder zentriert, statt der Schrift «Solleva» das Logo (`assets/brand/solleva-logo-fuer-hell.png`, Signet + Wortmarke, 620 px breit) über dem Knopf. Abgabe: `docs/r02/reel02-v4.mp4` (32,1 s, −14,1 LUFS, Spitze −1,4 dBFS).
