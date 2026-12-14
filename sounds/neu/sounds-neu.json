@@ -772,5 +772,23 @@
   "hit": 0.65,
   "lufs": -22.0,
   "kategorie": "neu"
+ },
+ {
+  "datei": "neu/neu-ui-click-kurz-freundlich.mp3",
+  "original": "UIClick-Create_a_short__frie-Elevenlabs.mp3 (ElevenLabs, von Gianluca 14.12.2026)",
+  "dauer": 1.0,
+  "einsatz": 0.09,
+  "hit": 0.1,
+  "lufs": -16.8,
+  "kategorie": "neu"
+ },
+ {
+  "datei": "neu/neu-ui-pop-icon.mp3",
+  "original": "UIClick-3._Pop_Used_for_Icon-Elevenlabs.mp3 (ElevenLabs, von Gianluca 14.12.2026)",
+  "dauer": 1.0,
+  "einsatz": 0.04,
+  "hit": 0.05,
+  "lufs": -15.9,
+  "kategorie": "neu"
  }
 ]
