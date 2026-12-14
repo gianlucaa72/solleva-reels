@@ -177,3 +177,13 @@ Animationen und Timing unverändert. Standbilder: `docs/r02/design-durchgang/`.
 - Spotlight geht an: echter Zugschalter-Klack (schalter-01, Mixkit 1891, nur der zweite Klack) statt «heavy studio light».
 - Ebenen steigen aus dem Glas: jede ploppt beim Ankommen (pop-02, Mixkit 3005), Tonhöhe steigt 1 → 1,12 → 1,26 (neue Ton-Eigenschaft `ton` = `toneFrequency`). Pegel etwa 8 dB unter der Stimme, statt glas-04 (rund 20 dB darunter).
 - Rest unverändert. Abgabe `docs/r02/reel02-v6.mp4` (32,1 s, −14,1 LUFS, Spitze −0,6 dBTP); Hörausschnitt `docs/r02/reel02-v6-schicht4.mp4` (15,5–19,5 s).
+
+## Lebendige Hintergründe (14.12.2026, Entwurf, wartet auf Freigabe)
+Inhalt, Animationen und Timing unverändert. Code: `src/reels/r02/Atmosphaere.tsx` + Welten/WeissTeil in `Reel02.tsx`.
+1. Lichtflecken: 2–3 Flächen pro Welt (Ø 1000–1250 px, Blur 220 px, Deckkraft 8–15 %), Sinus-Drift mit Perioden 9–15 s. Hell: Weiss/fast Weiss/Lavendel; dunkel: Lila #6C3FD4, Lavendel #A98BFF.
+2. Lichteinfall, ein Rand pro Szene, pulsiert ± 5 % über 4 s: Rad/Marke oben, Struktur oben, Knopf unten, Fundament unten, Weiss/Endkarte oben.
+3. Parallaxe 40 % (`hgParallaxe`): Hintergrund nimmt 40 % der Fluss-Kamera mit und hebt 60 % der Gesamt-Kamera wieder auf; 10 % Überlänge.
+4. Kontaktschatten (`Kontaktschatten`, Kern 18 % + Hof 10 %): unter dem Stapel, unter der Glasplatte (y 1405), unter dem Handy im Weiss-Teil.
+5. Vignette 8 %, Filmkorn unverändert (2–3 %).
+6. Licht-Sweep (1,2 s, max. 10 %, diagonal) einmal bei Riss, Fundament (Spotlight) und Schnitt ins Weiss, jeweils in der neuen Welt (hinter dem Inhalt).
+- Prüfung: `docs/r02/hintergrund/` (Standbilder 7 s, 23 s, 31,5 s) und `docs/r02/hintergrund-ausschnitt-0020-0025.mp4`.

@@ -15,6 +15,7 @@ import { AbsoluteFill, Audio, Easing, Img, Sequence, spring, staticFile, useCurr
 import { Schriften } from "../../components/Basis";
 import { Filmlook } from "../../kamera/welt";
 import { Ton as Effekt } from "../../lib/kamera";
+import { Atmosphaere, Kontaktschatten, LichtSweep, STIMMUNGEN } from "./Atmosphaere";
 import { fortschritt, kurve, overshoot } from "../../lib/bewegung";
 import { flussKamera, kameraCss, Wegpunkt } from "../../lib/flussKamera";
 import { SchriftenR04 } from "../r04/Look";
@@ -101,6 +102,7 @@ const stapelPose = (q: number): Pose => {
 };
 // Schichten flach (Ebenen-Diagramm): oben Marke, unten das Glas
 const SCHICHT_Y = [700, 820, 940, 1170];
+const GLAS_SCHATTEN_Y = 1405; // knapp unter der Unterkante des flach liegenden Glases (gemessen: y ≈ 1396)
 const schichtPose = (i: number, f: number): Pose => {
   const oben = i < 3 ? 1 - inOut(p(f, ZURUECK, 22)) : 0; // Schichten 1–3 kommen erst zum Sturz von oben zurück
   const glasRaus = i === 3 ? easeIn(p(f, T.fehlt + 4, 20)) : 0;
@@ -762,12 +764,18 @@ const Welten: React.FC<{ f: number; kam: { s: number; cx: number; cy: number; ro
   const kegel = (k: number) => `polygon(${540 - a * k}px -80px, ${540 + a * k}px -80px, ${540 + b * k}px 2000px, ${540 - b * k}px 2000px)`;
   return (
     <>
-      {!voll && <Welt ton="lavendel" licht={0.15 + 0.7 * (0.5 + 0.5 * Math.sin(f / 70))} />}
-      {!voll && rasterClip !== null && <AbsoluteFill style={{ opacity: raster, clipPath: rasterClip }}><Welt ton="raster" licht={0.5 + 0.4 * Math.sin(f / 60)} phase={f / 30} /></AbsoluteFill>}
-      {!voll && baenderClip !== null && <AbsoluteFill style={{ clipPath: baenderClip }}><Welt ton="nacht" licht={0.5 + 0.4 * Math.sin(f / 60)} /></AbsoluteFill>}
+      {/* Lebendige Hintergründe: jede Welt mit eigener Atmosphäre (Lichtflecken, Lichteinfall) und Parallaxe (40 %),
+          beide werden mit ihrer Welt geschnitten (Riss, Kreis, Spotlight), nie überblendet */}
+      {!voll && <AbsoluteFill style={{ transform: hgParallaxe(f, kam), transformOrigin: "540px 960px" }}><Welt ton="lavendel" licht={0.15 + 0.7 * (0.5 + 0.5 * Math.sin(f / 70))} /><Atmosphaere f={f} s={STIMMUNGEN.rad} /></AbsoluteFill>}
+      {!voll && rasterClip !== null && <AbsoluteFill style={{ opacity: raster, clipPath: rasterClip }}><AbsoluteFill style={{ transform: hgParallaxe(f, kam), transformOrigin: "540px 960px" }}><Welt ton="raster" licht={0.5 + 0.4 * Math.sin(f / 60)} phase={f / 30} /><Atmosphaere f={f} s={STIMMUNGEN.struktur} /><LichtSweep f={f} start={REISS} farbe="217,204,255" /></AbsoluteFill></AbsoluteFill>}
+      {!voll && baenderClip !== null && <AbsoluteFill style={{ clipPath: baenderClip }}><AbsoluteFill style={{ transform: hgParallaxe(f, kam), transformOrigin: "540px 960px" }}><Welt ton="nacht" licht={0.5 + 0.4 * Math.sin(f / 60)} /><Atmosphaere f={f} s={STIMMUNGEN.knopf} /></AbsoluteFill></AbsoluteFill>}
       {f >= SPOT && (
         <AbsoluteFill style={{ clipPath: voll ? undefined : kegel(1) }}>
-          <Welt ton="violett" licht={0.5 + 0.45 * Math.sin(f / 55)} />
+          <AbsoluteFill style={{ transform: hgParallaxe(f, kam), transformOrigin: "540px 960px" }}>
+            <Welt ton="violett" licht={0.5 + 0.45 * Math.sin(f / 55)} />
+            <Atmosphaere f={f} s={STIMMUNGEN.glas} />
+            <LichtSweep f={f} start={SPOT} farbe="230,220,255" />
+          </AbsoluteFill>
         </AbsoluteFill>
       )}
     </>
@@ -1029,9 +1037,13 @@ const WeissTeil: React.FC<{ f: number }> = ({ f }) => {
   const gefolgt = k >= 4;
   return (
     <AbsoluteFill>
-      <Welt ton="weiss" />
-      {/* langsamer Lichtschleier, damit das Weiss lebt */}
-      <AbsoluteFill style={{ background: `radial-gradient(50% 30% at ${30 + 40 * (0.5 + 0.5 * Math.sin(f / 40))}% 20%, rgba(226,226,232,.55), transparent 70%)` }} />
+      <AbsoluteFill style={{ transform: hgParallaxe(f), transformOrigin: "540px 960px" }}>
+        <Welt ton="weiss" />
+        {/* langsamer Lichtschleier, damit das Weiss lebt */}
+        <AbsoluteFill style={{ background: `radial-gradient(50% 30% at ${30 + 40 * (0.5 + 0.5 * Math.sin(f / 40))}% 20%, rgba(226,226,232,.55), transparent 70%)` }} />
+        <Atmosphaere f={f} s={STIMMUNGEN.weiss} />
+        <LichtSweep f={f} start={T.schnitt} farbe="200,184,255" />
+      </AbsoluteFill>
       <>
         {/* alte Szene: vor der Lichtlinie, wird mitgezogen */}
         {f < WISCH + WISCH_D && (
@@ -1056,6 +1068,7 @@ const WeissTeil: React.FC<{ f: number }> = ({ f }) => {
         </Block>
         </AbsoluteFill>
         )}
+        {raus(1) < 1 && <Kontaktschatten cx={540} y={640 + 380 * 2.05 + 14} w={470} op={1 - klemm(raus(1) * 4)} />}
         {raus(1) < 1 && (
           <div style={{ position: "absolute", left: 540 - 190, top: 640, transform: `translateY(${1500 * raus(1)}px) rotate(${8 * raus(1)}deg)`, transformOrigin: "50% 100%" }}>
             <Handy w={380}>
@@ -1136,11 +1149,30 @@ const fahrt = (f: number) => {
   const deck = 1 + 0.06 * Math.max(Math.abs(rx), Math.abs(ry)) / 4; // Ränder bleiben bei der Neigung bedeckt
   return { rx, ry, ty, deck };
 };
-const gesamtKamera = (f: number) => {
+const gesamtTeile = (f: number) => {
   const dx = 1.5 * Math.sin(f / 47) + 0.8 * Math.sin(f / 83 + 1.3);
   const dy = 1.3 * Math.sin(f / 61 + 0.7) + 0.8 * Math.sin(f / 101 + 2.1);
   const k = fahrt(f);
-  return `perspective(2000px) translate(${dx.toFixed(2)}px, ${(dy + k.ty).toFixed(2)}px) rotateX(${k.rx.toFixed(3)}deg) rotateY(${k.ry.toFixed(3)}deg) scale(${(1.006 * pushIn(f) * k.deck).toFixed(4)})`;
+  return { dx, dy: dy + k.ty, rx: k.rx, ry: k.ry, s: 1.006 * pushIn(f) * k.deck };
+};
+const gesamtKamera = (f: number) => {
+  const g = gesamtTeile(f);
+  return `perspective(2000px) translate(${g.dx.toFixed(2)}px, ${g.dy.toFixed(2)}px) rotateX(${g.rx.toFixed(3)}deg) rotateY(${g.ry.toFixed(3)}deg) scale(${g.s.toFixed(4)})`;
+};
+// Parallaxe: der Hintergrund bewegt sich ca. 40 % so stark wie der Vordergrund.
+// Die Gesamt-Kamera bewegt alles mit → 60 % davon heben wir im Hintergrund wieder auf;
+// von der Fluss-Kamera (Vordergrund) nimmt er 40 % mit. Überlänge 10 %, damit nie ein Rand sichtbar wird.
+const PARALLAXE = 0.4, UEBERLAENGE = 1.1;
+const hgParallaxe = (f: number, kam?: { s: number; cx: number; cy: number; rot?: number }) => {
+  const g = gesamtTeile(f);
+  let tx = -(1 - PARALLAXE) * g.dx, ty = -(1 - PARALLAXE) * g.dy, sc = Math.pow(g.s, -(1 - PARALLAXE)), rot = 0;
+  if (kam) {
+    tx += PARALLAXE * (540 - kam.cx) * kam.s;
+    ty += PARALLAXE * (960 - kam.cy) * kam.s;
+    sc *= 1 + PARALLAXE * (kam.s - 1);
+    rot = PARALLAXE * (kam.rot ?? 0);
+  }
+  return `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) rotate(${rot.toFixed(3)}deg) scale(${(UEBERLAENGE * sc).toFixed(4)})`;
 };
 
 const KORN = 0.25; // Overlay-Rauschen: Abweichung pro Pixel meist < 3 % (gemessen: p95 ≈ 6–8 von 255)
@@ -1187,7 +1219,10 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean; korn?: num
           <AbsoluteFill style={{ transform: kameraCss(kam), transformOrigin: "0 0" }}>
             {stapelStil(f) !== null && <AbsoluteFill style={stapelStil(f)!}>
             {/* Bodenschatten des Stapels */}
-            <div style={{ position: "absolute", left: 150, top: 1470, width: 780, height: 90, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(40,42,60,.35), transparent)", filter: "blur(10px)", opacity: p(f, LANDUNG - 8, 12) * (1 - inOut(p(f, T.und, 12))) }} />
+            {/* Kontaktschatten des Stapels: Kern + breiter Hof (Deckkraft 10–20 %) */}
+            <Kontaktschatten cx={540} y={1508} w={900} op={p(f, LANDUNG - 8, 12) * (1 - inOut(p(f, T.und, 12)))} />
+            {/* Kontaktschatten unter dem Glas-Fundament (setzt mit dem Glas auf, gleitet mit ihm raus) */}
+            {f >= GLAS_FALL && f < T.fehlt + 26 && <Kontaktschatten cx={schichtKartePose(3, f).cx} y={GLAS_SCHATTEN_Y} w={760} op={heavy(p(f, GLAS_FALL, 15))} />}
             <AbsoluteFill style={{ perspective: 2600 }}>
               {karten.map((k) => <React.Fragment key={k.key}>{k.el}</React.Fragment>)}
             </AbsoluteFill>
@@ -1203,8 +1238,8 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean; korn?: num
       {f >= SCHWARZ && f < T.schnitt && <AbsoluteFill style={{ background: "#07060F" }} />}
       <WeissTeil f={f} />
       </AbsoluteFill>
-      {/* Design-Durchgang: ganz leichtes Filmkorn (Abweichung ca. 2–3 %), leise Vignette, kein Flackern */}
-      <Filmlook vignette={0.06} korn={korn} flackern={false} />
+      {/* Filmkorn ca. 2–3 %, Vignette: Ränder max. 8 % dunkler, kein Flackern */}
+      <Filmlook vignette={0.08} korn={korn} flackern={false} />
       {stimme && <Audio src={staticFile("assets/r02/stimme/take-d-pause.mp3")} />}
       {effekte && (
         <Sequence layout="none">
@@ -1274,3 +1309,5 @@ export const r02BildX = (f: number, x: number) => {
   const s = 1.006 * pushIn(f) * fahrt(f).deck;
   return 540 + (540 + (x - k.cx) * k.s - 540) * s;
 };
+/** Prüfhilfe: Fluss-Kamera + Gesamt-Skalierung (für Messungen mit esbuild) */
+export const r02Kamera = (f: number) => ({ ...KAMERA.bei(f), gesamt: 1.006 * pushIn(f) * fahrt(f).deck, ty: fahrt(f).ty });
