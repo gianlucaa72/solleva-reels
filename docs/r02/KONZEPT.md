@@ -196,3 +196,8 @@ Inhalt, Animationen und Timing unverändert. Code: `src/reels/r02/Atmosphaere.ts
 - Helle Szenen (Rad/Marke, Weiss): feines Raster 1 px, 8 %, Zelle 54 px, weich ausgeblendet, Lichtflecken darüber. Struktur behält ihr eigenes Raster (2 px, wandert).
 - Unverändert: Klicks, Knopf-Morphs, Riss, Lichtlinien, Lichtwisch.
 - Ausschnitte: `docs/r02/float-opener-0000-0004.mp4`, `docs/r02/float-marke-0430-0830.mp4`.
+
+## v7 (14.12.2026): lebendige Hintergründe + Float-Kurve
+- Bild neu (Hintergründe, Float-Kurve, Schatten, feines Raster), Ton wie v6, Musik «New Bass 01» ab 19,99 s.
+- Abgabe `docs/r02/reel02-v7.mp4` (32,1 s, −14,1 LUFS, Spitze −0,6 dBTP) und `reel02-v7-ohne-musik.mp4` (−14,1 LUFS).
+- Renderzeit jetzt ca. 30 min (Blur 220 px der Lichtflecken): mit `--concurrency=4` rendern.
