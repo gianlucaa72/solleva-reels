@@ -1208,47 +1208,56 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean; korn?: num
       {stimme && <Audio src={staticFile("assets/r02/stimme/take-d-pause.mp3")} />}
       {effekte && (
         <Sequence layout="none">
-          {/* Rad */}
-          <Effekt nr="swish-03" bei={8} vor={2} vol={0.3} />
-          <Effekt nr="papier-02" bei={T.vier} vol={0.35} />
-          <Effekt nr="swish-06" bei={T.dreh + 14} vor={2} vol={0.26} />
-          {/* Stapel + Marke (wie Stiltest) */}
-          <Effekt nr="neu-quick-air-swoosh-li-2" bei={KONV + 8} vor={2} vol={0.3} />
-          <Effekt nr="swish-06" bei={MARKE_AN} vor={1} vol={0.22} />
-          <Effekt nr="papier-01" bei={LANDUNG} vol={0.42} />
-          <Effekt nr="swish-06" bei={T.farben} vor={1} vol={0.35} />
-          <Effekt nr="papier-05" bei={T.farben + 12} vol={0.35} />
+          {/* Sound-Design v4 (14.12.2026): Karten klingen wie Karten, Glas wie Glas, jedes Geräusch höchstens 2×.
+              Pegel: Spitzenpegel der Datei gemessen, vol so gewählt, dass der Effekt etwa dort liegt, wo der alte lag. */}
+          {/* Rad: Karten gleiten übereinander, rasten auf «vier» ein */}
+          <Effekt nr="swish-03" bei={8} vor={2} vol={0.22} />
+          <Effekt nr="papier-06" bei={4} ab={0} vol={1} />
+          <Effekt nr="karte-03" bei={T.vier} vol={0.36} />
+          <Effekt nr="papier-01" bei={T.dreh + 14} vol={0.47} />
+          {/* Rad fächert sich zu einer Karte zusammen, Karte flippt, Stapel setzt auf */}
+          <Effekt nr="karte-01" bei={KONV + 12} vol={1} />
+          <Effekt nr="karte-02" bei={MARKE_AN} vor={1} vol={0.68} />
+          <Effekt nr="karte-04" bei={LANDUNG} vol={0.58} />
+          {/* Marke: Farbkarten drehen und fächern auf, Aa-Karten gleiten rein, Foto landet */}
+          <Effekt nr="papier-03" bei={T.farben} vol={0.4} />
+          <Effekt nr="karte-03" bei={T.farben + 12} vol={0.29} />
           <Effekt nr="papier-04" bei={T.schriften + 6} vol={0.3} />
           <Effekt nr="papier-02" bei={T.echte + 12} vol={0.3} />
-          {/* Struktur, Knopf */}
-          <Effekt nr="neu-quick-air-swoosh-li-2" bei={LINIE - 2} vol={0.25} />
+          {/* Lichtlinie zieht zusammen, Riss (Signatur) */}
+          <Effekt nr="neu-soft-close-air-movem" bei={LINIE - 2} vol={0.37} />
           <Effekt nr="neu-paper-tearing-quickl-3" bei={REISS} vol={0.14} />
           <Effekt nr="neu-double-swoosh-two-f-3" bei={REISS + 3} vol={0.26} />
-          <Effekt nr="papier-01" bei={T.fuenf + 10} vol={0.22} />
-          <Effekt nr="neu-quick-air-swoosh-li-1" bei={SAUG + 9} vol={0.26} />
-          <Effekt nr="papier-04" bei={KMORPH + KMORPH_D - 1} vol={0.24} />
-          <Effekt nr="klick-01" bei={T.anrufen} vol={0.25} />
-          <Effekt nr="swish-06" bei={MORPH + 6} vor={1} vol={0.28} />
-          <Effekt nr="pop-04" bei={TOAST + 3} vol={0.2} />
-          {/* Lichtpunkt → Spotlight, Glas fällt ins Licht */}
-          <Effekt nr="neu-quick-air-swoosh-li-1" bei={PUNKT - 2} vol={0.28} />
+          {/* Struktur: Stoppuhr tickt bis 5, Kacheln sortieren sich, saugen sich zusammen, werden zum Knopf */}
+          <Effekt nr="uhr-01" bei={T.fuenf} ab={0.1} max={1.5} vol={0.36} />
+          <Effekt nr="papier-06" bei={T.fuenf + 4} ab={0} vol={0.9} />
+          <Effekt nr="whoosh-04" bei={SAUG + 9} vol={0.12} />
+          <Effekt nr="ui-04" bei={KMORPH + KMORPH_D - 1} vol={0.25} />
+          {/* Knopf: Tipp, Knopf streckt sich zum Handy, Termin angefragt */}
+          <Effekt nr="klick-01" bei={T.anrufen} vol={0.2} />
+          <Effekt nr="neu-soft-wind-swoosh-lo-3" bei={MORPH + 6} vor={1} vol={0.32} />
+          <Effekt nr="pop-06" bei={TOAST + 3} vol={0.11} />
+          {/* Lichtpunkt → Spotlight, Glas fällt ins Licht und setzt auf */}
+          <Effekt nr="whoosh-03" bei={PUNKT - 2} vol={0.14} />
           <Effekt nr="neu-fast-whoosh-transition" bei={PUNKT + 3} vor={2} vol={0.22} />
           <Effekt nr="neu-heavy-studio-light-s-4" bei={SPOT + 1} vol={0.4} />
-          <Effekt nr="neu-heavy-cloth-swoosh-1" bei={T.liegt + 6} vol={0.3} />
-          <Effekt nr="neu-cloth-swish-jacket-2" bei={T.schnell + 4} vol={0.2} />
-          <Effekt nr="swish-06" bei={T.laedt + 4} vor={1} vol={0.25} />
+          <Effekt nr="glas-05" bei={GLAS_FALL + 15} vol={0.25} />
+          {/* Ebenen steigen aus dem Glas, Ladezeit-Karte dreht, Zähler läuft auf 53 % */}
+          <Effekt nr="glas-04" bei={T.schnell + 6} vol={0.1} />
+          <Effekt nr="neu-soft-wind-swoosh-lo-4" bei={T.laedt + 4} vor={1} vol={0.15} />
+          <Effekt nr="ratsche-19" bei={T.mehr - 2} ab={0} max={1} vol={0.39} />
           {/* Glas gleitet raus, Sturz */}
-          <Effekt nr="whoosh-01" bei={T.fehlt + 16} vol={0.3} />
+          <Effekt nr="glas-06" bei={T.fehlt + 16} vol={0.46} />
           <Effekt nr="papier-05" bei={T.faellt + 6} vol={0.5} />
           <Effekt nr="neu-soft-cinematic-boom-1" bei={AUFPRALL} vol={0.34} />
-          {/* Weiss */}
-          <Effekt nr="pop-04" bei={T.schnitt + 1} vol={0.14} />
+          {/* Weiss: Punkt, Plus-Knopf schiebt Pillen raus, Wisch, Punkte landen im Handy, Endkarte */}
+          <Effekt nr="pop-06" bei={T.schnitt + 1} vol={0.08} />
           <Effekt nr="klick-02" bei={KLICKS[0]} vol={0.16} />
           <Effekt nr="swish-01" bei={KLICKS[1] + 2} vol={0.14} />
-          <Effekt nr="pop-04" bei={KLICKS[3] + 3} vol={0.16} />
+          <Effekt nr="ui-03" bei={KLICKS[3] + 3} vol={0.12} />
           <Effekt nr="whoosh-02" bei={WISCH + 7} vor={2} vol={0.26} />
-          <Effekt nr="pop-04" bei={PILLE_WEG[3] + 4 + PUNKT_FLUG} vol={0.16} />
-          <Effekt nr="swish-06" bei={ENDE + 2} vol={0.2} />
+          <Effekt nr="ui-04" bei={PILLE_WEG[3] + 4 + PUNKT_FLUG} vol={0.2} />
+          <Effekt nr="swish-02" bei={ENDE + 2} vol={0.08} />
           <Effekt nr="klick-02" bei={T.klick} vol={0.25} />
         </Sequence>
       )}

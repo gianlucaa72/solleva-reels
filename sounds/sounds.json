@@ -682,5 +682,158 @@
   "dauer": 10.14,
   "einsatz": 0.25,
   "hit": 8.45
+ },
+ {
+  "datei": "karte-01-card-deck-shuffle.mp3",
+  "kategorie": "karte",
+  "titel": "Thin metal card deck shuffle: Karten fächern sich zusammen (Reel 2)",
+  "quelle": "https://assets.mixkit.co/active_storage/sfx/3175/3175-preview.mp3",
+  "dauer": 2.0,
+  "einsatz": 0.33,
+  "hit": 0.66
+ },
+ {
+  "datei": "karte-02-poker-card-flick.mp3",
+  "kategorie": "karte",
+  "titel": "Poker card flick: Karte dreht/flippt (Reel 2)",
+  "quelle": "https://assets.mixkit.co/active_storage/sfx/2002/2002-preview.mp3",
+  "dauer": 1.34,
+  "einsatz": 0.05,
+  "hit": 0.19
+ },
+ {
+  "datei": "karte-03-poker-card-placement.mp3",
+  "kategorie": "karte",
+  "titel": "Poker card placement: Karte landet (Reel 2)",
+  "quelle": "https://assets.mixkit.co/active_storage/sfx/2001/2001-preview.mp3",
+  "dauer": 1.11,
+  "einsatz": 0.0,
+  "hit": 0.01
+ },
+ {
+  "datei": "karte-04-cards-deck-hits.mp3",
+  "kategorie": "karte",
+  "titel": "Cards deck hits: Stapel setzt auf (Reel 2)",
+  "quelle": "https://assets.mixkit.co/active_storage/sfx/1994/1994-preview.mp3",
+  "dauer": 1.02,
+  "einsatz": 0.01,
+  "hit": 0.02
+ },
+ {
+  "datei": "papier-06-pages-of-paper-moving.mp3",
+  "kategorie": "papier",
+  "titel": "Pages of paper moving: mehrere Karten sortieren sich (Reel 2)",
+  "quelle": "https://assets.mixkit.co/active_storage/sfx/2386/2386-preview.mp3",
+  "dauer": 1.45,
+  "einsatz": 0.04,
+  "hit": 1.23
+ },
+ {
+  "datei": "glas-03-glasses-clinking.mp3",
+  "kategorie": "glas",
+  "titel": "Glasses clinking (Reel 2)",
+  "quelle": "https://assets.mixkit.co/active_storage/sfx/2836/2836-preview.mp3",
+  "dauer": 1.2,
+  "einsatz": 0.01,
+  "hit": 0.02
+ },
+ {
+  "datei": "glas-04-wine-glass-clink.mp3",
+  "kategorie": "glas",
+  "titel": "Wine glass clink: heller Glas-Ton (Reel 2)",
+  "quelle": "https://assets.mixkit.co/active_storage/sfx/2936/2936-preview.mp3",
+  "dauer": 1.2,
+  "einsatz": 0.0,
+  "hit": 0.01
+ },
+ {
+  "datei": "glas-05-glass-hitting-metal.mp3",
+  "kategorie": "glas",
+  "titel": "Glass hitting a metal: Glas setzt auf (Reel 2)",
+  "quelle": "https://assets.mixkit.co/active_storage/sfx/2183/2183-preview.mp3",
+  "dauer": 0.56,
+  "einsatz": 0.02,
+  "hit": 0.06
+ },
+ {
+  "datei": "glas-06-glass-plate-slide.mp3",
+  "kategorie": "glas",
+  "titel": "Glass plate slide: Glasplatte gleitet (Reel 2)",
+  "quelle": "https://assets.mixkit.co/active_storage/sfx/1527/1527-preview.mp3",
+  "dauer": 1.13,
+  "einsatz": 0.02,
+  "hit": 0.26
+ },
+ {
+  "datei": "ui-01-interface-option-select.mp3",
+  "kategorie": "ui",
+  "titel": "Interface option select (Reel 2)",
+  "quelle": "https://assets.mixkit.co/active_storage/sfx/2573/2573-preview.mp3",
+  "dauer": 1.55,
+  "einsatz": 0.1,
+  "hit": 0.12
+ },
+ {
+  "datei": "ui-02-cool-interface-click-tone.mp3",
+  "kategorie": "ui",
+  "titel": "Cool interface click tone (Reel 2)",
+  "quelle": "https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3",
+  "dauer": 0.2,
+  "einsatz": 0.0,
+  "hit": 0.0
+ },
+ {
+  "datei": "ui-03-modern-technology-select.mp3",
+  "kategorie": "ui",
+  "titel": "Modern technology select (sehr kurz) (Reel 2)",
+  "quelle": "https://assets.mixkit.co/active_storage/sfx/3124/3124-preview.mp3",
+  "dauer": 0.5,
+  "einsatz": 0.0,
+  "hit": 0.01
+ },
+ {
+  "datei": "ui-04-light-button.mp3",
+  "kategorie": "ui",
+  "titel": "Light button (Reel 2)",
+  "quelle": "https://assets.mixkit.co/active_storage/sfx/2580/2580-preview.mp3",
+  "dauer": 0.4,
+  "einsatz": 0.0,
+  "hit": 0.01
+ },
+ {
+  "datei": "klick-06-light-switch-tap.mp3",
+  "kategorie": "klick",
+  "titel": "On or off light switch tap (Reel 2)",
+  "quelle": "https://assets.mixkit.co/active_storage/sfx/2585/2585-preview.mp3",
+  "dauer": 1.11,
+  "einsatz": 0.0,
+  "hit": 0.0
+ },
+ {
+  "datei": "ui-05-confirmation-tone.mp3",
+  "kategorie": "ui",
+  "titel": "Confirmation tone: Bestätigung (Reel 2)",
+  "quelle": "https://assets.mixkit.co/active_storage/sfx/2867/2867-preview.mp3",
+  "dauer": 1.3,
+  "einsatz": 0.0,
+  "hit": 0.19
+ },
+ {
+  "datei": "pop-06-dry-pop-up.mp3",
+  "kategorie": "pop",
+  "titel": "Dry pop up notification alert (Reel 2)",
+  "quelle": "https://assets.mixkit.co/active_storage/sfx/2356/2356-preview.mp3",
+  "dauer": 0.3,
+  "einsatz": 0.03,
+  "hit": 0.13
+ },
+ {
+  "datei": "uhr-01-tick-tock-close-up.mp3",
+  "kategorie": "uhr",
+  "titel": "Tick tock clock close up: Stoppuhr (Reel 2)",
+  "quelle": "https://assets.mixkit.co/active_storage/sfx/1059/1059-preview.mp3",
+  "dauer": 11.7,
+  "einsatz": 0.1,
+  "hit": 6.12
  }
 ]

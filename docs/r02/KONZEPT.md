@@ -158,3 +158,13 @@ Animationen und Timing unverändert. Standbilder: `docs/r02/design-durchgang/`.
 7. Handy-Screens: dunkler Kopf mit Headline + lila Knopf, Foto (trainerin-a), 2 Textzeilen.
 8. Filmkorn: `Filmlook korn={0.25}` (Overlay-Rauschen, Abweichung pro Pixel meist < 3 %), Vignette 0,06, kein Flackern.
 - Nachtrag (Gianluca): Endkarte wieder zentriert, statt der Schrift «Solleva» das Logo (`assets/brand/solleva-logo-fuer-hell.png`, Signet + Wortmarke, 620 px breit) über dem Knopf. Abgabe: `docs/r02/reel02-v4.mp4` (32,1 s, −14,1 LUFS, Spitze −1,4 dBFS).
+
+## v5 (14.12.2026): Sound-Design neu + drei Musik-Vorschläge
+- Problem: swish-06 lief 6× (auch beim Zusammenfächern der Karten), pop-04 4×. Jetzt höchstens 2× pro Geräusch.
+- Neu im Kit (Mixkit): Karten (mischen/zusammenfächern, flippen, ablegen, Stapel setzt auf), Glas (setzt auf, Platte gleitet, heller Ton), leise UI-Töne, Stoppuhr-Ticken. Zähler 53 % mit ratsche-19 (Favorit für Zähler).
+- Zuordnung: Rad gleitet (papier-06) und rastet auf «vier» ein (karte-03); Rad fächert sich zusammen (karte-01); Karte flippt (karte-02), Stapel setzt auf (karte-04); Stoppuhr tickt (uhr-01), Kacheln sortieren sich (papier-06), saugen sich zusammen (whoosh-04); Glas setzt im Licht auf (glas-05), Ebenen steigen (glas-04), Glas gleitet raus (glas-06).
+- Musik (Mixkit Stock Music Free License, basslastig, ohne Gesang), Mix `tools/r02_mix.py` (13 LU unter der Stimme, duckt unter der Stimme, −14 LUFS):
+  - A «Coffee or Tea» (Michael Ramir C., 103 BPM), ab 88,89 s: neuer Teil setzt beim Übergang Struktur → Knopf ein (12,5 s), Song endet mit dem Reel.
+  - B «New Bass 01» (Lily J, 123 BPM), ab 19,99 s: Bass setzt bei 2,4 s ein, Hi-Hats kommen beim Schnitt ins Weiss (25,8 s).
+  - C «Uplifting Bass» (Lily J, 89 BPM), ab 53,47 s: voller Groove, das Song-Ende liegt auf der Endkarte («Folge», 29,2 s).
+- Ohne Musik: `reel02-v5-ohne-musik.mp4` (für den Fall, dass die Musik in Instagram dazukommt).
