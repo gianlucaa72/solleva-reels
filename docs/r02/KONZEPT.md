@@ -136,3 +136,13 @@ Composition `R02Reel` (`src/reels/r02/Reel02.tsx`, 1050 Frames = 35 s, Stimme Ta
   3. **0:34,3 Handy → Solleva:** kein Crossfade. Der lila Knopf im Handy wächst zum «Folge für mehr»-Knopf (Heavy, 18 Frames), Handy und Chips fallen weg (11 Frames, schneller als der Einstieg), «ANFRAGEN.» fährt nach oben raus, «Solleva» und «@solleva.ch» steigen aus einer Maske. «Folge ich ✓» steht 2 s (Reel jetzt 1115 Frames).
   Vorschauen: `docs/r02/v2-fix-vorschau-0m03-0m08.mp4`, `-0m13-0m17.mp4`, `-0m33-ende.mp4`.
 - **Prompt 8, KNOPF → Spotlight (0:18,3):** weisser Zwischenschritt mit Wellenlinien (Welt «baender», mit gelber Linie) entfernt; die Tinte aus der Kachel deckt jetzt die dunkle Welt «nacht» auf. Die KNOPF-Karte zieht sich auf dunklem Grund zu einem hellen lila Lichtpunkt zusammen (8 Frames), der Punkt schiesst hoch (5 Frames) und öffnet die lila Bühne als Spotlight (11 Frames): zusammen 24 Frames = 0,8 s. Keine gelben Elemente. Vorschau `docs/r02/v2-fix-vorschau-0m17-0m21.mp4`.
+
+## v3: auf ca. 30 s gestrafft (14.12.2026)
+- Länge kam von der Stimme (Take B mit Pausen 35 s gesprochen), nicht von toter Zeit im Bild. Gianluca wählte: **Stimme neu generieren**.
+- **Take D** (René `muSxG4dqYjBCkbpXqbEl`, `eleven_v4`, Flow «Solleva Reel 2 Vier Schichten – Stimme René», Tags `[energetic] [quickly]`, «…» durch «—» ersetzt, `[short pause]` entfernt): 29,0 s. Take C (28,9 s) liegt daneben. Dateien `assets/r02/stimme/take-c.mp3`, `take-d.mp3`, Wortzeiten `take-?-woerter.json`.
+- `take-d-pause.mp3` (30,06 s): +0,5 s in der echten Stille vor «Erst» (25,73 s, −89 dB) für Aufprall → Ruck → 3 Frames Schwarz → Weiss; +0,6 s vor «Folge» (28,00 s, −88 dB), damit die drei «+ Neue Anfrage»-Chips je ≥ 0,6 s stehen. Wortzeiten `take-d-pause-woerter.json`.
+- Zeitleiste neu (`T` in `Reel02.tsx`), Zwischenmarken und Kamera-Wegpunkte über die Wortanker umgerechnet.
+- Riss: graue Fläche mit Linie jetzt 3 Frames (Karte bleibt länger Karte, Pause 1 Frame, Riss öffnet sofort sichtbar, 13 Frames).
+- Fundament ca. 6,3 s («Schnell» bis «Hälfte weg»): Zeilen 0 / 0,27 / 0,47 s, 53 % steht ca. 1 s, Bildunterschrift erscheint mit der Ladezeit-Karte (steht 2,9 s).
+- Plus-Klicks alle 0,2 s, Lichtlinien-Wisch ab «bringen», Chips 0 / 0,17 / 0,33 s nach dem letzten Punkt, «Folge ich ✓» 1,5 s.
+- Abgabe `docs/r02/reel02-v3.mp4`: **32,1 s** (962 Frames), −14 LUFS.

@@ -22,16 +22,17 @@ import { ARCHIVO } from "../r05/Look";
 import { Chip, GlasGlanz, Handy, KartenArt, Knopf3D, KreisDiagramm, LogoKachel, mono, r02, Stoppuhr, Welt, wortDunkel, wortHell, zeile } from "./Look";
 
 const FPS = 30;
-export const R02_DAUER = 1115; // v2: +1,8 s Pausen am Schluss, +0,33 s damit «Folge ich ✓» 2 s steht
+export const R02_DAUER = 962; // v3: Take D (schneller gesprochen) + 0,5 s vor «Erst» + 0,6 s vor «Folge», «Folge ich ✓» 1,5 s
 
-// ---------- Takt (Wortzeiten Take B mit Pause, Frame = s · 30) ----------
+// ---------- Takt (Wortzeiten Take D mit Pausen, Frame = s · 30) ----------
+// dreh/schliessen/flip/fall1/fall2 sind keine Wörter: aus der alten Zeitleiste über die Wortanker umgerechnet
 const T = {
-  vier: 43, wichtigste: 76, siehst: 110, dreh: 92, nie: 125, schliessen: 138, eins: 149, marke: 175, flip: 193, farben: 199, schriften: 224, echte: 254,
-  fall1: 286, zwei: 290, struktur: 312, fuenf: 346, klar: 374, anbietest: 394,
-  fall2: 420, drei: 425, knopf: 454, anrufen: 478, buchen: 498, fertig: 518,
-  und: 540, liegt: 574, darunter: 581, schnell: 602, lokal: 629, daten: 672,
-  laedt: 701, drei3: 727, mehr: 761, haelfte: 778, weg: 790,
-  fehlt: 809, faellt: 842, schnitt: 890, erst: 913, alle: 925, vier2: 932, zusammen: 939, bringen: 953, anfragen: 963, folge: 1021, klick: 1050, // ab «Erst» +0,8 s, ab «Folge» +1,8 s (take-b-pause3)
+  vier: 44, wichtigste: 67, siehst: 96, dreh: 82, nie: 110, schliessen: 121, eins: 130, marke: 155, flip: 169, farben: 174, schriften: 198, echte: 228,
+  fall1: 254, zwei: 258, struktur: 278, fuenf: 309, klar: 335, anbietest: 353,
+  fall2: 374, drei: 378, knopf: 403, anrufen: 424, buchen: 445, fertig: 460,
+  und: 482, vier4: 487, liegt: 504, darunter: 511, schnell: 532, laden: 540, lokal: 557, gefunden: 566, werden: 578, daten: 596,
+  laedt: 620, sie: 629, laenger: 634, als: 641, drei3: 646, sekunden: 650, mehr: 677, haelfte: 694, weg: 706,
+  fehlt: 721, sie2: 732, faellt: 749, schnitt: 774, erst: 789, alle: 800, vier2: 805, zusammen: 811, bringen: 825, anfragen: 837, folge: 877, klick: 912, // take-d-pause: +0,5 s vor «Erst», +0,6 s vor «Folge»
 };
 
 const klemm = (x: number) => Math.min(1, Math.max(0, x));
@@ -52,9 +53,11 @@ const KONV = T.schliessen - 2, KONV_D = 21, FLUG = KONV + KONV_D, FLUG_D = 18, L
 const flugT = (f: number) => fortschritt(f, FLUG, FLUG_D, kurve.heavy);
 const MARKE_AN = (() => { let f = FLUG; while (flugT(f) < 0.5) f++; return f; })();
 // v2 Fix 2: Knopf-Stapel zieht sich zum Lichtpunkt zusammen (0,4 s), Punkt schiesst hoch, wird zum Spotlight, Glas fällt hinein
-const PUNKT = T.und + 8, SPOT = PUNKT + 5, SPOT_D = 11, GLAS_FALL = T.darunter - 15, ZURUECK = 794;
+const PUNKT = T.und + 8, SPOT = PUNKT + 5, SPOT_D = 11, GLAS_FALL = T.darunter - 15, ZURUECK = T.weg + 3;
 // v2 Prompt 3: MARKE → Lichtlinie (0,3 s) → Pause → Linie reisst auf, Struktur im Spalt (0,5 s, Whip)
-const LINIE_ZU = T.fall1 - 6, LINIE = LINIE_ZU + 9, REISS = LINIE + 5, REISS_D = 15, LINIE_Y = 1000;
+const ZIEH_KURVE = Easing.bezier(0.55, 0, 0.9, 0.4);
+const RISS_KURVE = Easing.bezier(0.6, 0, 0.1, 1); // Whip, aber reisst sofort sichtbar auf
+const LINIE_ZU = T.fall1 - 6, LINIE = LINIE_ZU + 9, REISS = LINIE + 1, REISS_D = 13, LINIE_Y = 1000;
 // v2 Prompt 8.2: Struktur → Knopf ohne Kartentausch: Kacheln saugen sich zusammen (0,4 s), die Kachel morpht
 // zum Knopf, das Dunkel breitet sich vom Knopf über die Karte aus; «KNOPF.» kommt mit dem Knopf.
 const SAUG = T.fall2, SAUG_D = 12, KMORPH = SAUG + SAUG_D, KMORPH_D = 14, TINTE = SAUG + 4, TINTE_D = 14, KNOPF_AN = KMORPH + 1, TAUSCH = KMORPH + KMORPH_D + 1;
@@ -510,7 +513,7 @@ const SchichtInhalt: React.FC<{ i: number; f: number }> = ({ i, f }) => {
   const flach = f >= PUNKT ? 1 : 0; // ab dem Lichtpunkt nur noch flache Schichten
   const dunkel = i === 0 || i === 2;
   const streifen = imStapel * (1 - vorne) * (1 - flach);
-  const glasLabel = i === 3 ? 1 - p(f, T.schnell + 8, 10) * (1 - p(f, 800, 12)) : 1;
+  const glasLabel = i === 3 ? 1 - p(f, T.schnell + 8, 10) * (1 - p(f, T.weg + 8, 12)) : 1;
   return (
     <>
       {i === 0 && f < MARKE_AN && <VierInhalt f={f} />}
@@ -603,8 +606,8 @@ const Lichtpunkt: React.FC<{ f: number }> = ({ f }) => {
 };
 
 const GlasHeld: React.FC<{ f: number }> = ({ f }) => {
-  if (f < T.schnell - 2 || f > 830) return null;
-  const zurueck = inOut(p(f, 796, 16)); // alles sinkt zurück ins Glas
+  if (f < T.schnell - 2 || f > T.weg + 34) return null;
+  const zurueck = inOut(p(f, T.weg + 2, 16)); // alles sinkt zurück ins Glas (53 % steht max. 1,2 s)
   const ladeAus = inOut(p(f, T.laedt - 2, 10)); // obere Ebene wird zur grossen Ladezeit-Karte
   const andereAus = inOut(p(f, T.laedt, 12));
   const sek = mix(1.0, 3.2, inOut(p(f, T.laedt + 4, 44)));
@@ -619,10 +622,10 @@ const GlasHeld: React.FC<{ f: number }> = ({ f }) => {
           <span style={{ ...mono(40), fontWeight: 700 }}>1,0 s</span>
         </Ebene>
       )}
-      <Ebene f={f} start={T.lokal} y={830} label="LOKAL GEFUNDEN" aus={andereAus}>
+      <Ebene f={f} start={T.schnell + 8} y={830} label="LOKAL GEFUNDEN" aus={andereAus}>
         <span style={{ fontSize: 42 }}>📍</span> Dein Gym · Olten <span style={{ color: r02.gold, fontSize: 36 }}>★★★★★</span>
       </Ebene>
-      <Ebene f={f} start={T.daten - 6} y={1010} label="DATENSCHUTZ" aus={andereAus}>
+      <Ebene f={f} start={T.schnell + 14} y={1010} label="DATENSCHUTZ" aus={andereAus}>
         <span style={{ fontSize: 42 }}>🔒</span> revDSG <span style={{ width: 46, height: 46, borderRadius: 23, background: r02.gruen, color: "#fff", display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 28 }}>✓</span>
       </Ebene>
       {/* Ladezeit gross: Balken läuft über 3 s, wird rot; Kreis 53 % */}
@@ -638,8 +641,8 @@ const GlasHeld: React.FC<{ f: number }> = ({ f }) => {
           <div style={{ position: "absolute", left: 230, top: 150, opacity: p(f, T.mehr - 4, 8) }}>
             <KreisDiagramm d={320} anteil={0.53 * kreis} text={`${Math.round(53 * kreis)} %`} />
           </div>
-          <div style={{ position: "absolute", left: 40, right: 40, top: 500, textAlign: "center", ...zeile(36), opacity: p(f, T.haelfte, 8) }}>springen ab, wenn die Seite über 3 s lädt.</div>
-          <div style={{ position: "absolute", left: 40, right: 40, top: 560, textAlign: "center", ...mono(22, "rgba(20,18,58,.5)"), opacity: p(f, T.haelfte + 4, 8) }}>Quelle: Google, 2016</div>
+          <div style={{ position: "absolute", left: 40, right: 40, top: 500, textAlign: "center", ...zeile(36), opacity: p(f, T.laedt + 10, 8) }}>springen ab, wenn die Seite über 3 s lädt.</div>
+          <div style={{ position: "absolute", left: 40, right: 40, top: 560, textAlign: "center", ...mono(22, "rgba(20,18,58,.5)"), opacity: p(f, T.laedt + 14, 8) }}>Quelle: Google, 2016</div>
         </div>
       )}
     </div>
@@ -652,22 +655,22 @@ const GlasHeld: React.FC<{ f: number }> = ({ f }) => {
 const WEGE: Wegpunkt[] = [
   { f: 0, s: 1.0, cx: 540, cy: 960, rot: -2 },
   { f: 46, s: 1.03, cx: 545, cy: 965, rot: 0 },
-  { f: 120, s: 1.05, cx: 560, cy: 985, rot: 1 },
-  { f: 160, s: 1.0, cx: 540, cy: 990 },
-  { f: 190, s: 1.05, cx: 540, cy: 1010 },
-  { f: 270, s: 1.12, cx: 540, cy: 1045 },
-  { f: 300, s: 1.07, cx: 540, cy: 1035 },
-  { f: 410, s: 1.12, cx: 540, cy: 1045 },
-  { f: 440, s: 1.06, cx: 540, cy: 1030 },
-  { f: 530, s: 1.12, cx: 540, cy: 1045 },
-  { f: 560, s: 0.96, cx: 540, cy: 880 },
-  { f: 596, s: 0.98, cx: 540, cy: 940 },
-  { f: 640, s: 1.06, cx: 540, cy: 990 },
-  { f: 700, s: 1.08, cx: 540, cy: 960 },
-  { f: 790, s: 1.12, cx: 540, cy: 940 },
-  { f: 822, s: 0.98, cx: 540, cy: 900 },
-  { f: 884, s: 1.04, cx: 540, cy: 960 },
-  { f: 1115, s: 1.06, cx: 540, cy: 960 },
+  { f: 106, s: 1.05, cx: 560, cy: 985, rot: 1 },
+  { f: 139, s: 1.0, cx: 540, cy: 990 },
+  { f: 167, s: 1.05, cx: 540, cy: 1010 },
+  { f: 241, s: 1.12, cx: 540, cy: 1045 },
+  { f: 267, s: 1.07, cx: 540, cy: 1035 },
+  { f: 366, s: 1.12, cx: 540, cy: 1045 },
+  { f: 392, s: 1.06, cx: 540, cy: 1030 },
+  { f: 472, s: 1.12, cx: 540, cy: 1045 },
+  { f: 495, s: 0.96, cx: 540, cy: 880 },
+  { f: 526, s: 0.98, cx: 540, cy: 940 },
+  { f: 566, s: 1.06, cx: 540, cy: 990 },
+  { f: 620, s: 1.08, cx: 540, cy: 960 },
+  { f: 706, s: 1.12, cx: 540, cy: 940 },
+  { f: 735, s: 0.98, cx: 540, cy: 900 },
+  { f: 768, s: 1.04, cx: 540, cy: 960 },
+  { f: 962, s: 1.06, cx: 540, cy: 960 },
 ];
 const KAMERA = flussKamera(WEGE, R02_DAUER, { glaettung: 9, drift: 0.008 });
 
@@ -675,7 +678,7 @@ const KAMERA = flussKamera(WEGE, R02_DAUER, { glaettung: 9, drift: 0.008 });
 // Welten (Bildschirm-Ebene): Lavendel → Raster → Bänder → Violett satt → Weiss
 // ======================================================================
 // ---------- Lichtlinie / Riss (Signatur, 1× im Reel) ----------
-const rissE = (f: number) => fortschritt(f, REISS, REISS_D, kurve.whip);
+const rissE = (f: number) => fortschritt(f, REISS, REISS_D, RISS_KURVE);
 // halbe Spalthöhe an Stelle x: reisst in der Mitte zuerst auf, die Enden folgen
 const spalt = (f: number, x: number) => {
   const e = rissE(f);
@@ -720,7 +723,7 @@ const Lichtlinie: React.FC<{ f: number }> = ({ f }) => {
 // Stapel-Ebene: zieht sich zur Linie zusammen, ist in der Pause weg, erscheint dann im Spalt
 const stapelStil = (f: number): React.CSSProperties | null => {
   if (f >= LINIE_ZU && f < LINIE) {
-    const t = fortschritt(f, LINIE_ZU, LINIE - LINIE_ZU, kurve.heavy);
+    const t = fortschritt(f, LINIE_ZU, LINIE - LINIE_ZU, ZIEH_KURVE); // bleibt lange Karte, wird erst am Ende zur Linie (kurze graue Phase)
     return { transform: `scaleY(${mix(1, 0.006, t)})`, transformOrigin: `540px ${LINIE_Y}px`, filter: `brightness(${1 + 3.5 * t}) saturate(${1 - 0.8 * t})` };
   }
   if (f >= LINIE && f < REISS) return null;
@@ -781,24 +784,24 @@ const KopfDunkel: React.FC<{ f: number }> = ({ f }) => {
   const z = zeile(50, "rgba(255,255,255,.92)");
   return (
     <>
-      <Block f={f} von={SPOT + 4} bis={T.schnell - 4}>
-        <div style={z}><Wort f={f} t={SPOT + 4} style={{}}>Und</Wort><Wort f={f} t={SPOT + 10} style={{}}>vier?</Wort><Wort f={f} t={T.liegt + 1} style={{}}>Liegt</Wort></div>
+      <Block f={f} von={SPOT + 2} bis={T.schnell - 4}>
+        <div style={z}><Wort f={f} t={SPOT + 2} style={{}}>Und</Wort><Wort f={f} t={SPOT + 6} style={{}}>vier?</Wort><Wort f={f} t={T.liegt + 1} style={{}}>Liegt</Wort></div>
         <Stempel f={f} t={T.darunter} style={{ ...wortDunkel(124, 8), marginTop: 8 }}>Darunter.</Stempel>
       </Block>
       <Block f={f} von={T.schnell} bis={T.laedt - 4}>
         <div style={zeile(44, "rgba(255,255,255,.92)")}>
-          <Wort f={f} t={T.schnell} style={{}}>Schnell</Wort><Wort f={f} t={T.schnell + 10} style={{}}>laden.</Wort><Wort f={f} t={T.lokal} style={{}}>Lokal</Wort><Wort f={f} t={T.lokal + 12} style={{}}>gefunden</Wort><Wort f={f} t={T.lokal + 25} style={{}}>werden.</Wort>
+          <Wort f={f} t={T.schnell} style={{}}>Schnell</Wort><Wort f={f} t={T.laden} style={{}}>laden.</Wort><Wort f={f} t={T.lokal} style={{}}>Lokal</Wort><Wort f={f} t={T.gefunden} style={{}}>gefunden</Wort><Wort f={f} t={T.werden} style={{}}>werden.</Wort>
         </div>
         <Stempel f={f} t={T.daten} style={{ ...wortDunkel(92, 7), marginTop: 10 }}>Datenschutz.</Stempel>
       </Block>
       <Block f={f} von={T.laedt} bis={T.fehlt - 6}>
         <div style={zeile(44, "rgba(255,255,255,.92)")}>
-          <Wort f={f} t={T.laedt} style={{}}>Lädt</Wort><Wort f={f} t={T.laedt + 8} style={{}}>sie</Wort><Wort f={f} t={T.laedt + 11} style={{}}>länger</Wort><Wort f={f} t={T.laedt + 22} style={{}}>als</Wort><Wort f={f} t={T.drei3} style={{}}>drei</Wort><Wort f={f} t={T.drei3 + 7} style={{}}>Sekunden,</Wort>
+          <Wort f={f} t={T.laedt} style={{}}>Lädt</Wort><Wort f={f} t={T.sie} style={{}}>sie</Wort><Wort f={f} t={T.laenger} style={{}}>länger</Wort><Wort f={f} t={T.als} style={{}}>als</Wort><Wort f={f} t={T.drei3} style={{}}>drei</Wort><Wort f={f} t={T.sekunden} style={{}}>Sekunden,</Wort>
         </div>
         <Stempel f={f} t={T.haelfte} style={{ ...wortDunkel(96, 8), marginTop: 10, whiteSpace: "nowrap" }}>Hälfte weg.</Stempel>
       </Block>
       <Block f={f} von={T.fehlt} bis={T.schnitt - 2}>
-        <div style={zeile(54, "rgba(255,255,255,.92)")}><Wort f={f} t={T.fehlt} style={{}}>Fehlt</Wort><Wort f={f} t={T.fehlt + 9} style={{}}>sie …</Wort></div>
+        <div style={zeile(54, "rgba(255,255,255,.92)")}><Wort f={f} t={T.fehlt} style={{}}>Fehlt</Wort><Wort f={f} t={T.sie2} style={{}}>sie …</Wort></div>
       </Block>
     </>
   );
@@ -831,7 +834,7 @@ const Faellt: React.FC<{ f: number }> = ({ f }) => {
 const AUFPRALL = T.faellt - 2 + Math.round(Math.sqrt((2 * (1250 + 260)) / 5200) * FPS); // «Fällt.» schlägt auf
 const SCHWARZ = T.schnitt - 3;
 const PLUS = T.schnitt + 4; // Punkt wird zum Plus-Knopf
-const KLICKS = [T.schnitt + 13, T.schnitt + 24, T.schnitt + 35, T.schnitt + 46]; // je 0,37 s, startet in der Stille vor «Erst», letzte Pille kurz vor «zusammen»
+const KLICKS = [T.schnitt + 12, T.schnitt + 18, T.schnitt + 24, T.schnitt + 30]; // je 0,2 s, startet in der Stille vor «Erst», letzte Pille kurz vor «zusammen»
 const PILLEN = ["Marke", "Struktur", "Knopf", "Fundament"];
 const KNOPF_Y = 1250, PILLE_0 = KNOPF_Y - 60 - 36 - 55, PILLE_ABSTAND = 140;
 const ruck = (f: number) => {
@@ -890,7 +893,7 @@ const PlusPillen: React.FC<{ f: number; ohne?: (j: number) => boolean }> = ({ f,
 
 // v2 Prompt 6: ZUSAMMEN → ANFRAGEN: 3 weiche Lichtlinien wischen diagonal (0,5 s), nehmen «ZUSAMMEN.» und die
 // Checkliste mit, dahinter steht «ANFRAGEN.» mit dem Handy; die Pillen fliegen als Punkte ins Display.
-const WISCH = T.anfragen - 6, WISCH_D = 15;
+const WISCH = T.bringen - 2, WISCH_D = 15;
 const NRM = { x: Math.sin((35 * Math.PI) / 180), y: Math.cos((35 * Math.PI) / 180) }; // Wischrichtung (nach rechts unten)
 const LANG = { x: NRM.y, y: -NRM.x }; // Richtung der Linien (diagonal «/»)
 const WISCH_KURVE = Easing.bezier(0.42, 0.08, 0.58, 0.92); // gleichmässig, damit die Linien die ganze 0,5 s sichtbar sind
@@ -1039,7 +1042,7 @@ const WeissTeil: React.FC<{ f: number }> = ({ f }) => {
         {raus(0) < 1 && (
         <AbsoluteFill style={{ transform: `translateY(${-760 * raus(0)}px)` }}>
         <Block f={f} von={WISCH} bis={99999}>
-          <div style={zeile(50)}><Wort f={f} t={WISCH - 12} style={{}}>bringen</Wort></div>
+          <div style={zeile(50)}><Wort f={f} t={WISCH - 4} style={{}}>bringen</Wort></div>
           <div style={{ ...wortHell(128, 9), marginTop: 8 }}>Anfragen.</div>
         </Block>
         </AbsoluteFill>
@@ -1056,7 +1059,7 @@ const WeissTeil: React.FC<{ f: number }> = ({ f }) => {
             </Handy>
           </div>
         )}
-        {[{ x: 90, y: 760, d: -6, t: ankunft[3] + 2 }, { x: 640, y: 960, d: 5, t: ankunft[3] + 12 }, { x: 120, y: 1190, d: -3, t: ankunft[3] + 22 }].map((c, j) => {
+        {[{ x: 90, y: 760, d: -6, t: ankunft[3] + 2 }, { x: 640, y: 960, d: 5, t: ankunft[3] + 7 }, { x: 120, y: 1190, d: -3, t: ankunft[3] + 12 }].map((c, j) => {
           const e = feder(f, c.t, 11, 170, 0.7);
           const weg = raus(j + 1);
           return f >= c.t && weg < 1 ? <div key={j} style={{ position: "absolute", left: 0, top: 0, transform: `translate(0, ${(1 - e) * -40 + 1700 * weg}px) rotate(${c.d * 2 * weg}deg) scale(${e})`, transformOrigin: `${c.x + 150}px ${c.y + 30}px`, opacity: klemm(e * 2) }}><Chip text="+ Neue Anfrage" x={c.x} y={c.y} dreh={c.d} /></div> : null;
@@ -1187,7 +1190,7 @@ export const R02Reel: React.FC<{ stimme?: boolean; effekte?: boolean }> = ({ sti
       <WeissTeil f={f} />
       </AbsoluteFill>
       <Filmlook vignette={f < T.schnitt ? 0.18 : 0.08} />
-      {stimme && <Audio src={staticFile("assets/r02/stimme/take-b-pause3.mp3")} />}
+      {stimme && <Audio src={staticFile("assets/r02/stimme/take-d-pause.mp3")} />}
       {effekte && (
         <Sequence layout="none">
           {/* Rad */}

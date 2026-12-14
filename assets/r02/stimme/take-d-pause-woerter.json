@@ -1,0 +1,428 @@
+[
+{
+"text": "Jede",
+"start": 0.08,
+"end": 0.32,
+"type": "word"
+},
+{
+"text": "gute",
+"start": 0.36,
+"end": 0.56,
+"type": "word"
+},
+{
+"text": "Website",
+"start": 0.64,
+"end": 1.04,
+"type": "word"
+},
+{
+"text": "hat",
+"start": 1.12,
+"end": 1.36,
+"type": "word"
+},
+{
+"text": "vier",
+"start": 1.48,
+"end": 1.6,
+"type": "word"
+},
+{
+"text": "Schichten.",
+"start": 1.64,
+"end": 2.2,
+"type": "word"
+},
+{
+"text": "Die",
+"start": 2.24,
+"end": 2.32,
+"type": "word"
+},
+{
+"text": "wichtigste",
+"start": 2.36,
+"end": 2.88,
+"type": "word"
+},
+{
+"text": "siehst",
+"start": 3.2,
+"end": 3.44,
+"type": "word"
+},
+{
+"text": "du",
+"start": 3.52,
+"end": 3.6,
+"type": "word"
+},
+{
+"text": "NIE.",
+"start": 3.68,
+"end": 4.24,
+"type": "word"
+},
+{
+"text": "Eins:",
+"start": 4.32,
+"end": 4.88,
+"type": "word"
+},
+{
+"text": "die",
+"start": 4.96,
+"end": 5.04,
+"type": "word"
+},
+{
+"text": "Marke.",
+"start": 5.16,
+"end": 5.76,
+"type": "word"
+},
+{
+"text": "Zwei",
+"start": 5.8,
+"end": 6.0,
+"type": "word"
+},
+{
+"text": "Farben,",
+"start": 6.08,
+"end": 6.56,
+"type": "word"
+},
+{
+"text": "zwei",
+"start": 6.6,
+"end": 6.8,
+"type": "word"
+},
+{
+"text": "Schriften,",
+"start": 6.88,
+"end": 7.52,
+"type": "word"
+},
+{
+"text": "echte",
+"start": 7.6,
+"end": 7.84,
+"type": "word"
+},
+{
+"text": "Bilder.",
+"start": 7.92,
+"end": 8.56,
+"type": "word"
+},
+{
+"text": "Zwei:",
+"start": 8.6,
+"end": 9.2,
+"type": "word"
+},
+{
+"text": "Struktur.",
+"start": 9.28,
+"end": 10.0,
+"type": "word"
+},
+{
+"text": "In",
+"start": 10.12,
+"end": 10.24,
+"type": "word"
+},
+{
+"text": "fünf",
+"start": 10.293,
+"end": 10.44,
+"type": "word"
+},
+{
+"text": "Sekunden",
+"start": 10.48,
+"end": 10.88,
+"type": "word"
+},
+{
+"text": "ist",
+"start": 11.0,
+"end": 11.12,
+"type": "word"
+},
+{
+"text": "klar,",
+"start": 11.16,
+"end": 11.413,
+"type": "word"
+},
+{
+"text": "was",
+"start": 11.467,
+"end": 11.52,
+"type": "word"
+},
+{
+"text": "du",
+"start": 11.6,
+"end": 11.68,
+"type": "word"
+},
+{
+"text": "anbietest.",
+"start": 11.76,
+"end": 12.56,
+"type": "word"
+},
+{
+"text": "Drei:",
+"start": 12.6,
+"end": 13.12,
+"type": "word"
+},
+{
+"text": "ein",
+"start": 13.24,
+"end": 13.36,
+"type": "word"
+},
+{
+"text": "Knopf.",
+"start": 13.44,
+"end": 14.0,
+"type": "word"
+},
+{
+"text": "Anrufen,",
+"start": 14.12,
+"end": 14.72,
+"type": "word"
+},
+{
+"text": "buchen,",
+"start": 14.827,
+"end": 15.28,
+"type": "word"
+},
+{
+"text": "fertig.",
+"start": 15.32,
+"end": 16.0,
+"type": "word"
+},
+{
+"text": "Und",
+"start": 16.08,
+"end": 16.16,
+"type": "word"
+},
+{
+"text": "vier?",
+"start": 16.24,
+"end": 16.72,
+"type": "word"
+},
+{
+"text": "Liegt",
+"start": 16.8,
+"end": 16.96,
+"type": "word"
+},
+{
+"text": "darunter.",
+"start": 17.04,
+"end": 17.68,
+"type": "word"
+},
+{
+"text": "Schnell",
+"start": 17.733,
+"end": 17.92,
+"type": "word"
+},
+{
+"text": "laden.",
+"start": 18.0,
+"end": 18.48,
+"type": "word"
+},
+{
+"text": "Lokal",
+"start": 18.56,
+"end": 18.8,
+"type": "word"
+},
+{
+"text": "gefunden",
+"start": 18.88,
+"end": 19.2,
+"type": "word"
+},
+{
+"text": "werden.",
+"start": 19.28,
+"end": 19.76,
+"type": "word"
+},
+{
+"text": "Datenschutz.",
+"start": 19.88,
+"end": 20.64,
+"type": "word"
+},
+{
+"text": "Lädt",
+"start": 20.68,
+"end": 20.88,
+"type": "word"
+},
+{
+"text": "sie",
+"start": 20.96,
+"end": 21.04,
+"type": "word"
+},
+{
+"text": "länger",
+"start": 21.12,
+"end": 21.28,
+"type": "word"
+},
+{
+"text": "als",
+"start": 21.36,
+"end": 21.44,
+"type": "word"
+},
+{
+"text": "drei",
+"start": 21.52,
+"end": 21.6,
+"type": "word"
+},
+{
+"text": "Sekunden,",
+"start": 21.68,
+"end": 22.24,
+"type": "word"
+},
+{
+"text": "ist",
+"start": 22.36,
+"end": 22.48,
+"type": "word"
+},
+{
+"text": "mehr",
+"start": 22.56,
+"end": 22.72,
+"type": "word"
+},
+{
+"text": "als",
+"start": 22.8,
+"end": 22.96,
+"type": "word"
+},
+{
+"text": "die",
+"start": 23.04,
+"end": 23.12,
+"type": "word"
+},
+{
+"text": "Hälfte",
+"start": 23.147,
+"end": 23.44,
+"type": "word"
+},
+{
+"text": "weg.",
+"start": 23.52,
+"end": 24.0,
+"type": "word"
+},
+{
+"text": "Fehlt",
+"start": 24.04,
+"end": 24.32,
+"type": "word"
+},
+{
+"text": "sie",
+"start": 24.4,
+"end": 24.48,
+"type": "word"
+},
+{
+"text": "fällt",
+"start": 24.96,
+"end": 25.12,
+"type": "word"
+},
+{
+"text": "alles.",
+"start": 25.2,
+"end": 25.76,
+"type": "word"
+},
+{
+"text": "Erst",
+"start": 26.3,
+"end": 26.58,
+"type": "word"
+},
+{
+"text": "alle",
+"start": 26.66,
+"end": 26.74,
+"type": "word"
+},
+{
+"text": "vier",
+"start": 26.82,
+"end": 26.98,
+"type": "word"
+},
+{
+"text": "zusammen",
+"start": 27.02,
+"end": 27.46,
+"type": "word"
+},
+{
+"text": "bringen",
+"start": 27.5,
+"end": 27.78,
+"type": "word"
+},
+{
+"text": "Anfragen.",
+"start": 27.9,
+"end": 28.58,
+"type": "word"
+},
+{
+"text": "Folge",
+"start": 29.22,
+"end": 29.5,
+"type": "word"
+},
+{
+"text": "für",
+"start": 29.58,
+"end": 29.66,
+"type": "word"
+},
+{
+"text": "mehr.",
+"start": 29.7,
+"end": 30.14,
+"type": "word"
+}
+]
