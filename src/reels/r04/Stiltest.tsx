@@ -6,7 +6,7 @@ import { Ton } from "../../lib/kamera";
 import { kurve, tw } from "../../lib/bewegung";
 import { feder } from "../../lib/punchFeder";
 import { gleitKamera, halbeKamera } from "../../lib/gleitKamera";
-import { kamera1, kamera2 } from "./kamera";
+import { kamera1, fluss, SZENEN_START } from "./kamera";
 import { Koernung, r04, schriftR04, SchriftenR04, TiltShift } from "./Look";
 
 export { S1, w1, T, SCHNITT, S2, w2, U, STILTEST_DAUER } from "./timeline";
@@ -158,7 +158,7 @@ export const FRUEHER = { x: 130, y: 514, groesse: 80 };
 // frueherAb (ab v7): «Früher …» schreibt sich ab diesem Frame oben ein, bevor «KAMERA.» erscheint.
 export const Szene2: React.FC<{ f: number; ende?: number; frueherAb?: number }> = ({ f, ende = STILTEST_DAUER, frueherAb }) => {
   // Kamera K04: Eintritt (zweite Hälfte des Push aus Satz 1), dann Bounce pro Wort, Übergang in Satz 3.
-  const kam = gleitKamera(f, kamera2(ende));
+  const kam = fluss(f, SZENEN_START.s2); // K06b (vorher K05: kamera2(ende))
   const objekte = [
     { src: "r04/obj-kamera-a.png", start: U.kamera, x: 290, y: 800, w: 560, dreh: -12, von: -75, pivot: "50% -60%" },
     { src: "r04/obj-lampe-a.png", start: U.licht, x: 790, y: 760, w: 470, dreh: 8, von: 70, pivot: "50% -70%" },

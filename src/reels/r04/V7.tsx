@@ -5,7 +5,8 @@
 import React from "react";
 import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { kurve } from "../../lib/bewegung";
-import { gleitKamera, halbeKamera } from "../../lib/gleitKamera";
+import { halbeKamera } from "../../lib/gleitKamera";
+import { fluss, HOOK_V6 } from "./kamera";
 import { Ton } from "../../lib/kamera";
 import { Koernung, TiltShift } from "./Look";
 import { R04Reel, REEL04_DAUER, V7_ALT_START } from "./Reel04";
@@ -24,20 +25,20 @@ const SATZ2_V7 = (STIMME_SEGMENTE.find((s) => s.satz === 2)?.reel ?? 90) - V7.VE
 /** Hook-Dateien (Platzhalter, werden 1:1 ersetzt). Knall der Klappe am Dateianfang; liegt er später, KLAPPE_HIT_SEK anpassen. */
 export const HOOK_TON = { stimme: "r04/hook-voice.mp3", klappe: "r04/klappe-klack.mp3", KLAPPE_HIT_SEK: 0.02 };
 
-/** Hook-Text: 2 Zeilen, gleiche Schrift und gleicher Stil wie «FILMCREW» in v6 (Archivo 900, 118 %, violetter 3D-Schatten). */
-export const HOOK_ZEILEN = [
-  { text: "DIESES VIDEO HAT KEINE", groesse: 50, top: 300 },
-  { text: "FILMCREW GEMACHT.", groesse: 57, top: 356 },
-];
-
-const kameraHook = () => ({
-  start: 0,
-  ende: V7.HOOK_DAUER,
-  fahrten: [
-    { f: V7.IMPACT, dauer: 18, zoom: 1.06, y: 10, notiz: "Akzent rein: Klappe schlägt zu", optional: true },
-    { f: V7.HOOK_DAUER - 10, dauer: 20, zoom: 1.45, y: 60, dreh: -1, notiz: "Push durch den Schnitt (Mitte = Schnitt)" },
+/** Hook-Text: 2 Zeilen, gleicher Stil wie «FILMCREW» in v6 (Archivo 900, 118 %, violetter 3D-Schatten).
+ * «gemacht» = v7 (50/57 px, unter der Skill-Grenze von 58 px). «stimme» = v8: genau die Worte der Hook-Stimme
+ * («Dieses Video? Keine Filmcrew.»), dadurch grösser und als wörtliches Echo zu Satz 8 (Teaser → Auflösung). */
+export type HookText = "gemacht" | "stimme";
+export const HOOK_VARIANTEN: Record<HookText, { text: string; groesse: number; top: number }[]> = {
+  gemacht: [
+    { text: "DIESES VIDEO HAT KEINE", groesse: 50, top: 300 },
+    { text: "FILMCREW GEMACHT.", groesse: 57, top: 356 },
   ],
-});
+  stimme: [
+    { text: "DIESES VIDEO?", groesse: 78, top: 300 },
+    { text: "KEINE FILMCREW.", groesse: 66, top: 384 },
+  ],
+};
 
 // Stab: negativ = offen, 11,5 = zu (wie v6).
 const OFFEN = -20;
@@ -56,8 +57,8 @@ export const stabWinkel = (t: number) => {
 /** Shake beim Aufprall: 4 Frames, 2–3 px. */
 const SHAKE: [number, number][] = [[3, -2], [-2, 2], [2, -1], [-1, 1]];
 
-export const HookSzene: React.FC<{ f: number }> = ({ f }) => {
-  const kam = gleitKamera(f, kameraHook());
+export const HookSzene: React.FC<{ f: number; hook?: HookText }> = ({ f, hook = "stimme" }) => {
+  const kam = fluss(f + HOOK_V6, HOOK_V6); // K06b: Hook ist der Anfang der durchgehenden Bahn
   const n = f - V7.IMPACT;
   const sh = n >= 0 && n < SHAKE.length ? SHAKE[n] : [0, 0];
   const brett = n >= 0 ? 1 + 0.035 * Math.exp(-n / 3) * Math.cos(n / 1.5) : 1;
@@ -90,7 +91,7 @@ export const HookSzene: React.FC<{ f: number }> = ({ f }) => {
       </AbsoluteFill>
       <TiltShift blur={10} fokus={50} />
       <AbsoluteFill style={{ transform: halbeKamera(kam), transformOrigin: "50% 40%", filter: textBlur ? `blur(${textBlur}px)` : undefined }}>
-        {HOOK_ZEILEN.map((z) => (
+        {HOOK_VARIANTEN[hook].map((z) => (
           <Zeile3D key={z.text} text={z.text} start={-60} top={z.top} groesse={z.groesse} f={f} pA="#B9A6F5" pB="#2A1670" links={95} rechts={180} />
         ))}
       </AbsoluteFill>
@@ -99,15 +100,23 @@ export const HookSzene: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-export const R04ReelV7: React.FC<{ musik?: boolean }> = ({ musik = true }) => {
+/** Loop (Skill: letzter ≈ erster Frame): die Endkarte blendet in den letzten LOOP Frames in das erste Hook-Bild über. */
+export const LOOP = 12;
+export const R04ReelV7: React.FC<{ musik?: boolean; trommel?: boolean; hook?: HookText; loop?: boolean }> = ({ musik = true, trommel = false, hook = "stimme", loop = true }) => {
   const f = useCurrentFrame();
+  const loopP = loop ? Math.max(0, Math.min(1, (f - (REEL04_V7_DAUER - 1 - LOOP)) / LOOP)) : 0;
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       {/* v6 ab Szene 2: Bild, Stimme, Sounds, Musik und Figur-Clips bleiben untereinander synchron */}
       <Sequence from={-V7.VERSATZ}>
-        <R04Reel v7 musik={musik} />
+        <R04Reel v7 musik={musik} trommel={trommel} />
       </Sequence>
-      {f < V7.HOOK_DAUER && <HookSzene f={f} />}
+      {f < V7.HOOK_DAUER && <HookSzene f={f} hook={hook} />}
+      {loopP > 0 && (
+        <AbsoluteFill style={{ opacity: kurve.fade(loopP) }}>
+          <HookSzene f={0} hook={hook} />
+        </AbsoluteFill>
+      )}
       {/* Hook-Ton: Stimme ab Frame 0 (bis Satz 2 einsetzt), Klappe auf den Aufprall */}
       <Sequence from={0} durationInFrames={SATZ2_V7} layout="none">
         <Audio src={staticFile(HOOK_TON.stimme)} />
@@ -115,7 +124,7 @@ export const R04ReelV7: React.FC<{ musik?: boolean }> = ({ musik = true }) => {
       <Sequence from={V7.IMPACT} durationInFrames={30} layout="none">
         <Audio src={staticFile(HOOK_TON.klappe)} startFrom={Math.floor(HOOK_TON.KLAPPE_HIT_SEK * 30)} volume={0.95} />
       </Sequence>
-      <Ton nr="neu-kick-drum-vintage-3" bei={V7.IMPACT} vol={0.35} />
+      {trommel && <Ton nr="neu-kick-drum-vintage-3" bei={V7.IMPACT} vol={0.35} />}
     </AbsoluteFill>
   );
 };
