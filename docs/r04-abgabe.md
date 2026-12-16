@@ -113,4 +113,22 @@ Freigaben Gianluca (16.12.): 1 Kamera K06 ja · 2 Musik unter Stimme wie «Museu
   Mischung `bash tools/r04_musik_mix.sh <musik> 25.0 <bild.mp4> <ziel.mp4>`: Musik 11 dB unter der Stimme + Sidechain-Ducking, −14,3 LUFS, Spitze −2,7 dBFS.
   Tonspuren dafür: `npx remotion render R04ReelV7 out/r04/ton/<stimme|effekte|ohne-musik>.wav --codec=wav --props=…` (Props `stimme`, `effekte`, `musik`).
 - Hörprobe: `out/r04/hoerprobe-musik-abc.mp4` (Vorschau halbe Auflösung, Foto = Platzhalter).
-- Offen: Wahl Musik, Foto `assets/r04/foto/ich-polaroid.jpg` (nicht im Repo), Voll-Render mit Bewegungsunschärfe, Abgabe-Dateien, Logbuch.
+- **Musik C gewählt** (Gianluca, 16.12.).
+- **Text-Ebene** (nach Safe-Zone-Prüfung): folgt dem Zoom nur noch zu einem Viertel, Ursprung auf y 300 (`textKamera`, `TEXT_URSPRUNG` in `src/lib/gleitKamera.ts`);
+  Überschriften, die schon in v7 über y 300 lagen, um 30–85 px tiefer (KAMERA/LICHT/SCHNITT + «Früher …», NUR DIE GROSSEN, KI ALLEIN, DER UNTERSCHIED, «Heute …»/KLEINE BETRIEBE, KEINE FILMCREW/NUR ICH).
+
+## Abgabe v8 (`out/abgabe/`, lokal)
+`reel04-keine-filmcrew-v8.mp4` (Musik C), `-ohne-musik.mp4`, `-klein.mp4`, `-effekte.wav`, `-uebersicht.png`.
+Neu bauen: `npm run r04:assets` → Tonspuren (`--codec=wav`, Props `stimme`/`effekte`/`musik`) → `npx remotion render R04ReelV7 out/r04/v8-roh.mp4 --muted`
+→ `BILD_TV=1 bash tools/r04_musik_mix.sh assets/r04/musik/musik-c.mp3 25.0 out/r04/v8-roh.mp4 out/abgabe/reel04-keine-filmcrew-v8.mp4`;
+ohne Musik: Bild + `ohne-musik.wav` muxen, `tools/r04_mix.sh`. Übersicht: `bash tools/r04_uebersicht.sh`.
+
+| Messwert | mit Musik | ohne Musik |
+|---|---|---|
+| Länge | 839 Frames = 28,0 s | 28,0 s |
+| Lautheit | −14,3 LUFS | −13,9 LUFS |
+| Spitze | −2,7 dBFS | −1,6 dBFS |
+| Bild | 1080×1920, 30 fps, yuv420p TV-Range | gleich |
+| Loop letzter ↔ erster Frame | 2,1/255 (Filmkorn + Kodierung) | gleich |
+Credits: ElevenLabs Music 675 (3 Varianten), Higgsfield 0.
+**Offen:** Foto `assets/r04/foto/ich-polaroid.jpg` fehlt in dieser Sitzung (grauer Platzhalter im Polaroid). Sobald es da ist: `npm run r04:assets`, Satz 8 neu rendern (v7-Frames 576–678) und einsetzen, dann mischen.
