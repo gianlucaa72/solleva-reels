@@ -390,7 +390,7 @@ const PHRASEN = [
  */
 export const V7_ALT_START = U.kamera - 12; // alter Frame, an dem Szene 2 in v7 beginnt
 
-export const R04Reel: React.FC<{ untertitel?: UntertitelStil; musik?: boolean; v7?: boolean; trommel?: boolean }> = ({ untertitel = "aus", musik = true, v7 = false, trommel = !v7 }) => {
+export const R04Reel: React.FC<{ untertitel?: UntertitelStil; musik?: boolean; v7?: boolean; trommel?: boolean; stimme?: boolean; effekte?: boolean }> = ({ untertitel = "aus", musik = true, v7 = false, trommel = !v7, stimme = true, effekte = true }) => {
   const f = useCurrentFrame();
   const szene =
     v7 && f < V7_ALT_START ? null :
@@ -409,7 +409,7 @@ export const R04Reel: React.FC<{ untertitel?: UntertitelStil; musik?: boolean; v
       <Untertitel f={f} phrasen={PHRASEN} stil={untertitel} />
       <Koernung staerke={0.1} seed={Math.floor(f / 2) % 8} />
       {/* Stimme: neue Datei in Segmenten pro Satz (erlaubt Extra-Pausen), sonst die 9 alten Einzeldateien */}
-      {NEUE_STIMME
+      {stimme && (NEUE_STIMME
         ? STIMME_SEGMENTE.filter((sg) => !(v7 && sg.satz === 1)).map((sg) => (
             <Sequence key={`st${sg.satz}`} from={sg.reel} durationInFrames={Math.max(1, Math.round((sg.bis - sg.von) * 30))} layout="none">
               <Audio src={staticFile(STIMME_DATEI)} startFrom={Math.round(sg.von * 30)} />
@@ -417,13 +417,16 @@ export const R04Reel: React.FC<{ untertitel?: UntertitelStil; musik?: boolean; v
           ))
         : [[S1, "s1"], [S2, "s2"], [V.s3, "s3"], [V.s4, "s4"], [V.s5, "s5"], [V.s6, "s6"], [V.s7, "s7"], [V.s8, "s8"], [V.s9, "s9"]].map(([from, n]) => (
             <Sequence key={n as string} from={from as number} layout="none"><Audio src={staticFile(`r04/stimme/${n}.mp3`)} /></Sequence>
-          ))}
+          )))}
       {/* Musikbett aus «new sounds»: ca. 17 dB unter der Stimme, keine toten Löcher */}
 {musik && (
       <Sequence from={0} durationInFrames={REEL04_DAUER} layout="none">
         <Audio src={staticFile("sounds-neu/neu-dark-cinematic-suspe.mp3")} volume={(fr) => 0.1 * Math.min(1, fr / 9) * Math.min(1, (REEL04_DAUER - fr) / 24)} />
       </Sequence>
       )}
+      {/* Effekte (für die Mischung einzeln abschaltbar) */}
+      {effekte && (
+        <>
       {/* Satz 1: Klappe schlägt einmal in Frame 1 zu (Holz, trocken). v7: Hook-Sounds in V7.tsx, hier nur Schnitt + «Früher …» */}
       {v7 ? (
         <>
@@ -487,6 +490,8 @@ export const R04Reel: React.FC<{ untertitel?: UntertitelStil; musik?: boolean; v
       <Ton nr="neu-heavy-cloth-swoosh-1" bei={W9.schreib + 3} vor={2} vol={0.3} />
       <Ton nr="neu-vintage-camera-shutt-1" bei={W9.reel} vol={0.6} />
       <Ton nr="neu-deep-cinematic-boom" bei={W9.reel + 1} vol={0.55} />
+        </>
+      )}
     </AbsoluteFill>
   );
 };

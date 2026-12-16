@@ -102,14 +102,14 @@ export const HookSzene: React.FC<{ f: number; hook?: HookText }> = ({ f, hook = 
 
 /** Loop (Skill: letzter ≈ erster Frame): die Endkarte blendet in den letzten LOOP Frames in das erste Hook-Bild über. */
 export const LOOP = 12;
-export const R04ReelV7: React.FC<{ musik?: boolean; trommel?: boolean; hook?: HookText; loop?: boolean }> = ({ musik = true, trommel = false, hook = "stimme", loop = true }) => {
+export const R04ReelV7: React.FC<{ musik?: boolean; trommel?: boolean; hook?: HookText; loop?: boolean; stimme?: boolean; effekte?: boolean }> = ({ musik = true, trommel = false, hook = "stimme", loop = true, stimme = true, effekte = true }) => {
   const f = useCurrentFrame();
   const loopP = loop ? Math.max(0, Math.min(1, (f - (REEL04_V7_DAUER - 1 - LOOP)) / LOOP)) : 0;
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       {/* v6 ab Szene 2: Bild, Stimme, Sounds, Musik und Figur-Clips bleiben untereinander synchron */}
       <Sequence from={-V7.VERSATZ}>
-        <R04Reel v7 musik={musik} trommel={trommel} />
+        <R04Reel v7 musik={musik} trommel={trommel} stimme={stimme} effekte={effekte} />
       </Sequence>
       {f < V7.HOOK_DAUER && <HookSzene f={f} hook={hook} />}
       {loopP > 0 && (
@@ -118,13 +118,17 @@ export const R04ReelV7: React.FC<{ musik?: boolean; trommel?: boolean; hook?: Ho
         </AbsoluteFill>
       )}
       {/* Hook-Ton: Stimme ab Frame 0 (bis Satz 2 einsetzt), Klappe auf den Aufprall */}
-      <Sequence from={0} durationInFrames={SATZ2_V7} layout="none">
-        <Audio src={staticFile(HOOK_TON.stimme)} />
-      </Sequence>
-      <Sequence from={V7.IMPACT} durationInFrames={30} layout="none">
-        <Audio src={staticFile(HOOK_TON.klappe)} startFrom={Math.floor(HOOK_TON.KLAPPE_HIT_SEK * 30)} volume={0.95} />
-      </Sequence>
-      {trommel && <Ton nr="neu-kick-drum-vintage-3" bei={V7.IMPACT} vol={0.35} />}
+      {stimme && (
+        <Sequence from={0} durationInFrames={SATZ2_V7} layout="none">
+          <Audio src={staticFile(HOOK_TON.stimme)} />
+        </Sequence>
+      )}
+      {effekte && (
+        <Sequence from={V7.IMPACT} durationInFrames={30} layout="none">
+          <Audio src={staticFile(HOOK_TON.klappe)} startFrom={Math.floor(HOOK_TON.KLAPPE_HIT_SEK * 30)} volume={0.95} />
+        </Sequence>
+      )}
+      {effekte && trommel && <Ton nr="neu-kick-drum-vintage-3" bei={V7.IMPACT} vol={0.35} />}
     </AbsoluteFill>
   );
 };

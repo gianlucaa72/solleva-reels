@@ -93,3 +93,24 @@ Mini-Figur (Karikatur, vom Nutzer geliefert), freigestellt. Satz 8: spricht lipp
 
 ## Kamera
 K05 «Referenz-Rhythmus»: pro Szene Eintritt + ein Akzent + Übergang, Heavy-Kurve, kein Nachschwingen. Prüfung `npm run r04:kurve`: keine Richtungswechsel innerhalb von 10 Frames.
+
+# v8 (16.12.2026): Reel 04 nach neuem Skill (in Arbeit)
+
+Basis: Polaroid-Stand vom 11.12. (Branch `reel-04-keine-filmcrew`, 772b6a3), auf `claude/cool-galileo-b7w6ik` übernommen.
+Freigaben Gianluca (16.12.): 1 Kamera K06 ja · 2 Musik unter Stimme wie «Museum Light» ja · 3 Sounds ja, aber starke Szenen nicht anfassen · 4 Hook-Text «schauen wir» · 5 Loop/Abgabe-Dateien ja.
+
+- **Kamera K06b «Fluss über Schnitte»** (`src/lib/schnittFluss.ts`, Wegpunkte `FLUSS_WEGE` in `src/reels/r04/kamera.ts`): eine geglättete Bahn
+  (Minimum-Jerk + Gauss σ 6, Drift 1 %/s) über alle Szenen; jede Szene liest sie relativ zu ihrem Start, der Push läuft über jeden Schnitt weiter.
+  Keine Stösse auf Wörter. Prüfung `npm run r04:fluss`: Rand-Reserve nie negativ (TV-Szene ohne Drehung).
+- **Hook-Text = Hook-Stimme**: «DIESES VIDEO? / KEINE FILMCREW.» (78/66 px, vorher 50/57 px). Alte Fassung: Prop `hook: "gemacht"`.
+- **Loop**: Endkarte blendet in den letzten 12 Frames ins erste Hook-Bild (letzter = erster Frame, Abweichung 0/255).
+- **Sounds**: nur die zwei Trommel-Knalle (`neu-kick-drum-vintage-3/-4` unter Klappe und Polaroid) aus, Prop `trommel` holt sie zurück.
+  KI-Moment (Glitch, Impact, Riser, Pop am Roboter-Polaroid) bleibt digital wie damals entschieden. Altes Musikbett weg.
+- **Musik**: 3 Varianten ElevenLabs Music v2.5 (instrumental, 30 s, 96 BPM; Prompt «warm retro documentary underscore … brushed drums, upright bass,
+  vintage Rhodes piano … ends on a clear warm final chord», 675 Credits) in `assets/r04/musik/musik-a|b|c.mp3`.
+  A: ruhig, Steigerung bei 10/20 s, kurzer Schlussakkord 28,8 s · B: E-Piano-Puls, klarer Schlussakkord bei 25,0 s · C: Bass, ab 20 s voller, kein Schluss.
+  Ausrichtung: Track 25,0 s auf «Nur ich.» (Reel 21,53 s). Bei A fällt der Schlussakkord dann auf «Schreib Reel» (25,3 s).
+  Mischung `bash tools/r04_musik_mix.sh <musik> 25.0 <bild.mp4> <ziel.mp4>`: Musik 11 dB unter der Stimme + Sidechain-Ducking, −14,3 LUFS, Spitze −2,7 dBFS.
+  Tonspuren dafür: `npx remotion render R04ReelV7 out/r04/ton/<stimme|effekte|ohne-musik>.wav --codec=wav --props=…` (Props `stimme`, `effekte`, `musik`).
+- Hörprobe: `out/r04/hoerprobe-musik-abc.mp4` (Vorschau halbe Auflösung, Foto = Platzhalter).
+- Offen: Wahl Musik, Foto `assets/r04/foto/ich-polaroid.jpg` (nicht im Repo), Voll-Render mit Bewegungsunschärfe, Abgabe-Dateien, Logbuch.
