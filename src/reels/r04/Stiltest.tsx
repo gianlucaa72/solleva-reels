@@ -5,7 +5,7 @@ import { farben } from "../../brand/solleva";
 import { Ton } from "../../lib/kamera";
 import { kurve, tw } from "../../lib/bewegung";
 import { feder } from "../../lib/punchFeder";
-import { gleitKamera, halbeKamera } from "../../lib/gleitKamera";
+import { gleitKamera, halbeKamera, textKamera, TEXT_URSPRUNG } from "../../lib/gleitKamera";
 import { kamera1, fluss, SZENEN_START } from "./kamera";
 import { Koernung, r04, schriftR04, SchriftenR04, TiltShift } from "./Look";
 
@@ -154,7 +154,7 @@ export const Szene1: React.FC<{ f: number }> = ({ f }) => {
 };
 
 // ---------- Szene 2: Kamera, Licht, Schnitt. Wochenlang. ----------
-export const FRUEHER = { x: 130, y: 514, groesse: 80 };
+export const FRUEHER = { x: 130, y: 564, groesse: 80 }; // v8: +50 wie die drei Zeilen (Safe Zone y ≥ 300)
 // frueherAb (ab v7): «Früher …» schreibt sich ab diesem Frame oben ein, bevor «KAMERA.» erscheint.
 export const Szene2: React.FC<{ f: number; ende?: number; frueherAb?: number }> = ({ f, ende = STILTEST_DAUER, frueherAb }) => {
   // Kamera K04: Eintritt (zweite Hälfte des Push aus Satz 1), dann Bounce pro Wort, Übergang in Satz 3.
@@ -193,10 +193,10 @@ export const Szene2: React.FC<{ f: number; ende?: number; frueherAb?: number }> 
         })}
       </AbsoluteFill>
       <TiltShift blur={10} fokus={50} />
-      <AbsoluteFill style={{ transform: halbeKamera(kam), transformOrigin: "50% 40%", filter: `blur(${kam.blur / 2}px)` }}>
-        <Zeile3D text="KAMERA." start={U.kamera} top={250} groesse={104} f={f} />
-        <Zeile3D text="LICHT." start={U.licht} top={345} groesse={104} f={f} />
-        <Zeile3D text="SCHNITT." start={U.schnitt} top={440} groesse={104} f={f} />
+      <AbsoluteFill style={{ transform: textKamera(kam), transformOrigin: TEXT_URSPRUNG, filter: `blur(${kam.blur / 2}px)` }}>
+        <Zeile3D text="KAMERA." start={U.kamera} top={300} groesse={104} f={f} />
+        <Zeile3D text="LICHT." start={U.licht} top={395} groesse={104} f={f} />
+        <Zeile3D text="SCHNITT." start={U.schnitt} top={490} groesse={104} f={f} />
         {/* über den Zeilen gezeichnet, damit der Schatten von «SCHNITT.» die Ü-Punkte nicht verdeckt */}
         {frueherAb !== undefined && f >= frueherAb && (
           <Schreiben text="Früher …" x={FRUEHER.x} y={FRUEHER.y} groesse={FRUEHER.groesse} p={tw(f, frueherAb, 9, 0, 1, kurve.linear)} dreh={-7} />

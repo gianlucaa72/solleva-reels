@@ -6,7 +6,7 @@ import { farben } from "../../brand/solleva";
 import { Ton } from "../../lib/kamera";
 import { kurve, tw } from "../../lib/bewegung";
 import { feder } from "../../lib/punchFeder";
-import { halbeKamera } from "../../lib/gleitKamera";
+import { textKamera, TEXT_URSPRUNG } from "../../lib/gleitKamera";
 import { fluss, SZENEN_START } from "./kamera";
 import { Karteikarte, Pin, SchreibmaschinenSchrift } from "./Freigabe";
 import { Koernung, r04, schriftR04, SchriftenR04, TiltShift } from "./Look";
@@ -16,8 +16,8 @@ import { REEL04_DAUER, S1, S2, SCHNITT, T, U, w1 } from "./timeline";
 export { REEL04_DAUER } from "./timeline";
 import { CTA_ZEILEN, NEUE_STIMME, STIMME_DATEI, STIMME_SEGMENTE, V, W3, W4, W5, W6, W7, W8, W9 } from "./timeline";
 
-const Ebene: React.FC<{ css: string; blur?: number; children: React.ReactNode }> = ({ css, blur = 0, children }) => (
-  <AbsoluteFill style={{ transform: css, transformOrigin: "50% 40%", filter: blur ? `blur(${blur}px)` : undefined }}>{children}</AbsoluteFill>
+const Ebene: React.FC<{ css: string; blur?: number; origin?: string; children: React.ReactNode }> = ({ css, blur = 0, origin = "50% 40%", children }) => (
+  <AbsoluteFill style={{ transform: css, transformOrigin: origin, filter: blur ? `blur(${blur}px)` : undefined }}>{children}</AbsoluteFill>
 );
 const Obj: React.FC<{ src: string; x: number; y: number; w: number; dreh?: number; s?: number; blur?: number; h?: number; extra?: string }> = ({ src, x, y, w, dreh = 0, s = 1, blur = 0, h = 1.2, extra = "" }) => (
   <div style={{ position: "absolute", left: x - w / 2, top: y - w / 2, width: w, height: w, transform: `${extra} rotate(${dreh}deg) scale(${s})`, filter: `${blur ? `blur(${blur}px) ` : ""}${Schatten(h)}` }}>
@@ -57,9 +57,9 @@ const Szene3: React.FC<{ f: number }> = ({ f }) => {
         <Staub f={f} start={W3.nur + 1} x={540} y={880} />
       </Ebene>
       <TiltShift blur={10} fokus={50} />
-      <Ebene css={halbeKamera(kam)} blur={kam.blur / 2}>
-        <Zeile3D text="NUR DIE" start={W3.nur} top={250} groesse={120} f={f} pA="#B9A6F5" pB="#2A1670" />
-        <Zeile3D text="GROSSEN." start={W3.grossen} top={355} groesse={120} f={f} pA="#B9A6F5" pB="#2A1670" />
+      <Ebene css={textKamera(kam)} blur={kam.blur / 2} origin={TEXT_URSPRUNG}>
+        <Zeile3D text="NUR DIE" start={W3.nur} top={300} groesse={120} f={f} pA="#B9A6F5" pB="#2A1670" />
+        <Zeile3D text="GROSSEN." start={W3.grossen} top={405} groesse={120} f={f} pA="#B9A6F5" pB="#2A1670" />
       </Ebene>
     </AbsoluteFill>
   );
@@ -110,7 +110,7 @@ const Szene4: React.FC<{ f: number }> = ({ f }) => {
         <Bildschirm f={f} />
       </AbsoluteFill>
       <TiltShift blur={9} fokus={55} />
-      <AbsoluteFill style={{ transform: halbeKamera(kam), transformOrigin: "548px 945px", opacity: tw(f, ende - 8, 6, 1, 0, kurve.fade), filter: kam.blur ? `blur(${kam.blur / 2}px)` : undefined }}>
+      <AbsoluteFill style={{ transform: textKamera(kam), transformOrigin: TEXT_URSPRUNG, opacity: tw(f, ende - 8, 6, 1, 0, kurve.fade), filter: kam.blur ? `blur(${kam.blur / 2}px)` : undefined }}>
         <Zeile3D text="DANN KAM" start={W4.dann} top={290} groesse={110} f={f} pA="#C9B48F" pB="#2B170C" />
       </AbsoluteFill>
     </AbsoluteFill>
@@ -139,8 +139,8 @@ const Szene5: React.FC<{ f: number }> = ({ f }) => {
         )}
       </Ebene>
       <TiltShift blur={9} fokus={52} />
-      <Ebene css={halbeKamera(kam)} blur={kam.blur / 2}>
-        <Zeile3D text="KI ALLEIN" start={W5.allein} top={270} groesse={124} f={f} farbe={farben.tinte} pA="#B9A6F5" pB="#6C3FD4" />
+      <Ebene css={textKamera(kam)} blur={kam.blur / 2} origin={TEXT_URSPRUNG}>
+        <Zeile3D text="KI ALLEIN" start={W5.allein} top={300} groesse={124} f={f} farbe={farben.tinte} pA="#B9A6F5" pB="#6C3FD4" />
         {f >= W5.kein && <Schreiben text="reicht nicht." x={300} y={1190} groesse={104} p={tw(f, W5.kein, 14, 0, 1, kurve.linear)} dreh={-5} farbe={farben.violett} />}
       </Ebene>
     </AbsoluteFill>
@@ -210,8 +210,8 @@ const Szene6: React.FC<{ f: number; unterschiedAb?: number }> = ({ f, unterschie
         })}
       </Ebene>
       <TiltShift blur={10} fokus={50} />
-      <Ebene css={halbeKamera(kam)} blur={kam.blur / 2}>
-        <Zeile3D text="DER UNTERSCHIED:" start={unterschiedAb} top={250} groesse={66} f={f} pA="#B9A6F5" pB="#2A1670" />
+      <Ebene css={textKamera(kam)} blur={kam.blur / 2} origin={TEXT_URSPRUNG}>
+        <Zeile3D text="DER UNTERSCHIED:" start={unterschiedAb} top={300} groesse={66} f={f} pA="#B9A6F5" pB="#2A1670" />
       </Ebene>
     </AbsoluteFill>
   );
@@ -229,10 +229,10 @@ const Szene7: React.FC<{ f: number }> = ({ f }) => {
         <AbsoluteFill style={{ opacity: licht * 0.8, background: "radial-gradient(ellipse 34% 55% at 50% 22%, rgba(255,250,240,.8), rgba(255,240,220,.2) 55%, transparent 75%)", mixBlendMode: "screen" }} />
       </Ebene>
       <TiltShift blur={9} fokus={52} />
-      <Ebene css={halbeKamera(kam)} blur={kam.blur / 2}>
-        {f >= W7.heute && <Schreiben text="Heute …" x={110} y={215} groesse={92} p={tw(f, W7.heute, 10, 0, 1, kurve.linear)} dreh={-6} farbe={farben.violett} />}
-        <Zeile3D text="KLEINE" start={W7.kleine} top={370} groesse={140} f={f} farbe={farben.tinte} pA="#B9A6F5" pB="#6C3FD4" />
-        <Zeile3D text="BETRIEBE" start={W7.betriebe} top={490} groesse={140} f={f} farbe={farben.tinte} pA="#B9A6F5" pB="#6C3FD4" />
+      <Ebene css={textKamera(kam)} blur={kam.blur / 2} origin={TEXT_URSPRUNG}>
+        {f >= W7.heute && <Schreiben text="Heute …" x={110} y={300} groesse={92} p={tw(f, W7.heute, 10, 0, 1, kurve.linear)} dreh={-6} farbe={farben.violett} />}
+        <Zeile3D text="KLEINE" start={W7.kleine} top={420} groesse={140} f={f} farbe={farben.tinte} pA="#B9A6F5" pB="#6C3FD4" />
+        <Zeile3D text="BETRIEBE" start={W7.betriebe} top={540} groesse={140} f={f} farbe={farben.tinte} pA="#B9A6F5" pB="#6C3FD4" />
       </Ebene>
       {/* Laden liegt VOR dem Text (Tiefe wie «BAGS» hinter dem Koffer); er steht schon auf der Theke und hebt auf «kleine» ab */}
       <Ebene css={kam.css} blur={kam.blur}>
@@ -306,11 +306,11 @@ const Szene8: React.FC<{ f: number }> = ({ f }) => {
         {t >= -2 && <PolaroidIch f={f} t={t} />}
       </Ebene>
       <TiltShift blur={8} fokus={56} />
-      <Ebene css={halbeKamera(kam)} blur={kam.blur / 2}>
+      <Ebene css={textKamera(kam)} blur={kam.blur / 2} origin={TEXT_URSPRUNG}>
         <div style={{ opacity: 1 - textWechsel }}>
-          <Zeile3D text="KEINE FILMCREW." start={W8.keine} top={250} groesse={74} f={f} pA="#B9A6F5" pB="#2A1670" />
+          <Zeile3D text="KEINE FILMCREW." start={W8.keine} top={300} groesse={74} f={f} pA="#B9A6F5" pB="#2A1670" />
         </div>
-        <Zeile3D text="NUR ICH." start={W8.ich} top={230} groesse={150} f={f} pA="#C9B48F" pB="#2B170C" />
+        <Zeile3D text="NUR ICH." start={W8.ich} top={300} groesse={150} f={f} pA="#C9B48F" pB="#2B170C" />
       </Ebene>
     </AbsoluteFill>
   );
@@ -331,7 +331,7 @@ const Szene9: React.FC<{ f: number }> = ({ f }) => {
       </Ebene>
       {/* v7: Figur auf der Schlussseite entfernt (Wunsch des Nutzers) */}
       <TiltShift blur={8} fokus={55} />
-      <Ebene css={halbeKamera(kam)} blur={kam.blur / 2}>
+      <Ebene css={textKamera(kam)} blur={kam.blur / 2} origin="50% 50%">
         {/* v7: ohne Figur rückt die Endkarte tiefer in die Mitte */}
         <div style={{ position: "absolute", inset: 0, transform: `translateY(${ENDKARTE_TIEFER}px)` }}>
         <div style={{ position: "absolute", top: 230, left: 70, right: 140, textAlign: "center", opacity: marke, transform: `translateY(${(1 - marke) * 20}px)`, fontFamily: "Barlow", fontWeight: 700, fontSize: 60, color: farben.papier, letterSpacing: "0.01em", textShadow: `4px 6px 10px ${r04.schatten}` }}>Solleva</div>

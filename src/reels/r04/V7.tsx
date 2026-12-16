@@ -5,7 +5,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { kurve } from "../../lib/bewegung";
-import { halbeKamera } from "../../lib/gleitKamera";
+import { textKamera, TEXT_URSPRUNG } from "../../lib/gleitKamera";
 import { fluss, HOOK_V6 } from "./kamera";
 import { Ton } from "../../lib/kamera";
 import { Koernung, TiltShift } from "./Look";
@@ -90,7 +90,7 @@ export const HookSzene: React.FC<{ f: number; hook?: HookText }> = ({ f, hook = 
         <Staub f={f} start={V7.IMPACT} x={760} y={710} />
       </AbsoluteFill>
       <TiltShift blur={10} fokus={50} />
-      <AbsoluteFill style={{ transform: halbeKamera(kam), transformOrigin: "50% 40%", filter: textBlur ? `blur(${textBlur}px)` : undefined }}>
+      <AbsoluteFill style={{ transform: textKamera(kam), transformOrigin: TEXT_URSPRUNG, filter: textBlur ? `blur(${textBlur}px)` : undefined }}>
         {HOOK_VARIANTEN[hook].map((z) => (
           <Zeile3D key={z.text} text={z.text} start={-60} top={z.top} groesse={z.groesse} f={f} pA="#B9A6F5" pB="#2A1670" links={95} rechts={180} />
         ))}

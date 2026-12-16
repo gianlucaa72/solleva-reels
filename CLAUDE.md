@@ -1,6 +1,7 @@
 # Solleva Motion-System (Baukasten für Reels)
 
 > **Zuletzt fertig: Reel 01 neu «Der graue Pin»** (11.12.2026, sehr gelobt) → als Vorlage für Qualität, Kamera, Sounds und Musik `docs/r01neu/KONZEPT.md` und den Abschnitt «Gelernt aus Reel 01 neu» lesen.
+> **In Arbeit: Reel 04 v8 «Keine Filmcrew» nach neuem Skill** (16.12.2026): Kamera K06b `src/lib/schnittFluss.ts`, Musik C (ElevenLabs) mit `tools/r04_musik_mix.sh`, Stand in `docs/r04-abgabe.md` (Abschnitt v8).
 > **Als Nächstes: Reel 2** (Thema noch offen, mit Gianluca klären). Reel 05 «50 Millisekunden»: Stand in `docs/r05/UEBERGABE.md`.
 
 Status: **v0.2: Bausteine aus 7 Referenzen gebaut, wartet auf Freigabe des Nutzers** (Katalog-Video). Was der Nutzer im Katalog verwirft, wird entfernt; Freigegebenes gilt als Solleva-Stil.
@@ -60,6 +61,12 @@ Status: **v0.2: Bausteine aus 7 Referenzen gebaut, wartet auf Freigabe des Nutze
 - Gelobt: ruhige K06-Kamera, Storyboard mit einer Hauptfigur (grauer Pin) und Bild-Pointe (Statue kommt ins Museum, Sockel hebt sie an), ElevenLabs-Stimme René (Take B), Musik «Museum Light» unter der Stimme (`tools/r01neu_mix.sh`).
 - Sounds: keine Klick-Serien, kein Trommel-Knall; schwere Objekte mit ElevenLabs-Sound-Effekten (Prompt vom Assistenten, Nutzer generiert). Bei Feedback nur den genannten Punkt ändern.
 - Abgabe: `docs/r01neu/reel01neu-v6.mp4` (mit Musik), `reel01neu-v5.mp4` (ohne Musik). Details in `docs/r01neu/KONZEPT.md`.
+
+## Reel 04 v8 (16.12.2026)
+- K06b «Fluss über Schnitte» (`src/lib/schnittFluss.ts`): K06-Prinzip für Reels mit eigener Welt pro Szene. Eine geglättete Bahn, jede Szene liest sie relativ zu ihrem Start, Push läuft über den Schnitt weiter. Prüfung `npm run r04:fluss` (Rand-Reserve).
+- Musik gewählt: **C** (`assets/r04/musik/musik-c.mp3`, ElevenLabs Music v2.5, 96 BPM, Bass + Besen + E-Piano, ab 20 s voller). Track 25,0 s liegt auf «Nur ich.».
+- Bei Sound-Feedback «gewisse Szenen sind stark»: nur klare Regelverstösse tauschen (Trommel-Knall), bewusst entschiedene Ausnahmen (KI-Moment digital) bleiben.
+- Foto für das Polaroid liegt nur lokal (`assets/r04/foto/`, nicht im öffentlichen Repo).
 
 ## Dynamik-Vorgaben (Gianluca, 03.12.2026)
 Referenzen des Nutzers sind die Vorlage, so nah wie möglich daran bauen. Text mit Balance (mal steht er einfach da oder wird geschrieben, auffällige Einflüge nur auf Schlüsselmomenten), Hintergründe leben immer, Info-Animationen (Kreis, Zähler, Diagramm) statt Text, Physik-Momente (Ball fällt und rollt), Vorbild Reel 04 Hook + Szene 2 (Liste aus echten Gegenständen), einfallsreiche Story, nur natürliche basic Sounds. Details im Skill, Abschnitt «Dynamik-Vorgaben».

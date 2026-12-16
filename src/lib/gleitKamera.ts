@@ -95,3 +95,12 @@ export const gleitKamera = (
 /** Text-Ebene folgt der Kamera nur halb (Parallaxe); Unschärfe ebenfalls halb. */
 export const halbeKamera = (k: { zoom: number; x: number; y: number; dreh: number }) =>
   `translate(${k.x / 2}px, ${k.y / 2}px) scale(${1 + (k.zoom - 1) / 2}) rotate(${k.dreh / 2}deg)`;
+
+/**
+ * Text-Ebene für K06b (Reel 04 v8): folgt der Kamera halb in Verschiebung/Drehung, aber nur zu einem Viertel im Zoom.
+ * Zusammen mit transformOrigin auf Höhe der Textzeile (TEXT_URSPRUNG) wandert Text bei einem Push nicht nach oben
+ * aus der Safe Zone, lebt aber mit der Kamera mit.
+ */
+export const textKamera = (k: { zoom: number; x: number; y: number; dreh: number }) =>
+  `translate(${k.x / 2}px, ${k.y / 2}px) scale(${1 + (k.zoom - 1) / 4}) rotate(${k.dreh / 2}deg)`;
+export const TEXT_URSPRUNG = "50% 300px";
