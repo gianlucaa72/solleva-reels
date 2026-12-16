@@ -1,7 +1,7 @@
 # Solleva Motion-System (Baukasten für Reels)
 
 > **Zuletzt fertig: Reel 01 neu «Der graue Pin»** (11.12.2026, sehr gelobt) → als Vorlage für Qualität, Kamera, Sounds und Musik `docs/r01neu/KONZEPT.md` und den Abschnitt «Gelernt aus Reel 01 neu» lesen.
-> **In Arbeit: Reel 04 v8 «Keine Filmcrew» nach neuem Skill** (16.12.2026): Kamera K06b `src/lib/schnittFluss.ts`, Musik C (ElevenLabs) mit `tools/r04_musik_mix.sh`, Stand in `docs/r04-abgabe.md` (Abschnitt v8).
+> **Fertig: Reel 04 v8 «Keine Filmcrew» nach neuem Skill** (16.12.2026): Kamera K06b `src/lib/schnittFluss.ts`, Musik C (ElevenLabs) mit `tools/r04_musik_mix.sh`, Stand in `docs/r04-abgabe.md` (Abschnitt v8).
 > **Als Nächstes: Reel 2** (Thema noch offen, mit Gianluca klären). Reel 05 «50 Millisekunden»: Stand in `docs/r05/UEBERGABE.md`.
 
 Status: **v0.2: Bausteine aus 7 Referenzen gebaut, wartet auf Freigabe des Nutzers** (Katalog-Video). Was der Nutzer im Katalog verwirft, wird entfernt; Freigegebenes gilt als Solleva-Stil.

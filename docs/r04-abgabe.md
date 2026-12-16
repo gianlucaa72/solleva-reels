@@ -131,4 +131,4 @@ ohne Musik: Bild + `ohne-musik.wav` muxen, `tools/r04_mix.sh`. Übersicht: `bash
 | Bild | 1080×1920, 30 fps, yuv420p TV-Range | gleich |
 | Loop letzter ↔ erster Frame | 2,1/255 (Filmkorn + Kodierung) | gleich |
 Credits: ElevenLabs Music 675 (3 Varianten), Higgsfield 0.
-**Offen:** Foto `assets/r04/foto/ich-polaroid.jpg` fehlt in dieser Sitzung (grauer Platzhalter im Polaroid). Sobald es da ist: `npm run r04:assets`, Satz 8 neu rendern (v7-Frames 576–678) und einsetzen, dann mischen.
+**Foto eingesetzt** (16.12.): `assets/r04/foto/ich-polaroid.jpg`, aus dem Porträt von Gianluca auf Kopf und Schultern zugeschnitten (1040×960, Shirt-Logo weggeschnitten), nur lokal.
