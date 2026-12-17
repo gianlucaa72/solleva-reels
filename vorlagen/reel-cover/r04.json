@@ -1,0 +1,12 @@
+{
+  "hintergrund": "assets/r04/higgsfield/welt-samt-b.png",
+  "labelLinks": "OHNE KAMERATEAM.",
+  "labelRechts": "REEL · SOLLEVA",
+  "schrift": "Keine",
+  "wort": "FILMCREW.",
+  "wortGroesse": 248,
+  "unter": "Dieses Video. <b>Nur ich.</b>",
+  "objekt": { "bild": "assets/r04/higgsfield/obj-klappe-a.png", "x": 560, "y": 1225, "breite": 660, "dreh": -7 },
+  "kreide": ["SZENE &nbsp;Solleva", "TAKE &nbsp;1 &nbsp;&nbsp;· &nbsp;ohne Crew"],
+  "staub": 26
+}
