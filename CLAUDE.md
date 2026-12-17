@@ -26,6 +26,7 @@ Status: **v0.2: Bausteine aus 7 Referenzen gebaut, wartet auf Freigabe des Nutze
 - `sounds/`: Sound-Kit (Mixkit + selbst erzeugt), `sounds.json`, `hoerprobe.html`; `public/sounds` ist ein Symlink darauf
 - `docs/referenzen/`: Analysen der Referenzen + Sound-Analyse
 - `tools/hoerprobe.py`: baut die Hörprobe-Seiten neu
+- `vorlagen/reel-cover/`: Reel-Titelbild im Post-Stil (Schreibschrift + riesiges Anton-Wort, Objekt ragt ins Wort, 1080×1920, Wichtiges im 3:4-Ausschnitt). Pro Reel eine JSON (Beispiel `r04.json`), rendern mit `node tools/reel_cover.js vorlagen/reel-cover/r04.json out/r04/reel04-cover.png` (braucht Playwright + Chromium)
 
 ## Befehle
 - `npm install`

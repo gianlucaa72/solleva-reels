@@ -1,7 +1,7 @@
 // Reel 04 «Keine Filmcrew»: ganzes Reel (Satz 1–9). Satz 1–2 = freigegebener Stiltest.
 // Welten + Objekte: Higgsfield (assets/r04/higgsfield). Code: Schrift, Kamera K02, Tiefe, Animation, Stempel, Ton.
 import React from "react";
-import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { farben } from "../../brand/solleva";
 import { Ton } from "../../lib/kamera";
 import { kurve, tw } from "../../lib/bewegung";
@@ -244,30 +244,42 @@ const Szene7: React.FC<{ f: number }> = ({ f }) => {
 };
 
 // ---------- Satz 8 (Signature): Dieses Video? Keine Filmcrew. Nur ich. → Mini-Figur landet in der Mitte der Matte ----------
-// Figur: figur-b-frei.png (Karikatur mit grossem Kopf wie Buffett, 835×1842, freigestellt). Höhe im Bild ca. 860 px (≈ 45 %), Füsse bei y 1330.
-const FIGUR = { breite: 390, links: 345, oben: 470, fussY: 1330 };
-// Sprechende Figur (Higgsfield Wan 2.7, Grün herausgerechnet → WebM mit Alpha). Danach hält das letzte Bild.
-// Startbild-Geometrie: Figur 1560 px hoch, Füsse bei y 1760, Mitte x 540 im 1080×1920-Video.
-const FIGUR_CLIP = { hoehe: 1560, fussY: 1760, mitteX: 540 };
-export const FIGUR_VIDEO = { satz8: "r04/figur-satz8.webm", satz8Ende: "r04/figur-satz8-ende.png", satz9: "r04/figur-satz9.webm", satz9Ende: "r04/figur-satz9-ende.png" };
-const SprechendeFigur: React.FC<{ f: number; start: number; dauerF: number; video: string; ende: string; hoehe: number; fussX: number; fussY: number; style?: React.CSSProperties }> = ({ f, start, dauerF, video, ende, hoehe, fussX, fussY, style }) => {
-  const k = hoehe / FIGUR_CLIP.hoehe;
-  const box: React.CSSProperties = { position: "absolute", width: 1080 * k, height: 1920 * k, left: fussX - FIGUR_CLIP.mitteX * k, top: fussY - FIGUR_CLIP.fussY * k, ...style };
+// v7: statt Figur ein echtes Foto als Polaroid, das flach auf die Matte fällt (Wunsch des Nutzers, wirkt seriöser).
+// Foto: assets/r04/foto/ich-polaroid.jpg (Kopf und Schultern, ohne Shirt-Logo), 1040×960.
+// Polaroid erscheint kurz vor «Nur ich.»: Aufprall (t = 9) 3 Frames vor dem Wort.
+const polaStart = () => W8.ich - 12;
+const POLA = { x: 540, y: 950, w: 600, rand: 30, unten: 120, dreh: -3 };
+const PolaroidIch: React.FC<{ f: number; t: number }> = ({ f, t }) => {
+  const fotoW = POLA.w - 2 * POLA.rand;
+  const fotoH = Math.round((fotoW * 960) / 1040);
+  const h = POLA.rand + fotoH + POLA.unten;
+  // fällt von «oben» (näher an der Kamera) auf die Matte: gross + unscharf → 1, dreht sich dabei ein
+  const p = Math.max(0, Math.min(1, t / 9));
+  const k = kurve.whip(p);
+  let s = 1.7 - 0.7 * k;
+  let dreh = -12 + (12 + POLA.dreh) * k;
+  const unschaerfe = 8 * (1 - p);
+  if (t > 9) {
+    const n = t - 9; // kleines Nachfedern beim Aufliegen
+    s = 1 - 0.025 * Math.exp(-n / 3) * Math.cos(n / 1.3);
+    dreh = POLA.dreh;
+  }
+  // kurzer Puls auf «NUR ICH.»
+  const ni = f - W8.ich;
+  const puls = ni >= 0 && ni < 12 ? 1 + 0.03 * Math.sin((ni / 12) * Math.PI) : 1;
+  const luft = Math.max(0, s - 1); // Abstand zur Matte → weicher, versetzter Schatten
   return (
-    <div style={box}>
-      {f < start + dauerF ? (
-        <Sequence from={start} durationInFrames={dauerF} layout="none">
-          <OffthreadVideo src={staticFile(video)} transparent muted style={{ width: "100%", height: "100%" }} />
-        </Sequence>
-      ) : (
-        <Img src={staticFile(ende)} style={{ width: "100%", height: "100%" }} />
-      )}
+    <div style={{ position: "absolute", left: POLA.x - POLA.w / 2, top: POLA.y - h / 2, width: POLA.w, height: h, opacity: t < 0 ? 0 : 1, transform: `scale(${s * puls}) rotate(${dreh}deg)`, filter: `blur(${unschaerfe}px)` }}>
+      <div style={{ position: "absolute", inset: 0, background: "#f4f1ea", borderRadius: 4, boxShadow: `${14 + 60 * luft}px ${22 + 90 * luft}px ${18 + 60 * luft}px rgba(10,4,34,${0.6 - 0.3 * luft}), 0 0 0 1px rgba(0,0,0,.05)` }} />
+      <div style={{ position: "absolute", left: POLA.rand, top: POLA.rand, width: fotoW, height: fotoH, overflow: "hidden", background: "#ddd" }}>
+        <Img src={staticFile("r04/ich-polaroid.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "saturate(.95) contrast(1.03) sepia(.06)" }} />
+        {/* leichter Glanz auf dem Foto */}
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(125deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 38%)" }} />
+        <div style={{ position: "absolute", inset: 0, boxShadow: "inset 0 0 18px rgba(0,0,0,.18)" }} />
+      </div>
     </div>
   );
 };
-const CLIP8_START = STIMME_SEGMENTE.length ? Math.round(STIMME_SEGMENTE[7].reel + (20.1 - STIMME_SEGMENTE[7].von) * 30) : V.s8;
-const CLIP9_START = STIMME_SEGMENTE.length ? Math.round(STIMME_SEGMENTE[8].reel + (22.9 - STIMME_SEGMENTE[8].von) * 30) : V.s9;
-export const CLIPS = { c8: { start: CLIP8_START, dauer: 90 }, c9: { start: CLIP9_START, dauer: 120 } };
 
 const Szene8: React.FC<{ f: number }> = ({ f }) => {
   // Kamera gleitet ruhig auf die Figur zu (Heavy, 100 → 108 % über die ganze Szene), kein Bounce.
@@ -279,22 +291,8 @@ const Szene8: React.FC<{ f: number }> = ({ f }) => {
     { src: "r04/obj-polaroid-a.png", x: 250, y: 1360, w: 210, d: -9 },
     { src: "r04/obj-laden-a.png", x: 830, y: 1370, w: 240, d: 0 },
   ];
-  // Figur landet zu Beginn der Szene (sie spricht den ganzen Satz selbst), mit kleinem Hüpfer.
-  const t = f - V.s8;
-  let fy = -900, fs = 1.25, fb = 10;
-  if (t >= 0) {
-    const p = Math.min(1, t / 8);
-    const k = kurve.whip(p);
-    fy = -900 * (1 - k);
-    fs = 1.25 - 0.25 * k;
-    fb = 10 * (1 - p);
-    if (t > 8) {
-      const h = t - 8; // kleiner Hüpfer nach der Landung
-      fy = -Math.max(0, Math.sin((h / 10) * Math.PI)) * 40 * Math.exp(-h / 12);
-      fs = 1 - 0.03 * Math.exp(-h / 3) * Math.cos(h / 1.4);
-    }
-  }
-  const hoehe = Math.min(1, Math.abs(fy) / 400);
+  // Polaroid mit Foto fällt zu Beginn der Szene auf die Matte.
+  const t = f - polaStart();
   const textWechsel = tw(f, W8.ich, 6, 0, 1, kurve.land);
   return (
     <AbsoluteFill style={{ background: "#2a1d14" }}>
@@ -305,15 +303,7 @@ const Szene8: React.FC<{ f: number }> = ({ f }) => {
           <Img src={staticFile("r04/obj-klappe-brett.png")} style={{ position: "absolute", width: "100%" }} />
           <Img src={staticFile("r04/obj-klappe-stab.png")} style={{ position: "absolute", width: "100%", transformOrigin: `${(90 / 1024) * 100}% ${(258 / 1024) * 100}%`, transform: "rotate(11.5deg)" }} />
         </div>
-        {t >= -2 && (
-          <>
-            {/* weicher Schatten am Boden: klein und dunkel bei Landung, gross und blass in der Luft */}
-            <div style={{ position: "absolute", left: 540 - 170 * (1 + hoehe), top: FIGUR.fussY - 40, width: 340 * (1 + hoehe), height: 80, borderRadius: "50%", background: "rgba(20,8,60,.5)", filter: `blur(${12 + 30 * hoehe}px)`, opacity: t < 0 ? 0 : 1 - 0.6 * hoehe }} />
-            <div style={{ position: "absolute", inset: 0, transformOrigin: `540px ${FIGUR.fussY}px`, transform: `translateY(${fy}px) scale(${fs})`, filter: `blur(${fb}px) ${Schatten(0.9)}`, opacity: t < 0 ? 0 : 1 }}>
-              <SprechendeFigur f={f} start={CLIPS.c8.start} dauerF={CLIPS.c8.dauer} video={FIGUR_VIDEO.satz8} ende={FIGUR_VIDEO.satz8Ende} hoehe={FIGUR.fussY - FIGUR.oben} fussX={540} fussY={FIGUR.fussY} />
-            </div>
-          </>
-        )}
+        {t >= -2 && <PolaroidIch f={f} t={t} />}
       </Ebene>
       <TiltShift blur={8} fokus={56} />
       <Ebene css={halbeKamera(kam)} blur={kam.blur / 2}>
@@ -327,6 +317,7 @@ const Szene8: React.FC<{ f: number }> = ({ f }) => {
 };
 
 // ---------- Satz 9: CTA vor der violetten Hohlkehle + Solleva-Endkarte ----------
+const ENDKARTE_TIEFER = 300;
 const Szene9: React.FC<{ f: number }> = ({ f }) => {
   const kam = gleitKamera(f, kamera9());
   const btn = f >= W9.schreib ? feder(f - W9.schreib, 6) : 0;
@@ -338,15 +329,11 @@ const Szene9: React.FC<{ f: number }> = ({ f }) => {
       <Ebene css={kam.css} blur={kam.blur}>
         <Welt src="r04/welt-hohlkehle-b.png" breite={1100} />
       </Ebene>
-      {/* Figur ohne Lippensynchronisation (Wunsch des Nutzers): ruhig unter der Solleva-Karte, atmet leicht */}
-      <Ebene css={kam.css} blur={kam.blur}>
-        <div style={{ position: "absolute", left: 510 - 120, top: 1515, width: 240, height: 46, borderRadius: "50%", background: "rgba(8,2,30,.55)", filter: "blur(12px)" }} />
-        <div style={{ position: "absolute", left: 510 - 107, top: 1540 - 470, width: 213, transformOrigin: "50% 100%", transform: `scale(${1 + 0.008 * Math.sin((f - V.s9) / 14)})`, filter: Schatten(0.7) }}>
-          <Img src={staticFile("r04/figur-b-frei.png")} style={{ width: "100%" }} />
-        </div>
-      </Ebene>
+      {/* v7: Figur auf der Schlussseite entfernt (Wunsch des Nutzers) */}
       <TiltShift blur={8} fokus={55} />
       <Ebene css={halbeKamera(kam)} blur={kam.blur / 2}>
+        {/* v7: ohne Figur rückt die Endkarte tiefer in die Mitte */}
+        <div style={{ position: "absolute", inset: 0, transform: `translateY(${ENDKARTE_TIEFER}px)` }}>
         <div style={{ position: "absolute", top: 230, left: 70, right: 140, textAlign: "center", opacity: marke, transform: `translateY(${(1 - marke) * 20}px)`, fontFamily: "Barlow", fontWeight: 700, fontSize: 60, color: farben.papier, letterSpacing: "0.01em", textShadow: `4px 6px 10px ${r04.schatten}` }}>Solleva</div>
         {CTA_ZEILEN.map((z, i) => (
           <Zeile3D key={i} text={z} start={i === 0 ? W9.willst : W9.auch} top={335 + i * 92} groesse={CTA_ZEILEN[0].length >= 12 ? 90 : 112} f={f} pA="#B9A6F5" pB="#2A1670" />
@@ -364,6 +351,7 @@ const Szene9: React.FC<{ f: number }> = ({ f }) => {
         <div style={{ position: "absolute", top: 960, left: 240, right: 300, height: 96, borderRadius: 48, background: "rgba(246,245,252,.94)", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 14px 0 30px", opacity: marke, boxShadow: `10px 18px 22px ${r04.schatten}` }}>
           <span style={{ fontFamily: "Barlow", fontWeight: 700, fontSize: 34, color: farben.tinte }}>@solleva.ch</span>
           <span style={{ fontFamily: "Barlow", fontWeight: 700, fontSize: 30, color: farben.papier, background: farben.violett, borderRadius: 34, padding: "12px 24px" }}>Folgen</span>
+        </div>
         </div>
       </Ebene>
     </AbsoluteFill>
@@ -488,10 +476,10 @@ export const R04Reel: React.FC<{ untertitel?: UntertitelStil; musik?: boolean; v
       <Ton nr="schreiben-01" bei={W7.heute + 2} vol={0.3} />
       <Ton nr="neu-small-brass-bell-abo-1" bei={W7.kleine + 2} vol={0.8} />
       <Ton nr="neu-soft-wind-swoosh-lo-4" bei={V.s8} vor={2} vol={0.35} />
-      {/* Satz 8 (Signature): Figur landet mit dumpfem Tock */}
-      <Ton nr="neu-quick-air-swoosh-li-2" bei={V.s8 + 7} vor={2} vol={0.3} />
-      <Ton nr="neu-wooden-knock-on-a-ta-2" bei={V.s8 + 8} vol={0.9} />
-      <Ton nr="neu-kick-drum-vintage-4" bei={V.s8 + 8} vol={0.4} />
+      {/* Satz 8 (Signature): Polaroid landet kurz vor «Nur ich.» mit dumpfem Tock */}
+      <Ton nr="neu-quick-air-swoosh-li-2" bei={polaStart() + 7} vor={2} vol={0.3} />
+      <Ton nr="neu-wooden-knock-on-a-ta-2" bei={polaStart() + 9} vol={0.9} />
+      <Ton nr="neu-kick-drum-vintage-4" bei={polaStart() + 9} vol={0.4} />
       <Ton nr="neu-deep-cinematic-boom" bei={W8.ich} vol={0.3} />
       <Ton nr="neu-soft-wind-swoosh-lo-3" bei={V.s9} vor={2} vol={0.35} />
       {/* Satz 9: Button-Klick (mechanisch), dumpfer Impact auf «Reel» */}
