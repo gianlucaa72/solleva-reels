@@ -44,3 +44,10 @@ Auflösung nur 752×1344: für das Reel die gewählte Richtung in hoher Auflösu
 - Noch offen: Look-Wahl, Ton (Stimme René + Musik oder nur Musik aus Instagram).
 - Bauplan erklärt und vom Nutzer gefragt: 6–8 HQ-Bilder im gewählten Look (Look-Bild als Referenz), Objekte freistellen und im Code animieren (K06-Kamera, Ebenen, Schrift, Ton), 1–3 Kling-Clips für Schlüsselmomente (Murmel am Gipfel, Feuerwerk). Kosten C1 grob 20–35 Credits, jeweils vorher genau nennen.
 - Nächster Schritt nach der Wahl: Skript final → Stimme → **5-Sekunden-Stiltest** (Hook + Signature) → Freigabe → ganzes Reel. Ziel online 30./31.12.
+
+## Wahl 21.12.2026: Look C1 + Geschichte C
+Zwei weitere C1-Varianten (Freigabe Gianluca, 2 Credits, gpt_image_2_6 mit C1 als Referenz), Übersicht `docs/silvester/look-c1-varianten.png`:
+- C1b Über der Stadt (Röhre über nächtlicher Seestadt, Spiegelung im Wasser; sieht nach Luzern aus: Wasserturm, Hofkirche) · job 6d79628c
+- C1c Makro (Glasmurmel, darin die Kurve gespiegelt, Gipfel als Bokeh) · job 915a1b90
+Video-Preis abgefragt: Standardmodell (seedance_2_6) 35 Credits pro 5-s-Clip → günstigeres Modell suchen oder mehr im Code.
+Offen: Ton (Stimme René + Musik oder nur Musik).
