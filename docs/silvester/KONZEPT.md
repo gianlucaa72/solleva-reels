@@ -29,3 +29,11 @@ Bilder ca. 0,75 Credits pro Stück (gpt_image_2_6), genaue Kosten vor der Generi
 ## Offen
 - Wahl A, B oder C (oder Mischung)
 - Ton: Stimme René + Musik (wie Reel 01 neu) oder nur Musik aus Instagram
+
+## Look-Bilder (21.12.2026, Freigabe Gianluca, 4 Credits, gpt_image_2_6, 9:16)
+`assets/silvester/look/` · Übersicht `docs/silvester/look-bilder.png`
+- A1 Papierwelt (Diorama aus Post-its, Papier-Feuerwerk, Papierrakete) · job b06af4c7
+- A2 Echte Nacht (Post-it am Bildschirm, Feuerwerk im Fenster und gespiegelt) · job d4d51acb
+- C1 Glasröhre (leuchtende Kurve als Neon-Glasröhre, Glasmurmel, Funken am Gipfel) · job c5f69ea2
+- C2 Luftschlange (Kurve als violette Luftschlange auf Samt, Christbaumkugel, Konfetti, Sekt) · job 2e1cd190
+Auflösung nur 752×1344: für das Reel die gewählte Richtung in hoher Auflösung neu generieren.
