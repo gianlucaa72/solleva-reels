@@ -1,29 +1,58 @@
 {
-  "A": {"titel": "A «Der Zettel»", "unter": "Story mit Hauptfigur: ein vergilbter Post-it, der jedes Jahr mitkommt · Nacht am Schreibtisch, Handschrift", "saetze": [
-    "Dieser Zettel hängt seit drei Jahren hier.",
-    "Jeden Januar heisst es: diesmal wirklich.",
-    "Das hat sogar einen Namen: der Fresh-Start-Effekt.",
-    "An Stichtagen fangen wir eher Neues an.",
-    "Neujahr, Montag, Geburtstag: ein Strich unter das alte Ich.",
-    "Anfangen ist der Stichtag. Dranbleiben bist du.",
-    "Also reiss ihn heute Nacht ab. Und fang an.",
-    "Folge für mehr. Und guten Rutsch!"]},
-  "B": {"titel": "B «Die Türen»", "unter": "Raum-Reise: Stichtage als Türen in einem langen Gang · dunkel, Violett und Messing, warmes Licht", "saetze": [
-    "Heute Nacht gehst du durch eine Tür.",
-    "Und dein altes Ich bleibt draussen.",
-    "Sagt die Forschung: der Fresh-Start-Effekt.",
-    "Stichtage sind wie Türen: Montag, Monatserster, Geburtstag.",
-    "Dahinter fangen wir eher neue Ziele an.",
-    "Die grösste Tür im ganzen Jahr: heute.",
-    "Nur: Dahinter wartet derselbe Raum.",
-    "Den Unterschied macht der erste Schritt.",
-    "Folge für mehr. Guten Rutsch!"]},
-  "C": {"titel": "C «Die Kurve»", "unter": "Info-Grafik als Welt: eine Kugel fährt Achterbahn auf der Datenkurve · hell, Papier und Violett", "saetze": [
-    "Am 1. Januar googeln viel mehr Menschen dasselbe Wort.",
-    "«Diät». Forschende haben das gemessen.",
-    "Und nicht nur an Neujahr. Auch montags. Am Monatsersten. Am Geburtstag.",
-    "Der Fresh-Start-Effekt: Ein Stichtag fühlt sich an wie ein neues Ich.",
-    "Der Schwung ist echt. Nutz ihn.",
-    "Und wenn er nachlässt: Nächsten Montag gibts den nächsten Stichtag.",
-    "Folge für mehr. Guten Rutsch!"]}
+ "A": {
+  "titel": "A «Der Zettel»",
+  "unter": "Story mit Hauptfigur: ein vergilbter Post-it, der jedes Jahr mitkommt · Nacht am Schreibtisch, Handschrift",
+  "saetze": [
+   "Dieser Zettel hängt seit drei Jahren hier.",
+   "Jeden Januar heisst es: diesmal wirklich.",
+   "Das hat sogar einen Namen: der Fresh-Start-Effekt.",
+   "An Stichtagen fangen wir eher Neues an.",
+   "Neujahr, Montag, Geburtstag: ein Strich unter das alte Ich.",
+   "Anfangen ist der Stichtag. Dranbleiben bist du.",
+   "Also reiss ihn heute Nacht ab. Und fang an.",
+   "Folge für mehr. Und guten Rutsch!"
+  ]
+ },
+ "B": {
+  "titel": "B «Die Türen»",
+  "unter": "Raum-Reise: Stichtage als Türen in einem langen Gang · dunkel, Violett und Messing, warmes Licht",
+  "saetze": [
+   "Heute Nacht gehst du durch eine Tür.",
+   "Und dein altes Ich bleibt draussen.",
+   "Sagt die Forschung: der Fresh-Start-Effekt.",
+   "Stichtage sind wie Türen: Montag, Monatserster, Geburtstag.",
+   "Dahinter fangen wir eher neue Ziele an.",
+   "Die grösste Tür im ganzen Jahr: heute.",
+   "Nur: Dahinter wartet derselbe Raum.",
+   "Den Unterschied macht der erste Schritt.",
+   "Folge für mehr. Guten Rutsch!"
+  ]
+ },
+ "C": {
+  "titel": "C «Die Kurve»",
+  "unter": "Info-Grafik als Welt: eine Kugel fährt Achterbahn auf der Datenkurve · hell, Papier und Violett",
+  "saetze": [
+   "Am 1. Januar googeln viel mehr Menschen dasselbe Wort.",
+   "«Diät». Forschende haben das gemessen.",
+   "Und nicht nur an Neujahr. Auch montags. Am Monatsersten. Am Geburtstag.",
+   "Der Fresh-Start-Effekt: Ein Stichtag fühlt sich an wie ein neues Ich.",
+   "Der Schwung ist echt. Nutz ihn.",
+   "Und wenn er nachlässt: Nächsten Montag gibts den nächsten Stichtag.",
+   "Folge für mehr. Guten Rutsch!"
+  ]
+ },
+ "C1": {
+  "titel": "C «Die Kurve» im Look C1 Glasröhre",
+  "unter": "Fünf Orte im gleichen Look · Stimme René + Musik · ca. 28 s · Neon-Skizzen = kommt im Code dazu",
+  "saetze": [
+   "Am 1. Januar googeln plötzlich viel mehr Menschen dasselbe Wort.",
+   "«Diät».",
+   "Forschende haben das gemessen.",
+   "Und nicht nur an Neujahr. Auch montags. Am Monatsersten. Am Geburtstag.",
+   "Der Fresh-Start-Effekt: Ein Stichtag fühlt sich an wie ein neues Ich.",
+   "Der Schwung ist echt. Nutz ihn.",
+   "Und wenn er nachlässt: Nächsten Montag gibts den nächsten Stichtag.",
+   "Folge für mehr. Guten Rutsch!"
+  ]
+ }
 }

@@ -51,3 +51,9 @@ Zwei weitere C1-Varianten (Freigabe Gianluca, 2 Credits, gpt_image_2_6 mit C1 al
 - C1c Makro (Glasmurmel, darin die Kurve gespiegelt, Gipfel als Bokeh) · job 915a1b90
 Video-Preis abgefragt: Standardmodell (seedance_2_6) 35 Credits pro 5-s-Clip → günstigeres Modell suchen oder mehr im Code.
 Offen: Ton (Stimme René + Musik oder nur Musik).
+
+## Storyboard C1 (21.12.2026)
+- Ton entschieden: **Stimme René + Musik** (wie Reel 01 neu).
+- Bogen `docs/silvester/storyboard-C1.png` (8 Szenen, 5 Orte im gleichen Look: Makro, Suchfeld, Messinstrument, Hügel mit Glas-Objekten, Stadt am See). Kacheln mit `python3 -I tools/silvester_c1_storyboard.py <schriften-ttf-ordner> out/silvester/sbC1` (Schriften aus public/fonts mit fonttools in TTF umwandeln), Bogen mit `tools/storyboard_bogen.py … C1`.
+- Kamera: K06 durchgehend; harte Wechsel nur Zoom durch die Murmel (1→2), Stakkato (4), Enthüllung (5).
+- Higgsfield-Bedarf (Schätzung, je ~1 Credit): Suchfeld aus Glas, Wecker/Kalender/Kerze aus Glas, Glas-Tor, Stadt-Panorama hoch aufgelöst, Makro hoch aufgelöst, evtl. Feuerwerk-Endbild. Video um 00:00 optional (Standardmodell 35 Credits, günstigeres suchen).
