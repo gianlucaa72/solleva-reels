@@ -57,3 +57,11 @@ Offen: Ton (Stimme René + Musik oder nur Musik).
 - Bogen `docs/silvester/storyboard-C1.png` (8 Szenen, 5 Orte im gleichen Look: Makro, Suchfeld, Messinstrument, Hügel mit Glas-Objekten, Stadt am See). Kacheln mit `python3 -I tools/silvester_c1_storyboard.py <schriften-ttf-ordner> out/silvester/sbC1` (Schriften aus public/fonts mit fonttools in TTF umwandeln), Bogen mit `tools/storyboard_bogen.py … C1`.
 - Kamera: K06 durchgehend; harte Wechsel nur Zoom durch die Murmel (1→2), Stakkato (4), Enthüllung (5).
 - Higgsfield-Bedarf (Schätzung, je ~1 Credit): Suchfeld aus Glas, Wecker/Kalender/Kerze aus Glas, Glas-Tor, Stadt-Panorama hoch aufgelöst, Makro hoch aufgelöst, evtl. Feuerwerk-Endbild. Video um 00:00 optional (Standardmodell 35 Credits, günstigeres suchen).
+
+## Referenzen Gianluca (21.12.2026): «detaillierter, voller, aber mit Balance»
+Zwei Bildschirmaufnahmen (EarnEdits «Gucci», Cypher Hacker «Getting good at editing»):
+- Jeder Satz bekommt **einen eigenen Bildmoment**, Wechsel auf der Satzgrenze (ca. 2–3 s).
+- **Freigestellte echte Objekte/Figuren** fahren langsam ins Bild (Koffer von unten, Zeppelin, Forscher-artige Figuren), liegen **vor** dem grossen Wort und verdecken es teilweise (Tiefe).
+- Grosse Wörter bauen sich Wort für Wort auf, Grössenkontrast (klein «it's about how», gross «you absorb»), kleine Untertitel-Zeile.
+- **Atempausen:** Zwischendurch eine Seite **nur Schrift** (grün-rote Streifen, schwarze Seite) oder eine kleine Figur in viel leerem Raum (Silhouette).
+- Kleine Details: Sticker poppt aufs Wort («had written it off»), Klappzähler 30→33, Objekte treiben am Rand, Mini-Bild im Kasten, dünne Linien/Labels.
