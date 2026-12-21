@@ -72,3 +72,8 @@ Zwei Bildschirmaufnahmen (EarnEdits «Gucci», Cypher Hacker «Getting good at e
 - Bogen `docs/silvester/storyboard-C1-v2.png` (11 Szenen; Schlüssel `C1v2` in storyboards.json). Skript `tools/silvester_c1_storyboard.py` (jetzt Version 2).
 - Rhythmus: W · W+O · O · **S** · O O O · **S** · W · W · O · O(Code) · S (W = Glaswelt, O = Objekt, S = nur Schrift). Kleine Untertitel-Zeile durchgehend.
 - Skript leicht angepasst: «Und nicht nur an Neujahr.» als eigene Schrift-Seite, «Das hat einen Namen: der Fresh-Start-Effekt.» als eigene Schrift-Seite.
+
+## Stimme (21.12.2026)
+- ElevenLabs eleven_v4, René Deutschmann, 2 Takes (ca. 0,11 USD): `assets/silvester/stimme/take-a.mp3` (27,6 s), `take-b.mp3` (27,9 s, etwas langsamer). Wortzeiten `take-a-woerter.json`, `take-b-woerter.json` (Regie-Tags entfernt). Flow XDRGYOq1r6LqGCdd35tU.
+- Pegel geprüft: an den Pausen-Tags Stille. Kurzes Geräusch vor «Diät» (A 4,58–5,0 s; B ähnlich) und vor «Und nicht nur» (A 7,58 s, B 7,82 s), vermutlich Atem → Gianluca prüft per Ohr. Scribe-Gegenprobe liefert bei generierten Takes nur den Eingabetext, taugt hier nicht.
+- Anker Take A: «Diät» 5,01 · «Forschende» 5,97 · «Neujahr» 8,48 · «montags» 9,52 · «Monatsersten» 10,60 · «Geburtstag» 12,12 · «Fresh-Start-Effekt» 14,80 · «Stichtag» 16,48 · «neues Ich» 18,08 · «Schwung» 19,28 · «Nutz ihn» 20,40 · «nachlässt» 21,84 · «Nächsten Montag» 22,80 · «Folge» 25,42 · Ende 27,68.
