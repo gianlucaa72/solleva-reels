@@ -37,3 +37,10 @@ Bilder ca. 0,75 Credits pro Stück (gpt_image_2_6), genaue Kosten vor der Generi
 - C1 Glasröhre (leuchtende Kurve als Neon-Glasröhre, Glasmurmel, Funken am Gipfel) · job c5f69ea2
 - C2 Luftschlange (Kurve als violette Luftschlange auf Samt, Christbaumkugel, Konfetti, Sekt) · job 2e1cd190
 Auflösung nur 752×1344: für das Reel die gewählte Richtung in hoher Auflösung neu generieren.
+
+## Stand 21.12.2026 (vor dem Komprimieren)
+- Storyboard-Favoriten Gianluca: **A oder C** (B fällt weg). Design der Code-Storyboards überzeugte nicht → Look-Bilder gemacht.
+- Empfehlung Claude: **C1 Glasröhre** mit Kurven-Geschichte; A1 Papierwelt knapp dahinter. Mischung möglich (z. B. Zettel-Story im Glasröhren-Look).
+- Noch offen: Look-Wahl, Ton (Stimme René + Musik oder nur Musik aus Instagram).
+- Bauplan erklärt und vom Nutzer gefragt: 6–8 HQ-Bilder im gewählten Look (Look-Bild als Referenz), Objekte freistellen und im Code animieren (K06-Kamera, Ebenen, Schrift, Ton), 1–3 Kling-Clips für Schlüsselmomente (Murmel am Gipfel, Feuerwerk). Kosten C1 grob 20–35 Credits, jeweils vorher genau nennen.
+- Nächster Schritt nach der Wahl: Skript final → Stimme → **5-Sekunden-Stiltest** (Hook + Signature) → Freigabe → ganzes Reel. Ziel online 30./31.12.

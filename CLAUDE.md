@@ -1,7 +1,7 @@
 # Solleva Motion-System (Baukasten für Reels)
 
 > **Zuletzt fertig: Reel 01 neu «Der graue Pin»** (11.12.2026, sehr gelobt) → als Vorlage für Qualität, Kamera, Sounds und Musik `docs/r01neu/KONZEPT.md` und den Abschnitt «Gelernt aus Reel 01 neu» lesen.
-> **Als Nächstes: Reel 2** (Thema noch offen, mit Gianluca klären). Reel 05 «50 Millisekunden»: Stand in `docs/r05/UEBERGABE.md`.
+> **In Arbeit: Silvester-Reel «Fresh-Start-Effekt»** (online 30./31.12.2026): Stand in `docs/silvester/KONZEPT.md`. Reel 05 «50 Millisekunden»: Stand in `docs/r05/UEBERGABE.md`.
 
 Status: **v0.2: Bausteine aus 7 Referenzen gebaut, wartet auf Freigabe des Nutzers** (Katalog-Video). Was der Nutzer im Katalog verwirft, wird entfernt; Freigegebenes gilt als Solleva-Stil.
 
@@ -66,6 +66,7 @@ Status: **v0.2: Bausteine aus 7 Referenzen gebaut, wartet auf Freigabe des Nutze
 Referenzen des Nutzers sind die Vorlage, so nah wie möglich daran bauen. Text mit Balance (mal steht er einfach da oder wird geschrieben, auffällige Einflüge nur auf Schlüsselmomenten), Hintergründe leben immer, Info-Animationen (Kreis, Zähler, Diagramm) statt Text, Physik-Momente (Ball fällt und rollt), Vorbild Reel 04 Hook + Szene 2 (Liste aus echten Gegenständen), einfallsreiche Story, nur natürliche basic Sounds. Details im Skill, Abschnitt «Dynamik-Vorgaben».
 
 ## Offen
+- GPT-Astra (OpenAI) als zweite Meinung: Gianluca startet nächste Woche mit der **API** (Konto platform.openai.com, 10 $ Guthaben, Limit 15 $). Dann: Schlüssel über sicheres Formular (request_credential, Host api.openai.com), «Solleva-Übergabe für Astra» schreiben, erster Test (Hook-Varianten).
 - Ratsche erledigt: Favoriten ratsche-18 (rollt aus) und ratsche-19 (gleichmässig).
 - Musik (basslastiger Beat ohne Gesang) noch nicht gewählt.
 - Tiefere Stimme bei Higgsfield testen (kostet Credits, nur mit Freigabe).
