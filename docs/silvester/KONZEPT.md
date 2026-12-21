@@ -65,3 +65,10 @@ Zwei Bildschirmaufnahmen (EarnEdits «Gucci», Cypher Hacker «Getting good at e
 - Grosse Wörter bauen sich Wort für Wort auf, Grössenkontrast (klein «it's about how», gross «you absorb»), kleine Untertitel-Zeile.
 - **Atempausen:** Zwischendurch eine Seite **nur Schrift** (grün-rote Streifen, schwarze Seite) oder eine kleine Figur in viel leerem Raum (Silhouette).
 - Kleine Details: Sticker poppt aufs Wort («had written it off»), Klappzähler 30→33, Objekte treiben am Rand, Mini-Bild im Kasten, dünne Linien/Labels.
+
+## Storyboard Version 2 (21.12.2026, nach Referenzen)
+- 7 freigestellte Objekte generiert (Freigabe Gianluca, 7 Credits, gpt_image_2_6, transparenter Hintergrund, 1k): `assets/silvester/objekte/` waage, forscherin, wecker-kaffee, kalenderblatt, toertchen, ballon-2027, massband (Reserve). Jobs 35b22f16, 6d9f16de, fff53eea, e031a917, b4a30ce0, 2868e81c, 51004864.
+  - Wecker zeigt «MONDAY» (englisch) → bei der HQ-Version deutsch oder ohne Schrift.
+- Bogen `docs/silvester/storyboard-C1-v2.png` (11 Szenen; Schlüssel `C1v2` in storyboards.json). Skript `tools/silvester_c1_storyboard.py` (jetzt Version 2).
+- Rhythmus: W · W+O · O · **S** · O O O · **S** · W · W · O · O(Code) · S (W = Glaswelt, O = Objekt, S = nur Schrift). Kleine Untertitel-Zeile durchgehend.
+- Skript leicht angepasst: «Und nicht nur an Neujahr.» als eigene Schrift-Seite, «Das hat einen Namen: der Fresh-Start-Effekt.» als eigene Schrift-Seite.

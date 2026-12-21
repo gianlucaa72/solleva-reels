@@ -30,6 +30,6 @@ for i, p in enumerate(bilder):
     satz = daten["saetze"][i] if i < len(daten["saetze"]) else ""
     d.text((x, y + TH + 10), f"{i + 1}", font=font(26, True), fill="#F2C46D")
     for j, z in enumerate(textwrap.wrap(satz, 27)[:4]):
-        d.text((x + 34, y + TH + 12 + j * 30), z, font=font(22), fill="#F6F5FC")
+        d.text((x + 44, y + TH + 12 + j * 30), z, font=font(22), fill="#F6F5FC")
 bogen.save(aus)
 print(aus, bogen.size)
