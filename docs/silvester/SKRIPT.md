@@ -1,4 +1,25 @@
-# Silvester-Reel «Fresh-Start-Effekt»: Sprechskript (Entwurf v1, 21.12.2026)
+# Silvester-Reel: Sprechskript v2 (23.12.2026, Richtung von Gianluca)
+
+Lektion: Ein Stichtag gibt Schwung, aber nur für ein paar Wochen. Verändern muss sich der Mensch selbst, in kleinen Schritten.
+Stimme René Deutschmann (ElevenLabs `muSxG4dqYjBCkbpXqbEl`, eleven_v4). Ca. 30 s, 9 Szenen + Endkarte.
+
+| # | Gesprochen | Bild / Detail | Schrift-Idee | Ton |
+|---|---|---|---|---|
+| 1 | Am ersten Januar googeln plötzlich viel mehr Menschen dasselbe Wort. | Makro Murmel, «1. JANUAR» bis 0,8 s, Zoom durchs Glas | Riesenwort, Prägung | Luft-Whoosh |
+| 2 | Diät. | Suchfeld tippt, Touch drückt «Suchen» (Squish, Ripple), Kurve schiesst hoch, Waage schwebt (Float) vor das Wort | Suchfeld + Riesenwort | Tippen, Klick |
+| 3 | Forschende nennen das den Fresh-Start-Effekt. | Forscher/in fährt von rechts rein (Land), Messpunkte auf dem Klemmbrett, Stempel «Studie 2014» | Karteikarte + Stempel | Stempel |
+| 4 | Ein neues Jahr fühlt sich an wie ein neues Ich. | Signature 1: Klappzähler 2026 → 2027, Glas-Tor, Murmel matt → glänzend, Gipfel 00:00, Feuerwerk | Klappzahlen | ratsche-19, Feuerwerk dezent |
+| 5 | Das Problem: Das Datum ändert sich. Du nicht. | einziger harter Schnitt, schwarze Seite (Bruch-Moment) | Schreibmaschine | Stille |
+| 6 | Und nach ein paar Wochen ist der Schwung weg. | Ballon 2027 sinkt (Float), Kurve fällt auf Grundlinie | «WEG» sackt ab | Luft entweicht |
+| 7 | Echte Veränderung ist kein Gipfel. Sie ist eine Treppe. | Signature 2: Glastreppe, Murmel steigt Stufe für Stufe | Wörter auf Stufen | Glas-Tink pro Stufe |
+| 8 | Kleine Schritte. Jeden Tag. Auch an einem ganz normalen Dienstag. | Stakkato Wecker · Laufschuhe · Kalender, Touch hakt «Dienstag» ab (Strich zeichnet sich) | Checkliste | Stift |
+| 9 | Der erste Januar kann ein Anfang sein. Dranbleiben musst du selbst. | ruhige Schrift-Seite, Treppe leuchtet hinten | gross/klein-Kontrast | – |
+| E | Folge für mehr. Und guten Rutsch! | «Guten Rutsch» Neon, Touch «Folgen» → «Folge ich ✓», Loop zur Murmel | Endkarte | Klick |
+
+Faktencheck: Satz 1–4 durch Dai, Milkman & Riis (2014) gedeckt. Satz 6 ist Gianlucas Haltung/Erfahrung, keine gemessene Zahl, darum ohne Zahl und nicht als Studienergebnis formuliert.
+
+---
+## Verworfen: Sprechskript v1 (21.12.2026)
 
 Stimme **René Deutschmann** (ElevenLabs `muSxG4dqYjBCkbpXqbEl`, `eleven_v4`), danach Scribe-Wortzeiten → Zeitleiste.
 Haltung: ruhig, warm, leicht verschmitzt; kein Werbeton. Schweizer Schreibweise (ss).
