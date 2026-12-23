@@ -52,6 +52,7 @@ Status: **v0.2: Bausteine aus 7 Referenzen gebaut, wartet auf Freigabe des Nutze
 - Freie Texturen: `assets/texturen/` (Poly Haven, CC0).
 
 ### Gelernt aus dem Silvester-Reel (Feedback Gianluca zu v1, 23.12.2026)
+- **Gianluca: «gefällt mir von allen bis jetzt am besten»** → `docs/silvester/silvester-reel-final.mp4` ist die neue Messlatte für Look, Humor, Schrift-Objekt-Spiele und Tempo (`src/reels/silvester/Reel.tsx` als Vorlage).
 - **Untertitel** 50 px (vorher 40), Oberkante y 1372, zwei Zeilen enden bei y 1488: komplett innerhalb y 250–1550. Nichts fliegt hinter dem Untertitel durch, Objekte enden bei y ≈ 1345.
 - **Schlüsselwort muss ganz lesbar sein**: Figuren decken höchstens den Rand, nicht die Buchstaben.
 - **Einstieg**: Motiv ab Frame 1 erkennbar, Rauch nach 0,3 s weg, Bewegung läuft sofort, die Hook-Frage steht sofort gross im Bild.
