@@ -40,6 +40,8 @@ Status: **v0.2: Bausteine aus 7 Referenzen gebaut, wartet auf Freigabe des Nutze
 - `assets/emoji/` (74 Fluent 3D, MIT, `src/bausteine/Emoji.tsx`) = **nur kleine Akzente**, kein Ersatz für Hauptbilder.
 - Figuren/Objekte/Foto-Hintergründe mit Higgsfield **nur nach Freigabe**, danach in `assets/` speichern und wiederverwenden.
 - Hintergründe: Nutzer findet sie noch zu schlicht → pro Reel 1–3 Foto/Textur-Hintergründe vorschlagen.
+- **Violett ist kein Muss** (Gianluca, 23.12.2026): Objekte und Szenen müssen nicht überall violettes Licht haben, nur weil die Marke Violett enthält. Natürliche Farben/Licht sind erlaubt und oft glaubwürdiger; Violett gezielt als Akzent.
+- **Personen nicht nach KI aussehen lassen** (23.12.2026): dokumentarischer Foto-Stil (normale Menschen, echte Hautstruktur, getragene Kleidung, natürliches Licht, 35-mm-Look), kein Model-/Glamour-Look.
 
 ## Schrift (Wunsch des Nutzers, Reel 05)
 - Headlines **modern und fett**: Archivo 900, breit (wdth 112 %), Versalien, Prägung in Solleva-Violett (`titelStil`/`schluesselStil` in `src/reels/r05/Look.tsx`, wie Reel 04 «Filmcrew»). Instrument Serif nur noch für die Wortmarke «Solleva».
