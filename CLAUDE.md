@@ -1,7 +1,7 @@
 # Solleva Motion-System (Baukasten für Reels)
 
 > **Zuletzt fertig: Reel 01 neu «Der graue Pin»** (11.12.2026, sehr gelobt) → als Vorlage für Qualität, Kamera, Sounds und Musik `docs/r01neu/KONZEPT.md` und den Abschnitt «Gelernt aus Reel 01 neu» lesen.
-> **In Arbeit: Silvester-Reel «Fresh-Start-Effekt»** (online 30./31.12.2026): Stand in `docs/silvester/KONZEPT.md`. Look C1 (Neon-Glas) am 23.12. verworfen → neu im Look-System «Solleva Editorial», Look-Karte «Kalenderrot» und Storyboard freigegeben (`docs/silvester/LOOK-UND-STORYBOARD.md`), Stiltest v2 gebaut. Reel 05 «50 Millisekunden»: Stand in `docs/r05/UEBERGABE.md`.
+> **In Arbeit: Silvester-Reel «Fresh-Start-Effekt»** (online 30./31.12.2026): Stand in `docs/silvester/KONZEPT.md`. Look C1 (Neon-Glas) am 23.12. verworfen → neu im Look-System «Solleva Editorial», Look-Karte «Kalenderrot» und Storyboard freigegeben (`docs/silvester/LOOK-UND-STORYBOARD.md`), **fertig am 23.12.: `docs/silvester/silvester-reel-final.mp4`** (v2, Musik A «Kontrabass»), noch nicht gepostet. Reel 05 «50 Millisekunden»: Stand in `docs/r05/UEBERGABE.md`.
 
 Status: **v0.2: Bausteine aus 7 Referenzen gebaut, wartet auf Freigabe des Nutzers** (Katalog-Video). Was der Nutzer im Katalog verwirft, wird entfernt; Freigegebenes gilt als Solleva-Stil.
 
@@ -58,6 +58,7 @@ Status: **v0.2: Bausteine aus 7 Referenzen gebaut, wartet auf Freigabe des Nutze
 - **Jeder Übergang nur einmal**: Rauch nur Anfang/Ende (Loop), Papier-Riss nur einmal (`src/look/riss.tsx`, Baustein «Riss»).
 - Pointen brauchen Zeit («Du nicht.», «Treppe.»); nach dem letzten Wort höchstens ca. 1 s Bild.
 - **Stimme nur in echter Stille schneiden**: Pegel messen, Wortzeiten von ElevenLabs liegen bis 0,1 s daneben.
+- **Musik gewählt: Kontrabass** (gezupft, Besen, gedämpftes Klavier, 100 BPM, `assets/silvester/musik/a-kontrabass.mp3`): Richtung für trocken-humorvolle Reels. Musik stoppt vor der Pointe.
 - Endkarte: Abstand Button ↔ Logo ≥ 80 px, Logo ≥ 130 px hoch, Handle ≥ 44 px.
 
 ## Schrift (Wunsch des Nutzers, Reel 05)

@@ -102,3 +102,4 @@ Poly Haven: Sichtbeton geladen, `assets/texturen/`. Papier gibt es dort nicht. W
 - Papier-Riss 8,27–8,93 s entlang der roten Kurve; Rauch nur Anfang (8 Frames, halb durchsichtig) und Ende.
 - Hook-Frage «Was googeln am 1. Januar alle?» ab Frame 0. Kalenderblätter werden nach oben zur Seite weggerissen.
 - Musik: 3 Varianten ElevenLabs eleven_music_v2_5 (1350 Credits, ca. 0,27 USD), `assets/silvester/musik/`: a-kontrabass (100 BPM), b-klavier, c-puls (105 BPM). Mischung `tools/silvester_mix_v2.sh`: stoppt auf dem harten Schnitt (12,43 s), kommt mit der Schaukel zurück (16,47 s), Schluss des Tracks auf «RUTSCH!».
+- **Gewählt: Musik A «Kontrabass».** Endfassung `docs/silvester/silvester-reel-final.mp4` (`bash tools/silvester_mix_v2.sh <aus> assets/silvester/musik/a-kontrabass.mp3 48.6 -12`).
