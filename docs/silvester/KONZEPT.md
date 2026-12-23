@@ -87,3 +87,8 @@ Gianluca: Stichtage bringen allein nichts, Motivation hält wenige Wochen; es br
 - 2 Takes René zu Skript v2 (ca. 0,14 USD): `assets/silvester/stimme/v2/take-a.mp3` (32,2 s), `take-b.mp3` (33,0 s), Wortzeiten `take-?-woerter.json`.
 - Pausen gemessen: Take B hat vor «Das Problem» 0,74 s Pause und Stille um «Du nicht.» (−76/−83 dB) → trägt den harten Schnitt. Take A spricht fast ohne Pause von «neues Ich» in «Das Problem» (0,18 s).
 - Empfehlung Claude: Take B. Mit Endkarte ≈ 34–35 s (Zielmass 30–35 s, notfalls atempo +3 %).
+
+## Stiltest v1 (23.12.2026, Take B 0–5,8 s, ohne Credits)
+- Code `src/reels/silvester/Stiltest.tsx`, Komposition `SilvesterStiltest` (Prop `rahmen` = Safe-Zone). Abgabe `docs/silvester/stiltest-v1.mp4` (−14,8 LUFS, Peak −3,9 dB).
+- Ablauf: «1. JANUAR» steht bei 0,5 s (Prägung) → auf «googeln» leuchtet in der Murmel ein Suchfeld → K06-Kamera fährt durch das Glas (Zoom-Through) → «viel mehr Menschen»: 7 kleine Suchfelder mit Person, alle mit demselben verdeckten Wort (4 Punkte pulsieren auf «dasselbe Wort») → «Diät.»: Feld tippt, alle springen auf «Diät», Finger drückt «Suchen» (Squish 94 %, Ripple, Knopf leuchtet) → kleine Felder fliegen ins grosse, Glasröhre leuchtet als Kurve von links nach rechts auf, Funken am Gipfel → «DIÄT.» zündet als Neon-Röhre (neue Schrift-Idee) → Waage schwebt vor die Kurve (Float).
+- Ton: swish-03 (Hook), whoosh-01 (Zoom-Through), papier-02 (Felder), tippen-01, klick-03 (Druck), swish-04 (Kurve). Bilder noch 1k (Upscale), Final in 2k.
