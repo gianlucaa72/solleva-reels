@@ -82,3 +82,8 @@ Zwei Bildschirmaufnahmen (EarnEdits «Gucci», Cypher Hacker «Getting good at e
 Gianluca: Stichtage bringen allein nichts, Motivation hält wenige Wochen; es braucht eine Lektion. Neues Skript (9 Szenen + Endkarte) mit Skill-Regeln (Touch/Button-Interaktion in UI-/CTA-Szenen, Float für schwebende Objekte, ein harter Schnitt, zwei Übergangsarten, jede Schrift-Idee einmal) → Tabelle in `docs/silvester/SKRIPT.md` (v2). Die zwei Takes von v1 sind verworfen.
 5 Bilder (Freigabe, 5 Credits, gpt_image_2_6): `objekte/forscherin-doku.png` (A, dokumentarisch, ca. 50, Lesebrille) · `objekte/forscher-doku.png` (B, Bart, Notiz) · `objekte/laufschuhe.png` · `objekte/wecker-kaffee-v2.png` (ohne Schrift) · `look/c1d-glastreppe.png` (Treppe + Gipfel, C1 als Referenz). Jobs 4128592f, 68c93eca, cf12ab2a, c1ac18c5, 40cd068d. Übersicht `docs/silvester/objekte-v2.png`.
 - Gewählt: **Forscher B** (`objekte/forscher-doku.png`). Violett nur als Akzent, nicht überall (neue Regel in CLAUDE.md).
+
+## Stimme v2 (23.12.2026)
+- 2 Takes René zu Skript v2 (ca. 0,14 USD): `assets/silvester/stimme/v2/take-a.mp3` (32,2 s), `take-b.mp3` (33,0 s), Wortzeiten `take-?-woerter.json`.
+- Pausen gemessen: Take B hat vor «Das Problem» 0,74 s Pause und Stille um «Du nicht.» (−76/−83 dB) → trägt den harten Schnitt. Take A spricht fast ohne Pause von «neues Ich» in «Das Problem» (0,18 s).
+- Empfehlung Claude: Take B. Mit Endkarte ≈ 34–35 s (Zielmass 30–35 s, notfalls atempo +3 %).
