@@ -228,7 +228,7 @@ const S7: React.FC = () => (<><AbsoluteFill style={{ background: F().schwarz }} 
 const S8: React.FC = () => {
   const p = F(); const w = 9.5, cx = 460, cy = -520, L = 1600;
   const bogen = (g: number) => { const a = (g * Math.PI) / 180; return [cx + L * Math.sin(a), cy + L * Math.cos(a)]; };
-  return (<><Material src="assets/r04/higgsfield/welt-hohlkehle-b.png" hell={2.1} style={{ transform: "scale(1.5)" }} /><AbsoluteFill style={{ background: p.papier2, opacity: 0.62 }} /><Papier farbe="transparent" /><Details nr="6" titel={"SCHWUNG,\nDER (SUBST.)"} />
+  return (<><Material src="assets/texturen/sichtbeton.jpg" hell={1.62} /><AbsoluteFill style={{ background: "radial-gradient(110% 70% at 25% 10%, rgba(255,255,255,.22), rgba(255,255,255,0) 60%), radial-gradient(120% 80% at 85% 100%, rgba(20,15,10,.32), rgba(20,15,10,0) 60%)" }} /><Details nr="6" titel={"SCHWUNG,\nDER (SUBST.)"} />
     <Wort x={95} a="left" y={330} g={140} b={104} f={p.tinte} style={{ opacity: 0.9 }}>SCHWUNG</Wort>
     <Wort x={95} a="left" y={1195} g={215} f={p.akzent} style={{ transform: "rotate(5deg)", transformOrigin: "left" }}>WEG.</Wort>
     <svg width={1080} height={1920} style={{ position: "absolute" }}>

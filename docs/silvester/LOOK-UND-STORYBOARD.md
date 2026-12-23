@@ -26,7 +26,7 @@ Alternativen (nur Farbtausch): B Solleva-Violett `#6C3FD4`, C Nachtblau `#24479C
 | 3 | 5,8 | Forschende nennen das den Fresh-Start-Effekt. | Petrischale mit einer 1 | Aktenschrank | **Forscher läuft vor das Wort, Kurve springt am 1. Januar, Stempel «Studie 2014»** | Millimeterpapier |
 | 4 | 8,7 | Ein neues Jahr fühlt sich an wie ein neues Ich. | Passfotos 2026 / 2027 | Hemd mit Preisschild | **Person mit Partyhut steht als «I» im Wort ICH, Etikett «NEU» klebt auf der Brust** | Rot, Konfetti aus Papier |
 | 5 | 12,5 | Das Problem: Das Datum ändert sich. Du nicht. | Spiegel | dieselbe Person ohne Hut | **nur Schrift auf Schwarz: Klappzahlen 31.12. → 01.01., dann «DU NICHT.» allein** | Schwarzseite |
-| 6 | 16,3 | Und nach ein paar Wochen ist der Schwung weg. | Ballon verliert Luft | verstaubtes Fitness-Abo | **Schwung wörtlich: leere Schaukel pendelt aus, der Hut fällt bei «weg» herunter** | Beton |
+| 6 | 16,3 | Und nach ein paar Wochen ist der Schwung weg. | Ballon verliert Luft | verstaubtes Fitness-Abo | **Schwung wörtlich: leere Schaukel pendelt aus, der Hut fällt bei «weg» herunter** | Sichtbeton (echtes Foto, Poly Haven CC0) |
 | 7 | 18,8 | Echte Veränderung ist kein Gipfel. Sie ist eine Treppe. | Bücherstapel als Stufen | Leiter an der Wand | **Matterhorn mit Fahne «1.1.» wird in Streifen geschnitten, die Streifen rutschen zur Treppe** | Atlas-Papier |
 | 8 | 22,5 | Kleine Schritte. Jeden Tag. Auch an einem ganz normalen Dienstag. | Zahnbürste | Fussabdrücke im Schnee | **Laufschuhe · Wecker mit Kaffee · schwarzes Kalenderblatt Dienstag, 23. Februar mit rotem Haken** | Stein, Holz, Kalenderpapier |
 | 9 | 26,9 | Der erste Januar kann ein Anfang sein. Dranbleiben musst du selbst. | Kletterer | Person auf der Treppe | **dranbleiben wörtlich: das Wort klebt mit Klebeband, eine Ecke löst sich, eine Hand drückt sie an** | Papier |
@@ -71,9 +71,9 @@ Reine Schrift-Seiten: Szene 5 (Schwarz) und Szene 9 (Klebeband, nur eine Hand da
 | Alte Zeigerwaage | 2 | 1k | 1 |
 | Schaukel (Holzbrett, Ketten) | 6 | 1k | 1 |
 | Hand drückt an | 9 | 1k | 1 |
-| Matterhorn schwarz-weiss | 7 | 2k | 1,75 (entfällt mit Archivfoto) |
-| Papierfläche | alle | 2k | 1,75 (entfällt mit freier Textur) |
-| **Summe** | | | **12,75** (mit freiem Material 9,25), Reserve für Wiederholungen ca. 5 |
+| Matterhorn schwarz-weiss | 7 | 2k | 1,75 (entfällt, falls ein freies Archivfoto gefunden wird) |
+| Papierfläche | alle | 2k | 1,75 (entfällt mit freiem Papier-Foto) |
+| **Summe** | | | **12,75** (ohne Matterhorn und Papier 9,25), Reserve für Wiederholungen ca. 5 |
 
 Prompt-Kern: «documentary photograph, natural soft window light from upper left, plain seamless background, ordinary person, real skin texture, worn everyday clothes, 35mm, no glow, no neon, no bokeh, no sparkles, no lens flare, not 3D render, not CGI, realistic materials».
 Rauch bei Higgsfield (2 × Kling 3.0, 20 Credits, Preis bestätigt): Empfehlung vorerst **nicht**, die Mixkit-Clips sind echter Rauch.
@@ -81,3 +81,6 @@ Rauch bei Higgsfield (2 × Kling 3.0, 20 Credits, Preis bestätigt): Empfehlung 
 ## Stiltest (Vorschlag): 7,1–12,5 s
 «… Fresh-Start-Effekt» → **Rauch-Wechsel** → rote Seite «NEUES ICH» mit Person, Hut und Etikett → harter Schnitt auf Schwarz.
 Prüft Rauch, Person, Schrift-Objekt-Spiel und Bruch auf einmal. Braucht nur 2 Bilder (Du von vorne, Partyhut) = 2,75 Credits.
+
+## Freies Material (Stand 23.12.)
+Poly Haven: Sichtbeton geladen, `assets/texturen/`. Papier gibt es dort nicht. Wikimedia (Matterhorn) antwortete mehrmals mit «zu viele Anfragen», später nochmals versuchen. ambientCG: Übersicht erreichbar, Dateien liegen auf einem nicht freigegebenen Server.
