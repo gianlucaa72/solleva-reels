@@ -46,9 +46,9 @@ const Blatt: React.FC<{ monat: string; tag?: string; name: string; klein?: strin
 const BLOCK: React.CSSProperties = { position: "absolute", left: 100, top: 300, width: 820, height: 1130 };
 const Stapel: React.FC = () => { const l = useLook(); return <div style={{ ...BLOCK, filter: schatten(0.9) }}>{[16, 8].map((v) => <div key={v} style={{ position: "absolute", inset: 0, transform: `translate(${v * 0.6}px,${v}px)`, background: l.papier2, borderBottom: "1px solid rgba(0,0,0,.28)" }} />)}</div>; };
 /** Blatt, das auf Frame `riss` abgerissen wird: unten anheben, dann mit Schwerkraft weg. */
-const Abriss: React.FC<{ f: number; riss: number; seite?: number; heben?: number; children: React.ReactNode }> = ({ f, riss, seite = 1, heben = 7, children }) => {
+const Abriss: React.FC<{ f: number; riss: number; seite?: number; heben?: number; g?: number; children: React.ReactNode }> = ({ f, riss, seite = 1, heben = 7, g = 1.95, children }) => {
   const h = tw(f, riss - heben, heben, 0, 1, kurve.heavy), t = Math.max(0, f - riss);
-  const y = 1.95 * t * t, x = seite * 5 * t, dr = seite * (0.9 * t + 0.03 * t * t);
+  const y = g * t * t, x = seite * 5 * t, dr = seite * (0.9 * t + 0.03 * t * t);
   if (y > 1900) return null;
   return (
     <div style={{ ...BLOCK, transformOrigin: "50% 0%", transform: `translate(${x}px, ${y}px) perspective(1500px) rotateX(${h * 17}deg) rotateZ(${dr + seite * h * 1.2}deg)`, filter: h > 0 ? schatten(0.5 + 1.6 * h) : "drop-shadow(1px 2px 2px rgba(20,12,8,.3))" }}>{children}</div>
@@ -262,9 +262,10 @@ const S8c: React.FC<{ f: number }> = ({ f }) => {
         <Blatt monat="FEBRUAR" tag="23" name="DIENSTAG" klein={"KEIN FEIERTAG\nWOCHE 8"} />
         <svg width={820} height={1130} style={{ position: "absolute", overflow: "visible", mixBlendMode: "multiply" }}><path d="M150 650C200 700 250 800 292 910 360 700 520 440 800 260" pathLength={1} fill="none" stroke={l.akzent} strokeWidth={46} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1 1.2" strokeDashoffset={1 - a - b} opacity={a > 0 ? 0.93 : 0} /></svg>
       </div>
-      <Abriss f={f} riss={758} seite={1} heben={4}><Blatt monat="FEBRUAR" tag="22" name="MONTAG" klein={"WOCHE 8"} /></Abriss>
-      <Abriss f={f} riss={749} seite={-1} heben={4}><Blatt monat="FEBRUAR" tag="21" rot name="SONNTAG" klein={"WOCHE 7"} /></Abriss>
-      <Abriss f={f} riss={740} seite={1} heben={4}><Blatt monat="FEBRUAR" tag="20" name="SAMSTAG" klein={"WOCHE 7"} /></Abriss>
+      <Abriss f={f} riss={753} seite={1} heben={3} g={4.6}><Blatt monat="FEBRUAR" tag="22" name="MONTAG" klein={"WOCHE 8"} /></Abriss>
+      <Abriss f={f} riss={746} seite={-1} heben={3} g={4.6}><Blatt monat="FEBRUAR" tag="21" rot name="SONNTAG" klein={"WOCHE 7"} /></Abriss>
+      <Abriss f={f} riss={739} seite={1} heben={3} g={4.6}><Blatt monat="FEBRUAR" tag="20" name="SAMSTAG" klein={"WOCHE 7"} /></Abriss>
+      <div style={{ position: "absolute", left: 270, top: 1452, width: 455, height: 112, background: l.hell, boxShadow: "2px 3px 4px rgba(20,12,8,.3), 8px 12px 16px rgba(20,12,8,.2)" }} />
       <Untertitel f={f} y={1462} worte={[["Auch", w(24.48)], ["an", w(24.68)], ["einem", w(24.8)], ["ganz\n", w(25.08)], ["normalen", w(25.52)], ["Dienstag.", w(25.84)]]} />
     </>
   );
@@ -365,7 +366,7 @@ const Szenen: React.FC<{ f: number; F: number }> = ({ f: x, F }) => {
 };
 
 // Schnelle Stellen (von, bis) → Bewegungsunschärfe
-const SCHNELL: [number, number][] = [[RISS, RISS + 20], [C.waage, C.waage + 15], [C.forscher - 4, 192], [283, 296], [293, 304], [323, 339], [C.schaukel, 545], [545, 556], [C.berg, 578], [605, 611], [629, 668], [C.schuhe, C.schuhe + 7], [C.wecker, C.wecker + 14], [740, 772], [868, 886], [895, 908], [C.ende - 6, C.ende + 7], [936, 949], [968, 1000]];
+const SCHNELL: [number, number][] = [[RISS, RISS + 20], [C.waage, C.waage + 15], [C.forscher - 4, 192], [283, 296], [293, 304], [323, 339], [C.schaukel, 545], [545, 556], [C.berg, 578], [605, 611], [629, 668], [C.schuhe, C.schuhe + 7], [C.wecker, C.wecker + 14], [736, 768], [868, 886], [895, 908], [C.ende - 6, C.ende + 7], [936, 949], [968, 1000]];
 
 export const SilvesterReel: React.FC<{ rahmen?: boolean; stimme?: boolean; effekte?: boolean }> = ({ rahmen = false, stimme = true, effekte = true }) => {
   const f = useCurrentFrame();
@@ -405,9 +406,9 @@ export const SilvesterReel: React.FC<{ rahmen?: boolean; stimme?: boolean; effek
             <Ton nr="neu-stein-setzt-sich-4" bei={646} vol={0.3} max={1.1} />
             <Ton nr="neu-body-check-into-wood-3" bei={C.schuhe + 6} vol={0.12} max={0.4} />
             <Ton nr="neu-small-brass-bell-abo-1" bei={C.wecker + 1} vol={0.14} max={0.8} />
-            <Ton nr="papier-04" bei={740} vol={0.26} />
-            <Ton nr="neu-paper-page-flip-qui-3" bei={750} vol={0.26} />
-            <Ton nr="neu-paper-tearing-quickl-3" bei={759} vol={0.28} max={0.6} />
+            <Ton nr="papier-04" bei={739} vol={0.26} />
+            <Ton nr="neu-paper-page-flip-qui-3" bei={746} vol={0.26} />
+            <Ton nr="neu-paper-tearing-quickl-3" bei={753} vol={0.28} max={0.6} />
             <Ton nr="neu-thick-felt-tip-marke-1" bei={w(25.84) + 9} vol={0.42} />
             <Ton nr="papier-02" bei={w(29.09)} vol={0.26} />
             <Ton nr="papier-03" bei={w(29.09) + 9} vol={0.24} />
