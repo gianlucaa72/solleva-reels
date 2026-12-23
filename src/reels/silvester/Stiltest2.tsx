@@ -36,16 +36,16 @@ const zufall = (n: number) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.54
 // ---------- Szene 3: Forscher ----------
 const KURVE = "M-20 1292C60 1300 120 1274 180 1286 240 1297 300 1270 362 1282L424 868C452 900 484 958 540 990";
 /** seite: x-Versatz des Millimeterpapiers (schiebt sich im ganzen Reel von rechts herein), los: Frame, auf dem der Forscher losläuft */
-export const S3: React.FC<{ f: number; seite?: number; los?: number }> = ({ f, seite = 0, los = -14 }) => {
+export const S3: React.FC<{ f: number; seite?: number; los?: number; text?: boolean }> = ({ f, seite = 0, los = -14, text = true }) => {
   const l = useLook();
   // Läuft von rechts herein: gleichmässige Schritte, dann abbremsen; ein Schritt = 11 Frames
   const lauf = tw(f, los, 32 - los, 0, 1, (t) => 1 - Math.pow(1 - t, 2.2));
-  const x = 408 + (1 - lauf) * 860 - f * 0.22;
+  const x = 618 + (1 - lauf) * 860 - f * 0.22; // kleiner und rechts unten: das Wort bleibt ganz lesbar (v2)
   const tempo = clamp01(1.25 * Math.pow(1 - clamp01((f - los) / (32 - los)), 0.8));
   const schritt = Math.sin(((f - los) / 11) * Math.PI);
   const zeile = (ab: number) => { const e = tw(f, ab - 3, 11, 0, 1, kurve.land); return { transform: `translateY(${(1 - e) * 120}%)` }; };
   const z = (y: number, ab: number, t: string) => (
-    <div style={{ position: "absolute", left: 85, top: y - 14, width: 1100, height: 172, overflow: "hidden" }}><Wort x={10} y={14} g={178} style={zeile(ab)}>{t}</Wort></div>
+    <div style={{ position: "absolute", left: 85, top: y - 14, width: 1100, height: 162, overflow: "hidden" }}><Wort x={10} y={14} g={166} f="transparent" style={{ WebkitTextStroke: `2px ${l.tinte}`, opacity: 0.26 * tw(f, -4, 10, 0, 1, kurve.fade) }}>{t}</Wort><Wort x={10} y={14} g={166} style={zeile(ab)}>{t}</Wort></div>
   );
   const flach = tw(f, 2, w(7.12) - 5, 0, 0.44, kurve.linear), sprung = tw(f, T.fresh - 2, 13, 0, 0.56, kurve.heavy);
   const st = tw(f, T.stempel - 4, 4, 0, 1, kurve.raus);
@@ -58,16 +58,16 @@ export const S3: React.FC<{ f: number; seite?: number; los?: number }> = ({ f, s
         {Array.from({ length: 55 }, (_, i) => <path key={i} d={`M0 ${i * 40}H1320`} stroke={l.akzent} strokeWidth={i % 5 ? 1 : 2.4} opacity={0.36} />)}
       </svg>
       <Details nr="3" links={"SCHEMA, KEINE\nMESSWERTE"} rechts={"DAI, MILKMAN & RIIS\nMANAGEMENT SCIENCE 60(10)"} />
-      {z(333, T.fresh, "FRESH-")}{z(500, T.start, "START-")}{z(667, T.effekt, "EFFEKT")}
+      {z(318, T.fresh, "FRESH-")}{z(472, T.start, "START-")}{z(626, T.effekt, "EFFEKT")}
       <svg width={1080} height={1920} style={{ position: "absolute", overflow: "visible" }}>
         <path d="M393 1330V846" stroke={l.tinte} strokeWidth={3} strokeDasharray="8 9" opacity={tw(f, T.fresh - 6, 5, 0, 0.8, kurve.fade)} />
         <path d={KURVE} pathLength={1} fill="none" stroke={l.akzent} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1 1.2" strokeDashoffset={1 - flach - sprung} style={{ mixBlendMode: "multiply" }} />
-        <text x={380} y={1340} textAnchor="end" fontFamily="MonoE" fontSize={26} fill={l.tinte} opacity={tw(f, T.fresh - 6, 5, 0, 1, kurve.fade)}>1. JAN.</text>
+        <text x={380} y={1334} textAnchor="end" fontFamily="MonoE" fontSize={26} fill={l.tinte} opacity={tw(f, T.fresh - 6, 5, 0, 1, kurve.fade)}>1. JAN.</text>
       </svg>
       {f >= T.stempel - 4 ? <div style={{ position: "absolute", left: 112, top: 1010, transform: `rotate(-9deg) scale(${1.5 - 0.5 * st})`, opacity: 0.9 * clamp01(st * 2), border: `8px solid ${l.akzent}`, color: l.akzent, ...ARCHIVO_BREIT, fontFamily: "ArchivoE", fontStretch: "100%", fontSize: 58, lineHeight: 1, padding: "12px 20px", mixBlendMode: "multiply", WebkitMaskImage: "url(data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='110'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='3' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 4.9'/%3E%3C/filter%3E%3Crect width='420' height='110' filter='url(%23s)'/%3E%3C/svg%3E)" }}>STUDIE 2014</div> : null}
       </div>
-      <Foto src={FO("forscher-doku")} x={x} y={436 - Math.abs(schritt) * 13 * tempo} b={548} hoehe={1} style={{ transform: `rotate(${schritt * 1.5 * tempo}deg)`, transformOrigin: "50% 95%" }} />
-      <Untertitel f={f} worte={[["Forschende", w(5.813)], ["nennen", w(6.32)], ["das\n", w(6.64)], ["den", w(6.8)], ["Fresh-Start-Effekt.", w(7.12)]]} />
+      <Foto src={FO("forscher-doku")} x={x} y={782 - Math.abs(schritt) * 8 * tempo} b={312} hoehe={0.75} style={{ transform: `rotate(${schritt * 1.5 * tempo}deg)`, transformOrigin: "50% 95%" }} />
+      {text ? <Untertitel f={f} worte={[["Forschende", w(5.813)], ["nennen", w(6.32)], ["das\n", w(6.64)], ["den", w(6.8)], ["Fresh-Start-Effekt.", w(7.12)]]} /> : null}
     </>
   );
 };
@@ -84,11 +84,13 @@ export const Konfetti: React.FC<{ f: number }> = ({ f }) => {
     </svg>
   );
 };
-export const S4: React.FC<{ f: number }> = ({ f }) => {
+/** wortAb: Frame, ab dem «NEUES JAHR» erscheint (unter dem Papier-Riss) */
+export const S4: React.FC<{ f: number; wortAb?: number }> = ({ f, wortAb = -999 }) => {
+  const da = tw(f, wortAb, 4, 0, 1, kurve.fade);
   const l = useLook();
   // Person: steigt auf «fühlt» von unten auf (Anführer), rutscht auf «neues» an den Platz des I
   const auf = tw(f, T.fuehlt - 6, 17, 0, 1, kurve.land), quer = tw(f, T.neues - 1, 15, 0, 1, kurve.heavy);
-  const PX = 396 + (100 - 396) * quer, H = 800, B = (H * 541) / 1900, PY = 552 + (1 - auf) * 1500;
+  const PX = 396 + (100 - 396) * quer, H = 800, B = (H * 541) / 1900, PY = 540 + (1 - auf) * 1500;
   const neigung = -4.5 * Math.sin(Math.PI * quer) + 0.25 * Math.sin(f / 19);
   // Hut: freier Fall, Landung auf «an», Kopf gibt kurz nach
   const hf = f - T.an, fall = hf < 0 ? -0.5 * 2.3 * hf * hf - (1 - auf) * 1500 : 0;
@@ -104,8 +106,8 @@ export const S4: React.FC<{ f: number }> = ({ f }) => {
     <>
       <Flaeche f={f} farbe={l.akzent} licht={0.09} />
       <Details nr="4" links={"NEUES JAHR\nGLEICHE GRÖSSE"} f={l.hell} />
-      <Wort y={330} g={150} f={l.hell}>NEUES</Wort>
-      {f < T.neues + 34 ? "JAHR".split("").map((c, i) => <div key={i} style={{ ...block, color: `color-mix(in srgb, #8E1C10 ${Math.round(100 * clamp01(buchst[i].y / 420))}%, ${l.hell})`, left: 92 + [0, 178, 396, 606][i], top: 690, fontSize: 420, transform: `translateY(${buchst[i].y}px) rotate(${buchst[i].r}deg) scaleY(1.38)`, transformOrigin: "50% 40%" }}>{c}</div>) : null}
+      <Wort y={330} g={150} f={l.hell} style={{ opacity: da }}>NEUES</Wort>
+      {f < T.neues + 34 ? "JAHR".split("").map((c, i) => <div key={i} style={{ ...block, opacity: da, color: `color-mix(in srgb, #8E1C10 ${Math.round(100 * clamp01(buchst[i].y / 420))}%, ${l.hell})`, left: 92 + [0, 178, 396, 606][i], top: 690, fontSize: 420, transform: `translateY(${buchst[i].y}px) rotate(${buchst[i].r}deg) scaleY(1.38)`, transformOrigin: "50% 40%" }}>{c}</div>) : null}
       {f >= T.ich - 9 ? <div style={{ ...block, left: 346, top: 700, fontSize: 585, ...ein(T.ich - 4) }}>C</div> : null}
       {f >= T.ich - 5 ? <div style={{ ...block, left: 640, top: 700, fontSize: 585, ...ein(T.ich) }}>H</div> : null}
       <Konfetti f={f} />

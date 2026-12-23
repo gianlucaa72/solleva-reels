@@ -61,8 +61,8 @@ export const Wort: React.FC<{ x?: number; y: number; g: number; b?: number; f?: 
   <div style={{ position: "absolute", left: x, top: y, ...ARCHIVO_BREIT, fontFamily: "ArchivoE", fontStretch: `${b}%`, fontSize: g, color: f ?? useLook().tinte, ...style }}>{children}</div>
 );
 /** Untertitelzeile: ganzer Satz klein, jedes Wort erscheint auf der Stimme. `\n` = Umbruch. */
-export const Untertitel: React.FC<{ f: number; worte: [string, number][]; farbe?: string; y?: number }> = ({ f, worte, farbe, y = 1452 }) => (
-  <div style={{ position: "absolute", left: 95, width: 805, top: y, textAlign: "center", fontFamily: "BarlowE", fontWeight: 700, fontSize: 40, lineHeight: 1.16, color: farbe ?? useLook().tinte }}>
+export const Untertitel: React.FC<{ f: number; worte: [string, number][]; farbe?: string; y?: number }> = ({ f, worte, farbe, y = 1372 }) => (
+  <div style={{ position: "absolute", left: 95, width: 805, top: y, textAlign: "center", fontFamily: "BarlowE", fontWeight: 700, fontSize: 50, lineHeight: 1.16, color: farbe ?? useLook().tinte }}>
     {worte.map(([w, ab], i) => {
       const e = tw(f, ab - 2, 4, 0, 1, kurve.fade);
       return <React.Fragment key={i}><span style={{ opacity: e }}>{w.replace("\n", "")}</span>{w.endsWith("\n") ? <br /> : " "}</React.Fragment>;

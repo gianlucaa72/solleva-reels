@@ -51,6 +51,15 @@ Status: **v0.2: Bausteine aus 7 Referenzen gebaut, wartet auf Freigabe des Nutze
 - **Code**: `src/look/editorial.tsx` (Look-Karte `LOOKS`, Foto-Pipeline `Foto` = Duoton Tinte → Papier, `farbig` nur für das eine Akzent-Objekt, `Flaeche`, `Wort`, `Untertitel`, `Details`, `Etikett`, `RauchWechsel`). Material neu erzeugen: `python3 -I tools/look_material.py [papier] [fotos] [rauch]`. Vorlage: `src/reels/silvester/Stiltest2.tsx`.
 - Freie Texturen: `assets/texturen/` (Poly Haven, CC0).
 
+### Gelernt aus dem Silvester-Reel (Feedback Gianluca zu v1, 23.12.2026)
+- **Untertitel** 50 px (vorher 40), Oberkante y 1372, zwei Zeilen enden bei y 1488: komplett innerhalb y 250–1550. Nichts fliegt hinter dem Untertitel durch, Objekte enden bei y ≈ 1345.
+- **Schlüsselwort muss ganz lesbar sein**: Figuren decken höchstens den Rand, nicht die Buchstaben.
+- **Einstieg**: Motiv ab Frame 1 erkennbar, Rauch nach 0,3 s weg, Bewegung läuft sofort, die Hook-Frage steht sofort gross im Bild.
+- **Jeder Übergang nur einmal**: Rauch nur Anfang/Ende (Loop), Papier-Riss nur einmal (`src/look/riss.tsx`, Baustein «Riss»).
+- Pointen brauchen Zeit («Du nicht.», «Treppe.»); nach dem letzten Wort höchstens ca. 1 s Bild.
+- **Stimme nur in echter Stille schneiden**: Pegel messen, Wortzeiten von ElevenLabs liegen bis 0,1 s daneben.
+- Endkarte: Abstand Button ↔ Logo ≥ 80 px, Logo ≥ 130 px hoch, Handle ≥ 44 px.
+
 ## Schrift (Wunsch des Nutzers, Reel 05)
 - Headlines **modern und fett**: Archivo 900, breit (wdth 112 %), Versalien, Prägung in Solleva-Violett (`titelStil`/`schluesselStil` in `src/reels/r05/Look.tsx`, wie Reel 04 «Filmcrew»). Instrument Serif nur noch für die Wortmarke «Solleva».
 

@@ -65,7 +65,7 @@ Ziel: Man soll nicht sehen, dass die Bilder generiert sind; das Reel wirkt desig
 3. **Grosses Wort** (Schlüsselwort, Archivo 900 Versalien oder Wiederholungs-Stapel), darf hinter dem Objekt liegen.
 4. **Hauptobjekt/Figur**: Foto-Freisteller mit harter, sauberer Kante und **eigenem Schatten auf der Fläche** (Kontaktschatten + weicher Schlagschatten, Richtung pro Reel gleich). Liegt auf der Ebene wie eine Collage.
 5. **Akzente**: Etikett/Klebeband auf dem Wort, Zahl auf einer Tafel, kleines Zweitbild (Foto-Kachel in der Ecke).
-6. **Untertitelzeile**: ganzer Satz klein (Barlow 700, 34–40 px) unter dem grossen Wort, Wort für Wort auf der Stimme. Zwei Textebenen: gross = Schlüsselwort, klein = Satz.
+6. **Untertitelzeile**: ganzer Satz klein (Barlow 700, 50 px, Oberkante y ≈ 1372, komplett in y 250–1550; Feedback Silvester-Reel) unter dem grossen Wort, Wort für Wort auf der Stimme. Zwei Textebenen: gross = Schlüsselwort, klein = Satz.
 7. **Filmlook**: Korn, leichte Vignette (nicht von der Kamera bewegt).
 
 **2. Farben (das Einzige, was pro Reel wechselt)** → eine Look-Karte pro Reel in `KONZEPT.md`:
@@ -86,7 +86,7 @@ Ziel: Man soll nicht sehen, dass die Bilder generiert sind; das Reel wirkt desig
 - Eine Figur oder ein Objekt kann durch das Reel führen.
 
 **5. Wechsel-Baukasten (pro Reel 2–3 davon, nicht alle)**
-- **Rauch/Wolken-Wisch** (echtes Footage als Ebene, `assets/footage/`), **Figuren-Wischer** (Person läuft durchs Bild und deckt es), **Schieben mit Unschärfe** (neue Szene schiebt die alte weg, Richtung = Bewegung der letzten Szene), **Pendel/Einschwung** (Objekt schwingt am Faden oder Nagel ins Bild), **Zoom ins Objekt bis Unschärfe**, **Schwarzbild mit Schrift** (Bruch), **harter Schnitt auf dem Satzanfang**, wenn das neue Bild ihn trägt.
+- **Rauch/Wolken-Wisch** (echtes Footage als Ebene, `assets/footage/`), **Figuren-Wischer** (Person läuft durchs Bild und deckt es), **Schieben mit Unschärfe** (neue Szene schiebt die alte weg, Richtung = Bewegung der letzten Szene), **Pendel/Einschwung** (Objekt schwingt am Faden oder Nagel ins Bild), **Zoom ins Objekt bis Unschärfe**, **Papier-Riss** entlang einer Linie im Bild (`src/look/riss.tsx`, höchstens einmal), **Schwarzbild mit Schrift** (Bruch), **harter Schnitt auf dem Satzanfang**, wenn das neue Bild ihn trägt.
 - **Zoom-Through** nur noch 1–2 × pro Reel als Signature, nicht als Standard.
 - Physik statt Effekt: schieben, pendeln, fallen, kleben, laufen, umblättern.
 

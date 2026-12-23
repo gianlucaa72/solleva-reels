@@ -96,3 +96,9 @@ Poly Haven: Sichtbeton geladen, `assets/texturen/`. Papier gibt es dort nicht. W
 - `src/reels/silvester/Reel.tsx` (Komposition `SilvesterReel`, Props `stimme`/`effekte`/`rahmen`), Material `tools/silvester_material.py`, Mischung `bash tools/silvester_mix.sh vN [musik start pegel]` (Musik schweigt im schwarzen Bruch).
 - Bilder (Freigabe, 8,25 Credits, gpt_image_2_6): menschen-oben (888505f7), du-stufe (5aae641e, Referenz du-vorne), matterhorn (17eac54e), zeigerwaage (eacaed4e), schaukel (dcc3b20e), hand-drueckt (ca9add59).
 - Abweichungen vom Storyboard: Der Zoom in ein Handy der Menge wäre eine rund 100-fache Vergrösserung in gut 1 s gewesen (Regel aus Reel 05) → das Kalenderblatt reisst ab, darunter liegt das Suchfeld. Vor dem Dienstag reissen drei Blätter ab (20., 21. rot, 22. Februar). Endkarte: die Person steht am Hang und rutscht aus.
+
+## Reel v2 (23.12.2026, 9 Punkte von Gianluca)
+- Länge 34,93 s. Stimme `take-b-schnitt-v2.wav` (`tools/silvester_stimme_v2.sh`): +0,30 s nach «Du nicht.», −0,23 s vor «Echte», +0,67 s nach «Treppe.»; kein Wort verändert. `alt()`/`neu()` in `Reel.tsx` rechnen zwischen v1- und v2-Frames um.
+- Papier-Riss 8,27–8,93 s entlang der roten Kurve; Rauch nur Anfang (8 Frames, halb durchsichtig) und Ende.
+- Hook-Frage «Was googeln am 1. Januar alle?» ab Frame 0. Kalenderblätter werden nach oben zur Seite weggerissen.
+- Musik: 3 Varianten ElevenLabs eleven_music_v2_5 (1350 Credits, ca. 0,27 USD), `assets/silvester/musik/`: a-kontrabass (100 BPM), b-klavier, c-puls (105 BPM). Mischung `tools/silvester_mix_v2.sh`: stoppt auf dem harten Schnitt (12,43 s), kommt mit der Schaukel zurück (16,47 s), Schluss des Tracks auf «RUTSCH!».
