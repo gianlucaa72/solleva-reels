@@ -1,4 +1,4 @@
-# Silvester-Reel: Look-Karte, Bildideen, Storyboard (23.12.2026, wartet auf Freigabe Gianluca)
+# Silvester-Reel: Look-Karte, Bildideen, Storyboard (23.12.2026, **freigegeben von Gianluca**)
 
 Bogen: `storyboard-editorial.png` · Farbvergleich: `look-karte-vergleich.png` · Code: `src/reels/silvester/StoryboardEditorial.tsx` (Komposition `SilvesterEditorial`, Props `palette`, `rahmen`). Keine Credits verbraucht.
 
@@ -84,3 +84,10 @@ Prüft Rauch, Person, Schrift-Objekt-Spiel und Bruch auf einmal. Braucht nur 2 B
 
 ## Freies Material (Stand 23.12.)
 Poly Haven: Sichtbeton geladen, `assets/texturen/`. Papier gibt es dort nicht. Wikimedia (Matterhorn) antwortete mehrmals mit «zu viele Anfragen», später nochmals versuchen. ambientCG: Übersicht erreichbar, Dateien liegen auf einem nicht freigegebenen Server.
+
+## Stiltest v2 (23.12.2026)
+- `docs/silvester/stiltest-v2.mp4`, Komposition `SilvesterStiltest2`, Stimme Take B 5,70–16,3 s (länger als die geplanten 5 s, damit ganze Sätze und die Pointe «Du nicht.» drin sind).
+- Bilder (Freigabe, 2,75 Credits, gpt_image_2_6): `objekte/du-vorne.png` (Job b174354e, 2k), `objekte/partyhut.png` (Job e7886ae8, 1k).
+- Ablauf: Forscher läuft herein, Kurve springt auf «Fresh», Wort baut sich hinter ihm auf, Stempel → Rauch steigt und deckt → «NEUES JAHR», Person steigt auf, Hut fällt auf den Kopf, JAHR fällt weg, sie rutscht an den Platz des I, C und H schlagen ein, Etikett «NEU» → harter Schnitt → Klappzahlen 31.12. → 01.01. (rot) → leer → «DU NICHT.»
+- Rauch: Mixkit 1966 + 1960, 2,6-fach beschleunigt, als Maske mit Alpha vorgerechnet (38 Bilder).
+- Ton: nur Papier, Luft, Stempel, Holz-Klopfer, Klappwerk; ab «Du nicht.» Stille.
