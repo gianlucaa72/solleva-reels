@@ -34,7 +34,7 @@ const PAPIERRISS = 248;
 const LINIE = rissLinie([[-140, 1290], [-20, 1292], [55, 1291], [120, 1283], [180, 1286], [240, 1288], [300, 1280], [362, 1282], [424, 868], [452, 640], [462, 420], [486, 180], [498, -140]]);
 
 // ---------- Kalenderblatt ----------
-const Blatt: React.FC<{ monat: string; tag?: string; name: string; klein?: string; rot?: boolean; children?: React.ReactNode }> = ({ monat, tag, name, klein, rot, children }) => {
+export const Blatt: React.FC<{ monat: string; tag?: string; name: string; klein?: string; rot?: boolean; children?: React.ReactNode }> = ({ monat, tag, name, klein, rot, children }) => {
   const l = useLook(), c = rot ? l.akzent : l.tinte;
   const zwei = (tag ?? "").length > 1;
   return (

@@ -103,3 +103,6 @@ Poly Haven: Sichtbeton geladen, `assets/texturen/`. Papier gibt es dort nicht. W
 - Hook-Frage «Was googeln am 1. Januar alle?» ab Frame 0. Kalenderblätter werden nach oben zur Seite weggerissen.
 - Musik: 3 Varianten ElevenLabs eleven_music_v2_5 (1350 Credits, ca. 0,27 USD), `assets/silvester/musik/`: a-kontrabass (100 BPM), b-klavier, c-puls (105 BPM). Mischung `tools/silvester_mix_v2.sh`: stoppt auf dem harten Schnitt (12,43 s), kommt mit der Schaukel zurück (16,47 s), Schluss des Tracks auf «RUTSCH!».
 - **Gewählt: Musik A «Kontrabass».** Endfassung `docs/silvester/silvester-reel-final.mp4` (`bash tools/silvester_mix_v2.sh <aus> assets/silvester/musik/a-kontrabass.mp3 48.6 -12`).
+
+## Titelbild (23.12.2026)
+`silvester-cover-rot.png` (Empfehlung) und `silvester-cover-schwarz.png`, 1080 × 1920, Wichtiges im 3:4-Ausschnitt. Idee: das Datum trägt den Partyhut, die Person nicht. Code `src/reels/silvester/Cover.tsx` (Komposition `SilvesterCover`, Props `grund`, `ausschnitt`).
