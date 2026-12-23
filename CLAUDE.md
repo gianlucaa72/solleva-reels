@@ -1,7 +1,7 @@
 # Solleva Motion-System (Baukasten für Reels)
 
 > **Zuletzt fertig: Reel 01 neu «Der graue Pin»** (11.12.2026, sehr gelobt) → als Vorlage für Qualität, Kamera, Sounds und Musik `docs/r01neu/KONZEPT.md` und den Abschnitt «Gelernt aus Reel 01 neu» lesen.
-> **In Arbeit: Silvester-Reel «Fresh-Start-Effekt»** (online 30./31.12.2026): Stand in `docs/silvester/KONZEPT.md`. Reel 05 «50 Millisekunden»: Stand in `docs/r05/UEBERGABE.md`.
+> **In Arbeit: Silvester-Reel «Fresh-Start-Effekt»** (online 30./31.12.2026): Stand in `docs/silvester/KONZEPT.md`. Look C1 (Neon-Glas) am 23.12. verworfen → neu im Look-System «Solleva Editorial». Reel 05 «50 Millisekunden»: Stand in `docs/r05/UEBERGABE.md`.
 
 Status: **v0.2: Bausteine aus 7 Referenzen gebaut, wartet auf Freigabe des Nutzers** (Katalog-Video). Was der Nutzer im Katalog verwirft, wird entfernt; Freigegebenes gilt als Solleva-Stil.
 
@@ -42,6 +42,11 @@ Status: **v0.2: Bausteine aus 7 Referenzen gebaut, wartet auf Freigabe des Nutze
 - Hintergründe: Nutzer findet sie noch zu schlicht → pro Reel 1–3 Foto/Textur-Hintergründe vorschlagen.
 - **Violett ist kein Muss** (Gianluca, 23.12.2026): Objekte und Szenen müssen nicht überall violettes Licht haben, nur weil die Marke Violett enthält. Natürliche Farben/Licht sind erlaubt und oft glaubwürdiger; Violett gezielt als Akzent.
 - **Personen nicht nach KI aussehen lassen** (23.12.2026): dokumentarischer Foto-Stil (normale Menschen, echte Hautstruktur, getragene Kleidung, natürliches Licht, 35-mm-Look), kein Model-/Glamour-Look.
+
+## Look-System «Solleva Editorial» (Gianluca, 23.12.2026, gilt ab jetzt)
+- Ziel: nicht nach KI aussehen, premium/designt. Festes Setup, pro Reel nur Farben (Look-Karte: Grundton, Tinte, 1 Akzent) und Material tauschen. Details: Skill-Kopie `skill/reel-produktion/SKILL.md`, Abschnitt «Look-System», Analyse `docs/referenzen/ref13-premium.md`.
+- Verboten (KI-Signale): Neon-Glow, violetter Dunst, Funken/Bokeh, Hochglanz-Glas, Verlauf ins Schwarze, 3D-Render-Look.
+- Pflicht: fotografische Freisteller mit eigenem Schatten auf einer Material-Fläche, Poster-Details, grosses Wort + kleine Untertitelzeile, ≥ 3 Schrift-Objekt-Spiele, 1–2 reine Schrift-Seiten, Wechsel aus dem Baukasten (Rauch, Figuren-Wischer, Schieben, Pendel, Zoom ins Objekt, Schwarzbild), Zoom-Through nur 1–2 × als Signature.
 
 ## Schrift (Wunsch des Nutzers, Reel 05)
 - Headlines **modern und fett**: Archivo 900, breit (wdth 112 %), Versalien, Prägung in Solleva-Violett (`titelStil`/`schluesselStil` in `src/reels/r05/Look.tsx`, wie Reel 04 «Filmcrew»). Instrument Serif nur noch für die Wortmarke «Solleva».

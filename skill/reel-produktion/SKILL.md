@@ -11,7 +11,7 @@ Ziel: Jedes Video erzeugt beim Nutzer und bei den Zuschauern einen WOW-Effekt, u
 
 Warum dieser Ablauf: Beim ersten Solleva-Reel wurden Referenzen geliefert, aber nur teilweise umgesetzt. Ergebnis «gut, aber nicht überragend». Ursache war nicht das Werkzeug, sondern dass ohne bestätigte Analyse direkt das ganze Reel gebaut wurde. Claude sieht Videos nur als Einzelbilder und hört keinen Ton. Was der Nutzer an einer Referenz liebt, muss deshalb **ausgesprochen, zerlegt und bestätigt** werden; jedes Klangurteil holt Claude beim Nutzer ab.
 
-Was wir NICHT mehr machen (hat sich als «cool, aber nicht überzeugend» erwiesen): direkt das ganze Reel bauen, ohne dass Steckbrief und Stiltest freigegeben sind; Referenzen nur «ungefähr» umsetzen; ein Film ohne Stimme; eine Einstellung über 5 s; 15 s dieselbe dunkle Farbe; Effekt-Sammlungen (Lens Flares, Lichtfasern, Glow überall); Musik, die niemand ausgewählt hat; Folien mit Text statt Bildern; Smiley-Emojis als Bildersatz; futuristische/synthetische Soundeffekte; 14 Szenen in 47 s («am Ende kommt man nicht mehr nach»).
+Was wir NICHT mehr machen (hat sich als «cool, aber nicht überzeugend» erwiesen): direkt das ganze Reel bauen, ohne dass Steckbrief und Stiltest freigegeben sind; Referenzen nur «ungefähr» umsetzen; ein Film ohne Stimme; eine Einstellung über 5 s; 15 s dieselbe dunkle Farbe; Effekt-Sammlungen (Lens Flares, Lichtfasern, Glow überall); **Render-Looks, die nach KI aussehen** (Neon-Glas, violetter Dunst, Funkenregen, Hochglanz, Ref. 13); Musik, die niemand ausgewählt hat; Folien mit Text statt Bildern; Smiley-Emojis als Bildersatz; futuristische/synthetische Soundeffekte; 14 Szenen in 47 s («am Ende kommt man nicht mehr nach»).
 
 **Arbeitsteilung (Hybrid):**
 - **Code (Remotion/React, TypeScript) baut Claude:** Kamera, Ebenen, Typografie, UI- und Website-Demos, Übergänge, Captions, exaktes Timing, Markenfarben.
@@ -45,14 +45,56 @@ Erst Bausteine und Assets aus dem Baukasten nehmen; Neues nur ergänzen und mit 
 
 ## Stil-DNA (gilt für jedes Reel)
 1. **Eine durchgehende Kamera (K01)**: alle Szenen liegen in einer Welt; die Kamera ist eine einzige Scale/Translate-Animation über die ganze Timeline. Ebenen mit Tiefe: Hintergrund 0,3 · Hauptobjekt 1,0 · Text 1,1 · Vordergrund 1,6 → Parallax.
-2. **Übergänge als Zoom-Through**: die nächste Szene liegt verkleinert in einem 9:16-Fenster eines Schlüsselobjekts der aktuellen Szene (Handy-Bildschirm, Münze, Tropfen, Rauchwolke, Laptop, Pokal …). Fahrt **0,7 s, cubic-bezier(0.65,0,0.15,1)**, Bewegungsunschärfe, danach unsichtbarer Wechsel. Höchstens **ein** bewusster harter Schnitt pro Reel (Bruch-Moment).
+2. **Übergänge aus dem Wechsel-Baukasten** (Look-System, Punkt 5): Rauch-Wisch, Figuren-Wischer, Schieben, Pendel, Zoom ins Objekt, Schwarzbild, harter Schnitt auf dem Satzanfang. **Zoom-Through** (nächste Szene in einem 9:16-Fenster eines Schlüsselobjekts, Fahrt 0,7 s, cubic-bezier(0.65,0,0.15,1), Bewegungsunschärfe) nur 1–2 × als Signature.
 3. **Kamera fliesst (Feedback Reel 05):** eine durchgehende Bahn mit Minimum-Jerk und Glättung (K06 `src/lib/flussKamera.ts`), keine ruckartigen Zooms und keine Stösse auf Wörter. **Nichts steht still, aber nichts schiesst Text aus dem Bild**: Drift 100 → 104 %, 2–4 px seitlich; **Kamera-Stoss (3 %) auf jedes Schlüsselwort**; 1–2 kleine Schwenks pro Szene; Objekte mit Idle (Schweben, Wackeln, rieselnder Sand). Idle vor jeder Fahrt auf 0 ausblenden (sonst trifft die Kamera das Fenster nicht).
 4. **Alle 0,3–0,6 s ein Ereignis** (Wort, Objekt, Stoss), gleiche Szene max. ~2,5–3 s.
-5. **Pro Satz eine neue Welt**: anderer Hintergrund-Typ, jeder Hintergrund bewegt sich (Strahlen drehen, Tapete schwenkt, Punkte atmen, Spirale dreht). Hintergründe mit **echter Textur** (Higgsfield), nicht flach im Code.
-6. **Wörtliche Bilder**: jedes Bild illustriert das gesprochene Wort. **Hauptbilder sind echte, generierte Objekte/Figuren** (freigestellt, im Stil des Rezepts). Emojis nur als kleine Akzente; **keine Smiley-Gesichter**, auch nicht als Platzhalter – Gefühle über echte Motive (gähnende Marmorbüste statt schlafender Smiley).
+5. **Pro Satz eine neue Welt**: anderer Hintergrund-Typ, jeder Hintergrund bewegt sich (Strahlen drehen, Tapete schwenkt, Punkte atmen, Spirale dreht). Hintergründe mit **echter Textur** (Material-Foto, wörtlich zum Satz), nicht flach im Code und nicht als gerenderter 3D-Raum.
+6. **Wörtliche Bilder**: jedes Bild illustriert das gesprochene Wort. **Hauptbilder sind fotografische Objekte/Figuren** (freigestellt, Prompt-Kern aus dem Look-System, durch die Farb-Pipeline). Emojis nur als kleine Akzente; **keine Smiley-Gesichter**, auch nicht als Platzhalter – Gefühle über echte Motive (gähnende Marmorbüste statt schlafender Smiley).
 7. **Schrift modern und fett** (Wunsch Nutzer, Reel 05): Headlines Archivo 900 breit in Versalien mit Prägung; Serifen nur als Wortmarke. **Typografie nie kopieren**: jede Szene eine eigene Schrift-Idee (z. B. Erpresser, Etikett, Lotterie-Los, Riso, Raster-Wort, Sprechblase, Stempel, Handschrift, Prägeband, Schlagzeile, Kreistext, Wiederholungs-Stapel, Karteikarte). Dieselbe Idee höchstens zweimal (Hook und CTA als Klammer).
 8. **Filmlook als feste Ebene über allem** (nicht von der Kamera bewegt): Korn, Vignette, 1–2 % Flackern.
-9. **Stil-Rezepte sind Optionen, kein Standard** (Entscheid Nutzer): pro Reel eines wählen (R01 Halbton-Collage, R02 Papiertheater, Solleva hell «Ref. 05» …) oder ein neues aus Referenzen ableiten. Fest für alle Reels gelten nur Kamera, Tempo/Länge, Sounds, Lesezeit, Safe Zone, CTA.
+9. **Look-System statt Stil-Rezepte** (Entscheid Nutzer 23.12.2026): Standard ist «Solleva Editorial» (oben), pro Reel nur Farben und Material tauschen. Ältere Rezepte (R01 Halbton-Collage, R02 Papiertheater) bleiben als Varianten innerhalb des Systems. Fest für alle Reels gelten nur Kamera, Tempo/Länge, Sounds, Lesezeit, Safe Zone, CTA.
+
+## Look-System «Solleva Editorial» (Gianluca, 23.12.2026, Ref. 13: gilt für jedes Reel)
+Ziel: Man soll nicht sehen, dass die Bilder generiert sind; das Reel wirkt designt und premium. Das Setup ist **immer gleich**, pro Reel werden nur die **Farben** (und das passende Bildmaterial zum Thema) getauscht. Kein festes Stil-Rezept nötig, das System ist unser eigener Stil. Analyse und Bögen: `docs/referenzen/ref13-premium.md`.
+
+**Warum unsere Bilder nach KI aussahen:** Render-Look (Neon-Kanten, Glow, Funken/Bokeh, glänzendes Glas, violetter Dunst, Verlauf ins Schwarze), alles in derselben Leuchtfarbe, Objekte schweben in einem 3D-Nichts. Die Referenzen arbeiten mit Fotos, Stichen, Stoff, Papier, Holz, wenigen Farben und echten Schatten.
+
+**1. Feste Ebenen (immer gleich, von hinten nach vorne)**
+1. **Fläche**: Material, das wörtlich zum Satz gehört (Papier, Stoff, Wand, Himmel, Markenstreifen, Tafel), flächig wie ein Poster, nicht als 3D-Raum. Lebt leise (Licht driftet, Korn, leichter Schwenk).
+2. **Poster-Details** (Pflicht, klein, 2–4 pro Szene): feine Rahmenlinien, Kreisbögen, Nummer im Kreis, Kleingedrucktes (Mono 14–18 px), Datumszeile, Stempel, Registermarken. Sie machen aus «generiert» «designt».
+3. **Grosses Wort** (Schlüsselwort, Archivo 900 Versalien oder Wiederholungs-Stapel), darf hinter dem Objekt liegen.
+4. **Hauptobjekt/Figur**: Foto-Freisteller mit harter, sauberer Kante und **eigenem Schatten auf der Fläche** (Kontaktschatten + weicher Schlagschatten, Richtung pro Reel gleich). Liegt auf der Ebene wie eine Collage.
+5. **Akzente**: Etikett/Klebeband auf dem Wort, Zahl auf einer Tafel, kleines Zweitbild (Foto-Kachel in der Ecke).
+6. **Untertitelzeile**: ganzer Satz klein (Barlow 700, 34–40 px) unter dem grossen Wort, Wort für Wort auf der Stimme. Zwei Textebenen: gross = Schlüsselwort, klein = Satz.
+7. **Filmlook**: Korn, leichte Vignette (nicht von der Kamera bewegt).
+
+**2. Farben (das Einzige, was pro Reel wechselt)** → eine Look-Karte pro Reel in `KONZEPT.md`:
+- **Grundton** (Fläche, 1–2 Nuancen), **Tinte** (Schrift/Schatten), **eine Akzentfarbe** (nur für das Wichtigste: Kreis, Etikett, Schlüsselwort, ein Objekt). Mehr Farben nur, wenn die Szene wörtlich eine Farbwelt ist (z. B. Markenstreifen).
+- Beispiele: Grau/Weiss + Rot (Editorial), Sepia/Braun + Gold (Geschichte), Papier + Violett (Solleva), Nacht-Blau + Warmweiss (Silvester-Nacht). Violett ist kein Muss.
+- **Farb-Pipeline für alle Bilder** (`src/look/`): jedes generierte Bild wird im Code in die Palette gezogen (entsättigen bzw. Duoton auf Grundton/Tinte, Tonkurve, Korn); nur das Akzent-Objekt darf Farbe behalten. Darum passen Bilder aus verschiedenen Quellen zusammen, und ein Farbwechsel ändert das ganze Reel.
+
+**3. Bildmaterial (Higgsfield-Prompt-Kern, immer gleich)**
+- Fotografisch statt gerendert: «documentary photograph / archival photo / studio product photo on plain seamless background / black and white engraving», natürliches Licht, echte Texturen, getragene Gegenstände, normale Menschen (Personen dokumentarisch, nicht Model).
+- Immer anhängen: «no glow, no neon, no bokeh, no sparkles, no lens flare, not 3D render, not CGI, realistic materials». Objekte mit `background: transparent`, danach Kante prüfen (keine Säume, keine Halos), Schatten macht der Code.
+- Hintergründe/Flächen als Material-Foto (Papier, Stoff, Wand) ohne Objekte; Szenen mit Raum (Atelier, Galeriewand) nur als ruhige Bühne.
+- Jedes Bild prüfen: Hände, Gesichter, Kanten, kein KI-Text, kein Plastik-Glanz. Im Zweifel Stich-/Halbton-Look statt Foto (verzeiht mehr).
+
+**4. Bild-Ideen (Story → Bild)**
+- Pro Satz **3 Bild-Ideen** aufschreiben und die konkreteste und überraschendste wählen: Alltagsgegenstand, Person, Ort, Jahr, Material statt Symbol. (Ref.: Angst → Maler an der Staffelei; Alter → Klappzahlen vor der Brust; Aufmerksamkeit → Auge als Pendel.)
+- **Mindestens 3 Schrift-Objekt-Spiele pro Reel**: Objekt ersetzt einen Buchstaben, Objekt deckt das Wort halb, Wort hinter dem Kopf, Etikett klebt auf dem Wort, Zahl auf einem Gegenstand.
+- **Balance**: zwischendurch eine Seite nur mit Schrift (Schwarz oder Fläche), mindestens 1–2 pro Reel.
+- Eine Figur oder ein Objekt kann durch das Reel führen.
+
+**5. Wechsel-Baukasten (pro Reel 2–3 davon, nicht alle)**
+- **Rauch/Wolken-Wisch** (echtes Footage als Ebene, `assets/footage/`), **Figuren-Wischer** (Person läuft durchs Bild und deckt es), **Schieben mit Unschärfe** (neue Szene schiebt die alte weg, Richtung = Bewegung der letzten Szene), **Pendel/Einschwung** (Objekt schwingt am Faden oder Nagel ins Bild), **Zoom ins Objekt bis Unschärfe**, **Schwarzbild mit Schrift** (Bruch), **harter Schnitt auf dem Satzanfang**, wenn das neue Bild ihn trägt.
+- **Zoom-Through** nur noch 1–2 × pro Reel als Signature, nicht als Standard.
+- Physik statt Effekt: schieben, pendeln, fallen, kleben, laufen, umblättern.
+
+**6. Kontrolle «sieht es nach KI aus?»** (vor jedem Stiltest, Kontaktbogen ansehen)
+- Gibt es Glow, Funken, Bokeh, Neon, Verlauf ins Schwarze, Hochglanz? → raus.
+- Mehr als Grundton + Tinte + 1 Akzent sichtbar (ohne Grund)? → in die Pipeline.
+- Schwebt ein Objekt ohne Schatten im Nichts? → auf eine Fläche legen, Schatten.
+- Fehlen Poster-Details, Untertitelzeile, Schrift-Objekt-Spiel? → ergänzen.
 
 ## Dynamik-Vorgaben (Gianluca, 03.12.2026: «neues Level», gilt für jedes Reel)
 **Oberste Regel: Die Referenzen des Nutzers sind die Vorlage.** So nah wie möglich an dem bauen, was in der Referenz zu sehen ist (Timing, Bewegung, Look), nicht eigene Interpretation. Abweichungen nur begründet und im Freigabe-Paket genannt.
@@ -86,7 +128,7 @@ Ziel: so flüssig und lebendig, dass man kaum erkennt, ob es KI ist. Die Story w
 
 ## Abwechslung (damit es nach 3–4 Reels nicht langweilig wird)
 - Fester Kern: Kamera K01, Stimme, Endkarte/CTA, Safe Zone, Sound-Haltung, Qualität.
-- Wechselt pro Reel: **Format**, **Stil-Rezept/Farbwelt**, **Schlüsselobjekte für die Zoom-Throughs**, **Hintergrund-Typen**, **Typografie-Ideen**, **Hook-Typ**, **Musik-Richtung**.
+- Wechselt pro Reel: **Format**, **Look-Karte (Farben)**, **Materialien**, **Schlüsselobjekte für die Zoom-Throughs**, **Hintergrund-Typen**, **Typografie-Ideen**, **Hook-Typ**, **Musik-Richtung**.
 - Vor jedem Reel `LOGBUCH.md` lesen: Kombination der letzten 3 Reels nicht wiederholen; **pro Reel mindestens ein neues Element**. Nach Abgabe Logbuch-Zeile ergänzen.
 
 ## Sound-Haltung (Feedback «Spielautomat» v2)
@@ -208,6 +250,7 @@ Regeln:
 - Alle Zeiten in **einer** Zeitleiste (Frames bei 30 fps, Wortmarken pro Satz). Jeder visuelle Beat sitzt auf einem gesprochenen Wort.
 
 ### 5. 5-Sekunden-Stiltest (Pflicht-Freigabe, erst hier fliessen Credits)
+- Vorher die Kontrolle «sieht es nach KI aus?» (Look-System, Punkt 6) am Kontaktbogen machen.
 - Nur den Hook bzw. Signature-Moment fertig bauen: Kamera, Hintergrund, Objekt, Typografie, erster Zoom-Through, Stimme, Sounds.
 - Higgsfield **nur für diese Szene**; lieber 2 Varianten als 1 blind.
 - Als MP4 abgeben + Kontrollbilder. Frage: «Hat das den WOW-Effekt? Was fehlt noch?» Nur bei Ja das ganze Reel bauen.

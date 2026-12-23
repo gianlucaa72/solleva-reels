@@ -92,3 +92,6 @@ Gianluca: Stichtage bringen allein nichts, Motivation hält wenige Wochen; es br
 - Code `src/reels/silvester/Stiltest.tsx`, Komposition `SilvesterStiltest` (Prop `rahmen` = Safe-Zone). Abgabe `docs/silvester/stiltest-v1.mp4` (−14,8 LUFS, Peak −3,9 dB).
 - Ablauf: «1. JANUAR» steht bei 0,5 s (Prägung) → auf «googeln» leuchtet in der Murmel ein Suchfeld → K06-Kamera fährt durch das Glas (Zoom-Through) → «viel mehr Menschen»: 7 kleine Suchfelder mit Person, alle mit demselben verdeckten Wort (4 Punkte pulsieren auf «dasselbe Wort») → «Diät.»: Feld tippt, alle springen auf «Diät», Finger drückt «Suchen» (Squish 94 %, Ripple, Knopf leuchtet) → kleine Felder fliegen ins grosse, Glasröhre leuchtet als Kurve von links nach rechts auf, Funken am Gipfel → «DIÄT.» zündet als Neon-Röhre (neue Schrift-Idee) → Waage schwebt vor die Kurve (Float).
 - Ton: swish-03 (Hook), whoosh-01 (Zoom-Through), papier-02 (Felder), tippen-01, klick-03 (Druck), swish-04 (Kurve). Bilder noch 1k (Upscale), Final in 2k.
+
+## Look-Wechsel (23.12.2026, nach Ref. 13)
+Gianluca ist mit dem Stiltest v1 nicht zufrieden: wirkt nach KI. Entscheid: C1 (Neon-Glas) verworfen, Story/Skript v2 und Stimme Take B bleiben. Neuer Look im Look-System «Solleva Editorial» (Skill). Rauch-Wechsel: beides testen (Gratis-Stock und Higgsfield-Video, Kosten vorher).
