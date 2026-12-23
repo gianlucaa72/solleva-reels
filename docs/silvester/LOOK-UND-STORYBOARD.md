@@ -91,3 +91,8 @@ Poly Haven: Sichtbeton geladen, `assets/texturen/`. Papier gibt es dort nicht. W
 - Ablauf: Forscher läuft herein, Kurve springt auf «Fresh», Wort baut sich hinter ihm auf, Stempel → Rauch steigt und deckt → «NEUES JAHR», Person steigt auf, Hut fällt auf den Kopf, JAHR fällt weg, sie rutscht an den Platz des I, C und H schlagen ein, Etikett «NEU» → harter Schnitt → Klappzahlen 31.12. → 01.01. (rot) → leer → «DU NICHT.»
 - Rauch: Mixkit 1966 + 1960, 2,6-fach beschleunigt, als Maske mit Alpha vorgerechnet (38 Bilder).
 - Ton: nur Papier, Luft, Stempel, Holz-Klopfer, Klappwerk; ab «Du nicht.» Stille.
+
+## Ganzes Reel v1 (23.12.2026)
+- `src/reels/silvester/Reel.tsx` (Komposition `SilvesterReel`, Props `stimme`/`effekte`/`rahmen`), Material `tools/silvester_material.py`, Mischung `bash tools/silvester_mix.sh vN [musik start pegel]` (Musik schweigt im schwarzen Bruch).
+- Bilder (Freigabe, 8,25 Credits, gpt_image_2_6): menschen-oben (888505f7), du-stufe (5aae641e, Referenz du-vorne), matterhorn (17eac54e), zeigerwaage (eacaed4e), schaukel (dcc3b20e), hand-drueckt (ca9add59).
+- Abweichungen vom Storyboard: Der Zoom in ein Handy der Menge wäre eine rund 100-fache Vergrösserung in gut 1 s gewesen (Regel aus Reel 05) → das Kalenderblatt reisst ab, darunter liegt das Suchfeld. Vor dem Dienstag reissen drei Blätter ab (20., 21. rot, 22. Februar). Endkarte: die Person steht am Hang und rutscht aus.

@@ -23,6 +23,7 @@ import { SilvesterStiltest, SILVESTER_STILTEST_DAUER } from "./reels/silvester/S
 import { SilvesterStoryboardA, SilvesterStoryboardB, SilvesterStoryboardC, SILVESTER_BILDER } from "./reels/silvester/Storyboards";
 import { SilvesterEditorial, SILVESTER_EDITORIAL_BILDER } from "./reels/silvester/StoryboardEditorial";
 import { SilvesterStiltest2, STILTEST2_DAUER } from "./reels/silvester/Stiltest2";
+import { SilvesterReel, SILVESTER_DAUER } from "./reels/silvester/Reel";
 import { R01NeuStoryboardPin, R01NEU_STORYBOARD_PIN_BILDER } from "./reels/r01neu/StoryboardPin";
 
 export const Root: React.FC = () => (
@@ -39,6 +40,7 @@ export const Root: React.FC = () => (
     <Composition id="R01Neu" component={R01Neu} durationInFrames={R01NEU_DAUER} fps={FPS} width={BREITE} height={HOEHE} defaultProps={{ stimme: true, effekte: true, aufsetzer: "4" as const }} />
     <Composition id="SilvesterStiltest" component={SilvesterStiltest} durationInFrames={SILVESTER_STILTEST_DAUER} fps={FPS} width={BREITE} height={HOEHE} defaultProps={{ rahmen: false }} />
     <Composition id="R01NeuStiltest" component={R01NeuStiltest} durationInFrames={R01NEU_STILTEST_DAUER} fps={FPS} width={BREITE} height={HOEHE} />
+    <Composition id="SilvesterReel" component={SilvesterReel} durationInFrames={SILVESTER_DAUER} fps={FPS} width={BREITE} height={HOEHE} defaultProps={{ rahmen: false, stimme: true, effekte: true }} />
     <Composition id="SilvesterStiltest2" component={SilvesterStiltest2} durationInFrames={STILTEST2_DAUER} fps={FPS} width={BREITE} height={HOEHE} defaultProps={{ rahmen: false }} />
     <Composition id="SilvesterEditorial" component={SilvesterEditorial} durationInFrames={SILVESTER_EDITORIAL_BILDER} fps={FPS} width={BREITE} height={HOEHE} defaultProps={{ palette: "kalenderrot", rahmen: false }} />
     <Composition id="SilvesterStoryboardA" component={SilvesterStoryboardA} durationInFrames={SILVESTER_BILDER.A} fps={FPS} width={BREITE} height={HOEHE} />

@@ -35,13 +35,14 @@ const zufall = (n: number) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.54
 
 // ---------- Szene 3: Forscher ----------
 const KURVE = "M-20 1292C60 1300 120 1274 180 1286 240 1297 300 1270 362 1282L424 868C452 900 484 958 540 990";
-const S3: React.FC<{ f: number }> = ({ f }) => {
+/** seite: x-Versatz des Millimeterpapiers (schiebt sich im ganzen Reel von rechts herein), los: Frame, auf dem der Forscher losläuft */
+export const S3: React.FC<{ f: number; seite?: number; los?: number }> = ({ f, seite = 0, los = -14 }) => {
   const l = useLook();
   // Läuft von rechts herein: gleichmässige Schritte, dann abbremsen; ein Schritt = 11 Frames
-  const lauf = tw(f, -14, 46, 0, 1, (t) => 1 - Math.pow(1 - t, 2.2));
+  const lauf = tw(f, los, 32 - los, 0, 1, (t) => 1 - Math.pow(1 - t, 2.2));
   const x = 408 + (1 - lauf) * 860 - f * 0.22;
-  const tempo = clamp01(1.25 * Math.pow(1 - clamp01((f + 14) / 46), 0.8));
-  const schritt = Math.sin(((f + 14) / 11) * Math.PI);
+  const tempo = clamp01(1.25 * Math.pow(1 - clamp01((f - los) / (32 - los)), 0.8));
+  const schritt = Math.sin(((f - los) / 11) * Math.PI);
   const zeile = (ab: number) => { const e = tw(f, ab - 3, 11, 0, 1, kurve.land); return { transform: `translateY(${(1 - e) * 120}%)` }; };
   const z = (y: number, ab: number, t: string) => (
     <div style={{ position: "absolute", left: 85, top: y - 14, width: 1100, height: 172, overflow: "hidden" }}><Wort x={10} y={14} g={178} style={zeile(ab)}>{t}</Wort></div>
@@ -50,6 +51,7 @@ const S3: React.FC<{ f: number }> = ({ f }) => {
   const st = tw(f, T.stempel - 4, 4, 0, 1, kurve.raus);
   return (
     <>
+      <div style={{ position: "absolute", inset: 0, transform: `translateX(${seite}px)`, filter: seite > 0 ? "drop-shadow(-14px 6px 18px rgba(20,12,8,.4))" : undefined }}>
       <Flaeche f={f} />
       <svg width={1320} height={2160} style={{ position: "absolute", left: -120, top: -120, opacity: 0.55 }}>
         {Array.from({ length: 34 }, (_, i) => <path key={i} d={`M${i * 40} 0V2160`} stroke={l.akzent} strokeWidth={i % 5 ? 1 : 2.4} opacity={0.36} />)}
@@ -62,7 +64,8 @@ const S3: React.FC<{ f: number }> = ({ f }) => {
         <path d={KURVE} pathLength={1} fill="none" stroke={l.akzent} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1 1.2" strokeDashoffset={1 - flach - sprung} style={{ mixBlendMode: "multiply" }} />
         <text x={380} y={1340} textAnchor="end" fontFamily="MonoE" fontSize={26} fill={l.tinte} opacity={tw(f, T.fresh - 6, 5, 0, 1, kurve.fade)}>1. JAN.</text>
       </svg>
-      {f >= T.stempel - 4 ? <div style={{ position: "absolute", left: 95, top: 1010, transform: `rotate(-9deg) scale(${1.5 - 0.5 * st})`, opacity: 0.9 * clamp01(st * 2), border: `8px solid ${l.akzent}`, color: l.akzent, ...ARCHIVO_BREIT, fontFamily: "ArchivoE", fontStretch: "100%", fontSize: 58, lineHeight: 1, padding: "12px 20px", mixBlendMode: "multiply", WebkitMaskImage: "url(data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='110'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='3' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 4.9'/%3E%3C/filter%3E%3Crect width='420' height='110' filter='url(%23s)'/%3E%3C/svg%3E)" }}>STUDIE 2014</div> : null}
+      {f >= T.stempel - 4 ? <div style={{ position: "absolute", left: 112, top: 1010, transform: `rotate(-9deg) scale(${1.5 - 0.5 * st})`, opacity: 0.9 * clamp01(st * 2), border: `8px solid ${l.akzent}`, color: l.akzent, ...ARCHIVO_BREIT, fontFamily: "ArchivoE", fontStretch: "100%", fontSize: 58, lineHeight: 1, padding: "12px 20px", mixBlendMode: "multiply", WebkitMaskImage: "url(data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='110'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='3' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 4.9'/%3E%3C/filter%3E%3Crect width='420' height='110' filter='url(%23s)'/%3E%3C/svg%3E)" }}>STUDIE 2014</div> : null}
+      </div>
       <Foto src={FO("forscher-doku")} x={x} y={436 - Math.abs(schritt) * 13 * tempo} b={548} hoehe={1} style={{ transform: `rotate(${schritt * 1.5 * tempo}deg)`, transformOrigin: "50% 95%" }} />
       <Untertitel f={f} worte={[["Forschende", w(5.813)], ["nennen", w(6.32)], ["das\n", w(6.64)], ["den", w(6.8)], ["Fresh-Start-Effekt.", w(7.12)]]} />
     </>
@@ -70,7 +73,7 @@ const S3: React.FC<{ f: number }> = ({ f }) => {
 };
 
 // ---------- Szene 4: NEUES JAHR → NEUES ICH ----------
-const Konfetti: React.FC<{ f: number }> = ({ f }) => {
+export const Konfetti: React.FC<{ f: number }> = ({ f }) => {
   const l = useLook();
   return (
     <svg width={1080} height={1920} style={{ position: "absolute", overflow: "visible", filter: "drop-shadow(4px 7px 3px rgba(30,8,4,.38))" }}>
@@ -81,7 +84,7 @@ const Konfetti: React.FC<{ f: number }> = ({ f }) => {
     </svg>
   );
 };
-const S4: React.FC<{ f: number }> = ({ f }) => {
+export const S4: React.FC<{ f: number }> = ({ f }) => {
   const l = useLook();
   // Person: steigt auf «fühlt» von unten auf (Anführer), rutscht auf «neues» an den Platz des I
   const auf = tw(f, T.fuehlt - 6, 17, 0, 1, kurve.land), quer = tw(f, T.neues - 1, 15, 0, 1, kurve.heavy);
@@ -140,7 +143,7 @@ const Klappe: React.FC<{ f: number; ab: number; folge: string }> = ({ f, ab, fol
     </div>
   );
 };
-const S5: React.FC<{ f: number }> = ({ f }) => {
+export const S5: React.FC<{ f: number }> = ({ f }) => {
   const l = useLook();
   return (
     <>
@@ -172,11 +175,11 @@ const S5: React.FC<{ f: number }> = ({ f }) => {
 };
 
 // ---------- Kamera K06: eine Bahn bis zum harten Schnitt, danach neue, ruhige Bahn ----------
-const KAM1 = flussKamera([
+export const KAM1 = flussKamera([
   { f: -20, s: 1.0, cx: 548, cy: 960 }, { f: 40, s: 1.02, cx: 540, cy: 945 }, { f: 84, s: 1.05, cx: 548, cy: 930 },
   { f: 122, s: 1.0, cx: 536, cy: 962 }, { f: 172, s: 1.025, cx: 528, cy: 950 }, { f: 215, s: 1.05, cx: 522, cy: 945 },
 ], 215, { glaettung: 8, drift: 0.004 });
-const KAM2 = flussKamera([{ f: 190, s: 1.0, cx: 540, cy: 960 }, { f: 330, s: 1.03, cx: 530, cy: 955 }], 340, { glaettung: 7, drift: 0.002 });
+export const KAM2 = flussKamera([{ f: 190, s: 1.0, cx: 540, cy: 960 }, { f: 330, s: 1.03, cx: 530, cy: 955 }], 340, { glaettung: 7, drift: 0.002 });
 
 const Bild: React.FC<{ f: number; szene: number }> = ({ f, szene }) => (
   <AbsoluteFill style={{ transformOrigin: "0 0", transform: kameraCss((szene === 5 ? KAM2 : KAM1).bei(f)) }}>
