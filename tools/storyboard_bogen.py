@@ -6,8 +6,10 @@ from PIL import Image, ImageDraw, ImageFont
 
 ordner, js, key, aus = Path(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4]
 daten = json.load(open(js, encoding="utf-8"))[key]
-bilder = sorted(ordner.glob("element-*.png"), key=lambda p: int(p.stem.split("-")[1]))
+bilder = sorted([*ordner.glob("element-*.png"), *ordner.glob("element-*.jpeg")], key=lambda p: int(p.stem.split("-")[1]))
 TW, TH, SP, CAP, KOPF, RAND = 360, 640, 5, 150, 150, 30
+notizen = daten.get("notizen", [])  # optional: Bewegung/Wechsel unter dem Satz
+if notizen: CAP = 215
 n = len(bilder)
 spalten = min(n, SP)
 reihen = (n + spalten - 1) // spalten
@@ -31,5 +33,7 @@ for i, p in enumerate(bilder):
     d.text((x, y + TH + 10), f"{i + 1}", font=font(26, True), fill="#F2C46D")
     for j, z in enumerate(textwrap.wrap(satz, 27)[:4]):
         d.text((x + 44, y + TH + 12 + j * 30), z, font=font(22), fill="#F6F5FC")
+    for j, z in enumerate(textwrap.wrap(notizen[i], 32)[:2] if i < len(notizen) else []):
+        d.text((x + 44, y + TH + 134 + j * 25), z, font=font(18), fill="#A98BFF")
 bogen.save(aus)
 print(aus, bogen.size)

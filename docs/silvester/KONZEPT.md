@@ -95,3 +95,6 @@ Gianluca: Stichtage bringen allein nichts, Motivation hält wenige Wochen; es br
 
 ## Look-Wechsel (23.12.2026, nach Ref. 13)
 Gianluca ist mit dem Stiltest v1 nicht zufrieden: wirkt nach KI. Entscheid: C1 (Neon-Glas) verworfen, Story/Skript v2 und Stimme Take B bleiben. Neuer Look im Look-System «Solleva Editorial» (Skill). Rauch-Wechsel: beides testen (Gratis-Stock und Higgsfield-Video, Kosten vorher).
+
+## Storyboard «Editorial» (23.12.2026)
+Look-Karte Kalenderrot, 3 Bildideen pro Satz, neues Storyboard, Bildliste mit Kosten und Stiltest-Vorschlag: `docs/silvester/LOOK-UND-STORYBOARD.md`. Wartet auf Freigabe von Gianluca. Keine Credits verbraucht.
